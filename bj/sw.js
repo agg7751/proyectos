@@ -1,5 +1,5 @@
 // Guarda la app en el celular para abrirla sin señal. Al haber señal, baja la versión nueva para la siguiente vez.
-const CACHE = "bj-v1";
+const CACHE = "bj-v2";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf("bj-") === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
