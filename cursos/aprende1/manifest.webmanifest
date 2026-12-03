@@ -1,0 +1,1 @@
+{"name": "Aprende, Refuerza y Construye 1°", "short_name": "Aprende 1°", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#1F4E8C", "theme_color": "#1F4E8C", "lang": "es-MX", "icons": [{"src": "icono-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}

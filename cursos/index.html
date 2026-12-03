@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cursos para tablets</title>
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="../icono-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{--bg:#F4F1EA;--fg:#14213D;--muted:#55607A;--card:#FFFFFF;--line:#DCD6C8;--gold:#C69A4A;--ink:#0B1A2E;--conv:#2E7D6B;--apr:#1F4E8C;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1220;--fg:#ECEFF5;--muted:#A3AEC2;--card:#141F35;--line:#2A3754;--gold:#E2C17F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5}
+header{background:var(--ink);color:#F4F1EA;padding:36px 16px 30px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+header a{color:#C9D2E3;font-size:.9rem;text-decoration:none}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:10px 0 6px}
+header p{margin:0;color:#C9D2E3;max-width:62ch}
+.raya{width:56px;height:4px;background:var(--gold);border-radius:2px;margin-top:14px}
+main{padding:24px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:1.15rem;margin:0}
+.para{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.conv .para{color:var(--conv)} .apr .para{color:var(--apr)}
+@media (prefers-color-scheme:dark){.conv .para{color:#6FCFB4}.apr .para{color:#8DB4F0}}
+.card p{margin:0;color:var(--muted)}
+.grados{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.btn{flex:1;min-width:72px;text-align:center;color:#fff;text-decoration:none;font-weight:700;padding:12px 10px;border-radius:10px}
+.conv .btn{background:var(--conv)} .apr .btn{background:var(--apr)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-top:20px}
+summary{cursor:pointer;font-weight:700;padding:14px 0}
+details ol{margin:0 0 16px;padding-left:1.2em;color:var(--muted)}
+details li{margin-bottom:6px}
+footer{color:var(--muted);font-size:.85rem;padding:0 0 32px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../">← Proyectos Educativos</a>
+  <h1>Cursos para tablets</h1>
+  <p>Elige el curso y el grado. Cada uno se instala como app y, después de abrirlo una vez con internet, funciona sin señal.</p>
+  <div class="raya"></div>
+</div></header>
+<main class="wrap">
+  <div class="grid">
+    <article class="card conv">
+      <span class="para">Tutoría · una sesión por semana</span>
+      <h2>Convivir, cuidarnos y decidir</h2>
+      <p>Manejo de emociones, convivencia pacífica y hábitos saludables libres de drogas.</p>
+      <div class="grados"><a class="btn" href="convivir1/">1°</a><a class="btn" href="convivir2/">2°</a><a class="btn" href="convivir3/">3°</a></div>
+    </article>
+    <article class="card apr">
+      <span class="para">Matemáticas y Español</span>
+      <h2>Aprende, Refuerza y Construye</h2>
+      <p>Práctica de Matemáticas y Español ligada al tema que ya ve cada materia.</p>
+      <div class="grados"><a class="btn" href="aprende1/">1°</a><a class="btn" href="aprende2/">2°</a><a class="btn" href="aprende3/">3°</a></div>
+    </article>
+  </div>
+
+  <details open>
+    <summary>Cómo instalarlo</summary>
+    <ol>
+      <li><b>Computadora (Chrome o Edge):</b> abre el curso y grado, y haz clic en el ícono de <b>Instalar</b> que aparece a la derecha de la barra de direcciones. También está en <b>⋮ › Transmitir, guardar y compartir › Instalar página como app</b>.</li>
+      <li><b>Tablet o celular Android:</b> abre el enlace en <b>Chrome</b>, toca <b>⋮</b> y elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li>
+      <li><b>iPad o iPhone:</b> abre el enlace en <b>Safari</b>, toca <b>Compartir</b> y elige <b>Agregar a pantalla de inicio</b>.</li>
+      <li>Ábrelo siempre desde ese ícono. La primera vez necesita internet; después funciona sin señal y envía los resultados cuando vuelve a haber conexión.</li>
+    </ol>
+  </details>
+</main>
+<footer class="wrap">Uso educativo. Los equipos se identifican por número; no se guardan nombres de alumnos.</footer>
+</body>
+</html>
