@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="3">
+<meta name="app-ver" content="4">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -144,7 +144,7 @@ $("#ver").textContent=VER?"v"+VER:"";
 async function pedir(q){const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);try{return await fetch(R+"?"+new URLSearchParams(q)+"&t="+Date.now(),{signal:c.signal}).then(r=>r.json())}finally{clearTimeout(to)}}
 async function mandar(o){return fetch(R,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json())}
 async function guardarYo(){try{const c=await caches.open("padresbj-yo");await c.put("__yo",new Response(JSON.stringify({tel:S.tel,ap:S.ap})))}catch(e){}}
-async function cargar(silencio){if(S.demo){S.datos=demo();pintar();return}
+async function cargar(silencio){if(S.demo){await avisosDemo();S.datos=demo();const h0=S.datos.hijos[0];(S.demoMsgs||[]).slice().reverse().forEach(m=>{if(!h0.msgs.some(x=>x.id===m.id))h0.msgs.unshift(m)});pintar();return}
   if(!S.tel)return;if(!silencio)$("#upd").textContent="Actualizando…";
   try{const r=await pedir({accion:"pDatos",tel:S.tel,ap:S.ap});
     if(!r.ok){if(r.error==="datos"){toast("Sus datos ya no coinciden con la escuela. Entre de nuevo.");salir();return}throw 0}
@@ -175,7 +175,11 @@ function pintar(sinRed){vista();const D=S.datos;if(!D)return;const H=D.hijos||[]
 
 /* ---------- avisos al celular ---------- */
 function soportaPush(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window}
-function pintarAvisos(){const c=$("#cAvisos");if(S.demo){c.hidden=true;return}
+function pintarAvisos(){const c=$("#cAvisos");if(S.demo){c.hidden=false;
+    if(S.demoPush&&soportaPush()&&Notification.permission==="granted"){c.innerHTML=`<h2>✓ Este celular ya recibe avisos de prueba</h2><p class="muted">Número: ${esc(S.demoTel||"")}. Cuando la escuela mande el aviso de prueba, le llegará como notificación.</p>`;return}
+    if(esIOS&&!instalada()){c.innerHTML=`<h2>🔔 Pruébelo en su celular</h2><p>En iPhone, primero ponga la app en su pantalla:</p><ol class="pasos"><li>Toque <b>Compartir</b> (el cuadro con la flecha ⬆️).</li><li>Elija <b>Agregar a pantalla de inicio</b>.</li><li>Abra la app desde el ícono, toque <b>Ver cómo funciona</b> y luego <b>Recibir avisos de prueba</b>.</li></ol>`;return}
+    if(!soportaPush()){c.innerHTML=`<h2>🔔 Pruébelo en su celular</h2><p class="muted">Abra este enlace en <b>Chrome</b> (Android) o en <b>Safari</b> (iPhone).</p>`;return}
+    c.innerHTML=`<h2>🔔 Pruébelo en su celular</h2><p>Escriba su número y toque el botón. Cuando la escuela mande el aviso de prueba, le llegará como notificación.</p><input id="dTel" type="tel" inputmode="numeric" maxlength="14" placeholder="Su número de celular" value="${esc(S.demoTel||"")}"><button class="btn am" id="bPushDemo" type="button">Recibir avisos de prueba</button>`;return}
   if(S.push&&soportaPush()&&Notification.permission==="granted"){c.hidden=true;return}
   c.hidden=false;
   if(esIOS&&!instalada()){c.innerHTML=`<h2>🔔 Reciba los avisos en su celular</h2><p>En iPhone, primero ponga la app en su pantalla:</p><ol class="pasos"><li>Toque <b>Compartir</b> (el cuadro con la flecha ⬆️) abajo.</li><li>Elija <b>Agregar a pantalla de inicio</b>.</li><li>Abra la app desde el ícono nuevo y toque <b>Activar avisos</b>.</li></ol>`;return}
@@ -193,6 +197,17 @@ async function activarPush(){const b=$("#bPush");if(b){b.disabled=true;b.textCon
     if(!r.ok)throw new Error("no");S.push=true;guarda();toast("¡Listo! Le llegará una notificación de prueba.");pintarAvisos()}
   catch(e){toast("No se pudo activar. Revise su internet e intente de nuevo.");if(b){b.disabled=false;b.textContent="Activar avisos"}}}
 
+async function activarPushDemo(){const tel=($("#dTel")||{}).value?$("#dTel").value.replace(/\D/g,"").slice(-10):"",b=$("#bPushDemo");
+  if(tel.length!==10){toast("Escriba los 10 dígitos de su celular.");return}if(b){b.disabled=true;b.textContent="Activando…"}
+  try{const perm=await Notification.requestPermission();if(perm!=="granted"){toast("Para recibir el aviso, toque «Permitir».");if(b){b.disabled=false;b.textContent="Recibir avisos de prueba"}return}
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+    try{const c=await caches.open("padresbj-yo");await c.put("__yo",new Response(JSON.stringify({tel,ap:"DEMO"})))}catch(e){}
+    const ua=navigator.userAgent,eq=(esIOS?"iPhone":/Android/.test(ua)?"Android":"Computadora")+" (demostración)";
+    const r=await mandar({accion:"pSub",demo:true,tel,sub:sub.toJSON(),eq,prueba:true});if(!r.ok)throw 0;
+    S.demoTel=tel;S.demoPush=true;guarda();toast("¡Listo! Le llegará una notificación de prueba.");pintarAvisos()}
+  catch(e){toast("No se pudo activar. Revise su internet e intente de nuevo.");if(b){b.disabled=false;b.textContent="Recibir avisos de prueba"}}}
+async function avisosDemo(){if(!S.demoPush)return;try{const r=await pedir({accion:"pUltimo",tel:S.demoTel,ap:"DEMO"});
+  if(r&&r.ultimo){S.demoMsgs=S.demoMsgs||[];if(!S.demoMsgs.some(m=>m.id===r.ultimo.id))S.demoMsgs.unshift({id:r.ultimo.id,fecha:r.ultimo.fecha,hora:r.ultimo.hora,tipo:"Aviso",titulo:r.ultimo.titulo,texto:r.ultimo.texto,de:"Escuela"});guarda()}}catch(e){}}
 /* ---------- eventos ---------- */
 $("#fEntrar").addEventListener("submit",async e=>{e.preventDefault();const tel=$("#tel").value.replace(/\D/g,"").slice(-10),ap=$("#ap").value.trim(),E=$("#eEntrar");
   if(tel.length!==10){E.textContent="Escriba los 10 dígitos de su celular.";return}if(ap.length<2){E.textContent="Escriba el primer apellido de su hijo(a).";return}
@@ -203,9 +218,10 @@ $("#fEntrar").addEventListener("submit",async e=>{e.preventDefault();const tel=$
   catch(err){E.textContent="Sin internet. Intente de nuevo."}finally{b.disabled=false;b.textContent="Entrar"}});
 document.addEventListener("click",async e=>{const t=e.target;
   const h=t.closest("[data-h]");if(h){S.hijo=h.dataset.h;guarda();pintar();window.scrollTo(0,0);return}
-  const ok=t.closest("[data-ok]");if(ok){const id=ok.dataset.ok;(hijoActual().msgs||[]).forEach(m=>{if(m.id===id)m.leido="ahora"});guarda();pintar();
+  const ok=t.closest("[data-ok]");if(ok){const id=ok.dataset.ok;(S.demoMsgs||[]).forEach(m=>{if(m.id===id)m.leido="ahora"});(hijoActual().msgs||[]).forEach(m=>{if(m.id===id)m.leido="ahora"});guarda();pintar();
     if(!S.demo)mandar({accion:"pLeido",tel:S.tel,ap:S.ap,ids:[id]}).catch(()=>{});return}
   if(t.id==="bPush"){activarPush();return}
+  if(t.id==="bPushDemo"){activarPushDemo();return}
   if(t.id==="bAct"){cargar();return}
   if(t.id==="bSalir"){if(t.dataset.conf!=="1"){t.dataset.conf="1";t.textContent="¿Seguro? Toque otra vez";setTimeout(()=>{t.dataset.conf="";t.textContent="Salir de este celular"},4000);return}salir();return}
   if(t.id==="bDemo"){S={demo:true};S.datos=demo();pintar();window.scrollTo(0,0);return}
