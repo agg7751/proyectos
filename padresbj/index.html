@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="6">
+<meta name="app-ver" content="7">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -204,37 +204,45 @@ function pintarAvance(h){const c=$("#cAvance"),A=h&&h.avance;if(!A){c.hidden=tru
    <p class="muted" style="margin-top:12px">Actualizado por la escuela: ${esc(fLarga(A.f))}</p>`}
 /* ---------- avisos al celular ---------- */
 function soportaPush(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window}
-function pintarAvisos(){const c=$("#cAvisos");if(S.demo){c.hidden=false;
-    if(S.demoPush&&soportaPush()&&Notification.permission==="granted"){c.innerHTML=`<h2>✓ Este celular ya recibe avisos de prueba</h2><p class="muted">Número: ${esc(S.demoTel||"")}. Cuando la escuela mande el aviso de prueba, le llegará como notificación.</p>`;return}
-    if(esIOS&&!instalada()){c.innerHTML=`<h2>🔔 Pruébelo en su celular</h2><p>En iPhone, primero ponga la app en su pantalla:</p><ol class="pasos"><li>Toque <b>Compartir</b> (el cuadro con la flecha ⬆️).</li><li>Elija <b>Agregar a pantalla de inicio</b>.</li><li>Abra la app desde el ícono, toque <b>Ver cómo funciona</b> y luego <b>Recibir avisos de prueba</b>.</li></ol>`;return}
-    if(!soportaPush()){c.innerHTML=`<h2>🔔 Pruébelo en su celular</h2><p class="muted">Abra este enlace en <b>Chrome</b> (Android) o en <b>Safari</b> (iPhone).</p>`;return}
-    c.innerHTML=`<h2>🔔 Pruébelo en su celular</h2><p>Escriba su número y toque el botón. Cuando la escuela mande el aviso de prueba, le llegará como notificación.</p><input id="dTel" type="tel" inputmode="numeric" maxlength="14" placeholder="Su número de celular" value="${esc(S.demoTel||"")}"><button class="btn am" id="bPushDemo" type="button">Recibir avisos de prueba</button>`;return}
-  if(S.push&&soportaPush()&&Notification.permission==="granted"){c.hidden=true;return}
+function esAndroid(){return /Android/i.test(navigator.userAgent)}
+function urlChrome(){return "intent://"+location.host+location.pathname+location.search+"#Intent;scheme=https;package=com.android.chrome;end"}
+function pasoTxt(n,t){return `<div style="display:flex;gap:10px;align-items:center;margin:4px 0 10px"><span style="flex:0 0 34px;height:34px;border-radius:50%;background:var(--az);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">${n}</span><b style="font-size:19px">${t}</b></div>`}
+function pintarAvisos(){const c=$("#cAvisos"),demo=!!S.demo,listo=demo?S.demoPush:S.push;
+  const tel=demo?`<input id="dTel" type="tel" inputmode="numeric" maxlength="14" placeholder="Su número de celular" value="${esc(S.demoTel||"")}" style="margin-bottom:6px">`:"";
+  const btnAct=demo?`<button class="btn am" id="bPushDemo" type="button">🔔 Activar avisos de prueba</button>`:`<button class="btn am" id="bPush" type="button">🔔 Activar avisos</button>`;
+  const tit=demo?"🔔 Pruébelo en su celular":"🔔 Reciba los avisos en su celular";
+  if(listo&&soportaPush()&&Notification.permission==="granted"){if(demo){c.hidden=false;c.innerHTML=`<h2>✅ Avisos de prueba activados</h2><p>Número: <b>${esc(S.demoTel||"")}</b>. Cuando la escuela mande el aviso, le sonará el celular.</p>`}else c.hidden=true;return}
   c.hidden=false;
-  if(esIOS&&!instalada()){c.innerHTML=`<h2>🔔 Reciba los avisos en su celular</h2><p>En iPhone, primero ponga la app en su pantalla:</p><ol class="pasos"><li>Toque <b>Compartir</b> (el cuadro con la flecha ⬆️) abajo.</li><li>Elija <b>Agregar a pantalla de inicio</b>.</li><li>Abra la app desde el ícono nuevo y toque <b>Activar avisos</b>.</li></ol>`;return}
-  if(!soportaPush()){c.innerHTML=`<h2>🔔 Avisos en el celular</h2><p class="muted">Este navegador no puede recibir avisos. Abra la app en <b>Chrome</b> (Android) o en <b>Safari</b> (iPhone) y póngala en su pantalla de inicio.</p>`;return}
-  if(Notification.permission==="denied"){c.innerHTML=`<h2>🔔 Los avisos están bloqueados</h2><p>Para recibirlos: abra la configuración del celular › <b>Notificaciones</b> › busque <b>${esIOS?"Padres BJ":"Chrome o Padres BJ"}</b> y permítalas. Después toque el botón.</p><button class="btn am" id="bPush" type="button">Ya las permití</button>`;return}
-  c.innerHTML=`<h2>🔔 Reciba los avisos en su celular</h2><p>Le llegará una notificación cuando la escuela mande un aviso, como un mensaje.</p><button class="btn am" id="bPush" type="button">Activar avisos</button>`}
+  /* iPhone sin instalar */
+  if(esIOS&&!instalada()){c.innerHTML=`<h2>${tit}</h2>${pasoTxt(1,"Toque el botón Compartir")}<p style="margin:-4px 0 10px 44px">Es el cuadrito con flecha hacia arriba <b style="font-size:22px">⬆️</b>, abajo en la pantalla.</p>${pasoTxt(2,"Toque «Agregar a pantalla de inicio»")}${pasoTxt(3,"Abra la app desde el ícono nuevo")}<p class="muted">Ahí aparecerá el botón para activar los avisos.</p>`;return}
+  /* Android sin instalar: primero instalar */
+  if(esAndroid()&&!instalada()){c.innerHTML=`<h2>${tit}</h2>${pasoTxt(1,"Instale la app")}${window.__pi?`<button class="btn" id="bInst2" type="button">📲 Instalar la app</button>`:`<a class="btn" href="${urlChrome()}">📲 Abrir en Chrome para instalar</a><p class="muted" style="margin-top:8px">Si ya está en Chrome: toque los tres puntos <b>⋮</b> de arriba y elija <b>Instalar app</b>.</p>`}
+    <p class="muted" style="margin-top:12px">Después abra la app desde el ícono <b>Padres BJ</b> y toque <b>Activar avisos</b>.</p>
+    <details style="margin-top:8px"><summary class="muted">No puedo instalarla</summary>${tel}${btnAct}</details>`;return}
+  if(!soportaPush()){c.innerHTML=`<h2>${tit}</h2><p>Este navegador no puede recibir avisos. Abra la app en <b>Chrome</b> (Android) o <b>Safari</b> (iPhone).</p>${esAndroid()?`<a class="btn" href="${urlChrome()}">Abrir en Chrome</a>`:""}<p class="muted">Aunque no lleguen notificaciones, aquí verá todos los avisos.</p>`;return}
+  if(Notification.permission==="denied"){c.innerHTML=`<h2>🔕 Los avisos están apagados en este celular</h2><p>Hay que prenderlos una sola vez:</p>
+    ${pasoTxt(1,"Abra los <u>Ajustes</u> del celular ⚙️")}${pasoTxt(2,"Toque «Aplicaciones»")}${pasoTxt(3,(instalada()?"Busque «Padres BJ»":"Busque «Chrome»")+" › Notificaciones › Activar")}
+    <button class="btn am" type="button" onclick="location.reload()">Ya los prendí</button><p class="muted" style="margin-top:8px">¿Le cuesta trabajo? Pida ayuda en la escuela; con 1 minuto queda listo. Mientras, aquí verá todos los avisos.</p>`;return}
+  c.innerHTML=`<h2>${tit}</h2>${demo?pasoTxt(1,"Escriba su número")+tel+pasoTxt(2,"Toque el botón amarillo"):pasoTxt(1,"Toque el botón amarillo")}${btnAct}<p class="muted" style="margin-top:10px">Si el celular le pregunta, toque <b>Permitir</b>.</p>`}
 const b64=s=>{const p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
 async function activarPush(){const b=$("#bPush");if(b){b.disabled=true;b.textContent="Activando…"}
-  try{const perm=await Notification.requestPermission();if(perm!=="granted"){const c=$("#cAvisos");c.innerHTML=(esIOS?`<h2>🔔 Falta permitir las notificaciones</h2><ol class="pasos"><li>Abra <b>Configuración</b> del iPhone › <b>Notificaciones</b>.</li><li>Busque <b>Padres BJ</b> y active <b>Permitir notificaciones</b>.</li><li>Regrese aquí y toque el botón otra vez.</li></ol>`:`<h2>🔔 Falta permitir las notificaciones</h2><ol class="pasos"><li>Toque el ícono a la izquierda de la dirección (arriba, junto a «controlescolarmx.com»).</li><li>Entre a <b>Permisos</b> › <b>Notificaciones</b> y elija <b>Permitir</b>.</li><li>Regrese aquí y toque el botón otra vez.</li></ol>`)+`<button class="btn am" id="bPush" type="button">Ya las permití</button>`;return}
+  try{const perm=await Notification.requestPermission();if(perm!=="granted"){pintarAvisos();if(Notification.permission!=="denied")toast("Toque «Permitir» cuando el celular le pregunte.");return}
     const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
     await guardarYo();
     const ua=navigator.userAgent,eq=(esIOS?"iPhone":/Android/.test(ua)?"Android":"Computadora")+(instalada()?" (app)":"");
     const r=await mandar({accion:"pSub",tel:S.tel,ap:S.ap,sub:sub.toJSON(),eq,prueba:true});
     if(!r.ok)throw new Error("no");S.push=true;guarda();toast("¡Listo! Le llegará una notificación de prueba.");pintarAvisos()}
-  catch(e){toast("No se pudo activar. Revise su internet e intente de nuevo.");if(b){b.disabled=false;b.textContent="Activar avisos"}}}
-
+  catch(e){toast("No se pudo activar. Revise su internet e intente de nuevo.");if(b){b.disabled=false;b.textContent="🔔 Activar avisos"}}}
 async function activarPushDemo(){const tel=($("#dTel")||{}).value?$("#dTel").value.replace(/\D/g,"").slice(-10):"",b=$("#bPushDemo");
-  if(tel.length!==10){toast("Escriba los 10 dígitos de su celular.");return}if(b){b.disabled=true;b.textContent="Activando…"}
-  try{const perm=await Notification.requestPermission();if(perm!=="granted"){const c=$("#cAvisos");c.innerHTML=(esIOS?`<h2>🔔 Falta permitir las notificaciones</h2><ol class="pasos"><li>Abra <b>Configuración</b> del iPhone › <b>Notificaciones</b>.</li><li>Busque <b>Padres BJ</b> y active <b>Permitir notificaciones</b>.</li><li>Regrese aquí y toque el botón otra vez.</li></ol>`:`<h2>🔔 Falta permitir las notificaciones</h2><ol class="pasos"><li>Toque el ícono a la izquierda de la dirección (arriba, junto a «controlescolarmx.com»).</li><li>Entre a <b>Permisos</b> › <b>Notificaciones</b> y elija <b>Permitir</b>.</li><li>Regrese aquí y toque el botón otra vez.</li></ol>`)+`<input id="dTel" type="tel" inputmode="numeric" value="${esc(tel)}"><button class="btn am" id="bPushDemo" type="button">Recibir avisos de prueba</button>`;return}
+  if(tel.length!==10){toast("Escriba los 10 dígitos de su celular.");return}S.demoTel=tel;guarda();if(b){b.disabled=true;b.textContent="Activando…"}
+  try{const perm=await Notification.requestPermission();if(perm!=="granted"){pintarAvisos();if(Notification.permission!=="denied")toast("Toque «Permitir» cuando el celular le pregunte.");return}
     const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
     try{const c=await caches.open("padresbj-yo");await c.put("__yo",new Response(JSON.stringify({tel,ap:"DEMO"})))}catch(e){}
     const ua=navigator.userAgent,eq=(esIOS?"iPhone":/Android/.test(ua)?"Android":"Computadora")+" (demostración)";
     const r=await mandar({accion:"pSub",demo:true,tel,sub:sub.toJSON(),eq,prueba:true});if(!r.ok)throw 0;
-    S.demoTel=tel;S.demoPush=true;guarda();toast("¡Listo! Le llegará una notificación de prueba.");pintarAvisos()}
-  catch(e){toast("No se pudo activar. Revise su internet e intente de nuevo.");if(b){b.disabled=false;b.textContent="Recibir avisos de prueba"}}}
+    S.demoPush=true;guarda();toast("¡Listo! Le llegará una notificación de prueba.");pintarAvisos()}
+  catch(e){toast("No se pudo activar. Revise su internet e intente de nuevo.");if(b){b.disabled=false;b.textContent="🔔 Activar avisos de prueba"}}}
 async function avisosDemo(){if(!S.demoPush)return;try{const r=await pedir({accion:"pUltimo",tel:S.demoTel,ap:"DEMO"});
   if(r&&r.ultimo){S.demoMsgs=S.demoMsgs||[];if(!S.demoMsgs.some(m=>m.id===r.ultimo.id))S.demoMsgs.unshift({id:r.ultimo.id,fecha:r.ultimo.fecha,hora:r.ultimo.hora,tipo:"Aviso",titulo:r.ultimo.titulo,texto:r.ultimo.texto,de:"Escuela"});guarda()}}catch(e){}}
 /* ---------- eventos ---------- */
@@ -251,14 +259,16 @@ document.addEventListener("click",async e=>{const t=e.target;
     if(!S.demo)mandar({accion:"pLeido",tel:S.tel,ap:S.ap,ids:[id]}).catch(()=>{});return}
   if(t.id==="bPush"){activarPush();return}
   if(t.id==="bPushDemo"){activarPushDemo();return}
+  if(t.id==="bInst2"&&window.__pi){window.__pi.prompt();const ch=await window.__pi.userChoice;window.__pi=null;if(ch&&ch.outcome==="accepted")toast("¡Listo! Abra la app desde el ícono Padres BJ.");pintarAvisos();return}
   if(t.id==="bAct"){cargar();return}
   if(t.id==="bSalir"){if(t.dataset.conf!=="1"){t.dataset.conf="1";t.textContent="¿Seguro? Toque otra vez";setTimeout(()=>{t.dataset.conf="";t.textContent="Salir de este celular"},4000);return}salir();return}
-  if(t.id==="bDemo"){S={demo:true};S.datos=demo();pintar();window.scrollTo(0,0);return}
+  if(t.id==="bDemo"){S={demo:true};S.datos=demo();guarda();pintar();window.scrollTo(0,0);return}
   if(t.id==="bSalirDemo"){S={};guarda();vista();return}
   if(t.id==="bInstalar"&&window.__pi){window.__pi.prompt();await window.__pi.userChoice;window.__pi=null;t.hidden=true}});
 async function salir(){try{const reg=await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(r=>setTimeout(()=>r(null),1500))]);if(reg){const s=reg.pushManager?await reg.pushManager.getSubscription():null;if(s){mandar({accion:"pBaja",endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}}}catch(e){}
   try{await caches.delete("padresbj-yo")}catch(e){}S={};guarda();vista();window.scrollTo(0,0)}
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__pi=e;$("#bInstalar").hidden=false});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__pi=e;$("#bInstalar").hidden=false;if(S.tel||S.demo)pintarAvisos()});
+addEventListener("appinstalled",()=>{toast("¡Listo! Abra la app desde el ícono Padres BJ.")});
 
 /* ---------- ejemplo ---------- */
 function demo(){const dias=[],d=new Date();while(dias.length<20){if(d.getDay()>0&&d.getDay()<6){dias.unshift(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))}d.setDate(d.getDate()-1)}
@@ -285,7 +295,7 @@ setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-ultUso>=300
 document.addEventListener("visibilitychange",()=>{document.body.classList.toggle("privado",document.visibilityState==="hidden");
   if(document.visibilityState==="hidden")ocultaDesde=Date.now();else if(ocultaDesde&&Date.now()-ocultaDesde>=300000)location.reload();else ultUso=Date.now()});
 addEventListener("blur",()=>document.body.classList.add("privado"));addEventListener("focus",()=>document.body.classList.remove("privado"));
-if(new URLSearchParams(location.search).has("demo")&&!S.tel){S={demo:true};S.datos=demo()}
+if(new URLSearchParams(location.search).has("demo")&&!S.tel&&!S.demo){S={demo:true};S.datos=demo();guarda()}
 vista();if(S.datos||S.demo)pintar(true);cargar(true);revisarVersion();
 })();
 </script>
