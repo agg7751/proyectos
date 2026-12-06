@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="2">
+<meta name="app-ver" content="3">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -235,6 +235,7 @@ setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-ultUso>=300
 document.addEventListener("visibilitychange",()=>{document.body.classList.toggle("privado",document.visibilityState==="hidden");
   if(document.visibilityState==="hidden")ocultaDesde=Date.now();else if(ocultaDesde&&Date.now()-ocultaDesde>=300000)location.reload();else ultUso=Date.now()});
 addEventListener("blur",()=>document.body.classList.add("privado"));addEventListener("focus",()=>document.body.classList.remove("privado"));
+if(new URLSearchParams(location.search).has("demo")&&!S.tel){S={demo:true};S.datos=demo()}
 vista();if(S.datos||S.demo)pintar(true);cargar(true);revisarVersion();
 })();
 </script>
