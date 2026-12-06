@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="7">
+<meta name="app-ver" content="8">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -273,13 +273,13 @@ addEventListener("appinstalled",()=>{toast("¡Listo! Abra la app desde el ícono
 /* ---------- ejemplo ---------- */
 function demo(){const dias=[],d=new Date();while(dias.length<20){if(d.getDay()>0&&d.getDay()<6){dias.unshift(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))}d.setDate(d.getDate()-1)}
   const v=dias.map((f,i)=>({f,v:i===4?"F":i===11?"R":i===15?"J":"P"})),hoy=hoyISO(),dm=f=>f.slice(8)+"/"+f.slice(5,7)+"/"+f.slice(0,4);
-  return {ok:true,hijos:[{id:"x1",nombre:"GARZA LÓPEZ ANA SOFÍA",grupo:"6°A",avance:{f:hoy,sem:"warn",global:72,prom:8.1,campos:[{n:"Lenguajes",cal:8.5,p:84},{n:"Saberes y Pensamiento Científico",cal:7.2,p:63},{n:"Ética, Naturaleza y Sociedades",cal:8.4,p:null},{n:"De lo Humano y lo Comunitario",cal:9,p:null}],
+  return {ok:true,hijos:[{id:"x1",nombre:"Alonzo Sulspicio De la Garza Martí",grupo:"6°A",avance:{f:hoy,sem:"warn",global:72,prom:8.1,campos:[{n:"Lenguajes",cal:8.5,p:84},{n:"Saberes y Pensamiento Científico",cal:7.2,p:63},{n:"Ética, Naturaleza y Sociedades",cal:8.4,p:null},{n:"De lo Humano y lo Comunitario",cal:9,p:null}],
       pdas:[{c:"Lenguajes",t:"Textos expositivos",p:90},{c:"Lenguajes",t:"Uso de mayúsculas y puntos",p:78},{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",p:55},{c:"Saberes y Pensamiento Científico",t:"Perímetro y área",p:68},{c:"Saberes y Pensamiento Científico",t:"El sistema solar",p:85}],
       fort:["Textos expositivos","El sistema solar"],
       ejercicios:[{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",recuerda:"Dos fracciones son equivalentes si representan la misma parte. Ejemplo: 1/2 = 2/4.",ejs:[{q:"Escribe una fracción equivalente a 1/3.",r:"2/6 (también 3/9)"},{q:"¿Es igual 2/4 que 1/2?",r:"Sí"},{q:"Completa: 3/4 = ?/8",r:"6"}],consejo:"Usen una pizza o tortilla de papel para partir en mitades, cuartos y octavos."}],
       lectura:{titulo:"Las abejas y la miel",texto:"Las abejas viven en colmenas y trabajan en equipo. Unas buscan el néctar de las flores, otras cuidan a las crías y otras protegen la entrada. Con el néctar hacen la miel, que guardan para el invierno. Además, al volar de flor en flor llevan polen, y así ayudan a que crezcan frutas y verduras.",preguntas:["¿Dónde viven las abejas?","¿Qué hacen con el néctar?","¿Por qué son importantes para las plantas?"]},
       calc:{nivel:"Avanzado",items:[{q:"25 × 4",r:"100"},{q:"50% de 80",r:"40"},{q:"1/4 de 36",r:"9"},{q:"1 000 − 375",r:"625"},{q:"3.5 × 10",r:"35"},{q:"144 ÷ 12",r:"12"}]}},asis:{hoy:v[v.length-1].f===hoy?"P":"",dias:v},msgs:[
-    {id:"d1",fecha:dm(hoy),hora:"08:15",tipo:"Asistencia",titulo:"Llegó a tiempo",texto:"Ana Sofía llegó a tiempo a la escuela.",de:"Mtro. Alejandro"},
+    {id:"d1",fecha:dm(hoy),hora:"08:15",tipo:"Asistencia",titulo:"Llegó a tiempo",texto:"Alonzo llegó a tiempo a la escuela.",de:"Mtro. Alejandro"},
     {id:"d2",fecha:dm(dias[18]),hora:"13:30",tipo:"Calendario",titulo:"Sin clases el viernes",texto:"Les informamos que el viernes no habrá clases por sesión de Consejo Técnico Escolar. Las clases se reanudan el lunes.",de:"Mtro. Alejandro",leido:"sí"},
     {id:"d3",fecha:dm(dias[16]),hora:"12:00",tipo:"Refuerzo",titulo:"Actividades para casa",texto:"Le comparto ejercicios cortos de fracciones para practicar 10 minutos al día. ¡Gracias por su apoyo!",de:"Mtro. Alejandro",leido:"sí"}]}]}}
 
