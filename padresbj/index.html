@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="13">
+<meta name="app-ver" content="14">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -209,9 +209,10 @@ function pintarAvance(h){const c=$("#cAvance"),A=h&&h.avance;if(!A){c.hidden=tru
   c.innerHTML=`<h2>Cómo va ${n}</h2><div class="hoy"><div class="ic">${st[0]}</div><div><b>${st[1]}</b><span class="muted">${A.prom!==null&&A.prom!==undefined?"Promedio "+Number(A.prom).toFixed(1)+" · ":""}${A.global!==null&&A.global!==undefined?"Aciertos en exámenes: "+A.global+"%":""}</span></div></div>
    ${(A.campos||[]).some(x=>x.cal!==null||x.p!==null)?`<div class="av-sec"><h3>Por campo formativo</h3>${A.campos.map(x=>{const v=x.p!==null&&x.p!==undefined?x.p:x.cal!==null&&x.cal!==undefined?x.cal*10:null;return `<div class="tema"><span class="sem" style="background:${colP(v)}"></span><span class="t">${esc(x.n)}</span><small>${x.cal!==null&&x.cal!==undefined?Number(x.cal).toFixed(1)+" · ":""}${TXT_P(v)}</small></div>`}).join("")}</div>`:""}
    ${Object.keys(porC).length?`<div class="av-sec"><details><summary><b>Ver temas (aprendizajes) uno por uno</b></summary>${Object.keys(porC).map(k=>`<p class="muted" style="margin:10px 0 2px"><b>${esc(k)}</b></p>${porC[k].map(x=>`<div class="tema" style="align-items:flex-start"><span class="sem" style="background:${colP(x.p)};margin-top:5px"></span><span class="t">${esc(x.t)}${x.d?`<br><span class="muted" style="font-size:13px">${esc(x.d)}</span>`:""}
-     ${x.p<80?`<br><button data-vpda="${A.pdas.indexOf(x)}" type="button" style="margin-top:4px;border:0;border-radius:999px;background:#C4302B;color:#fff;font-weight:700;padding:4px 12px;font-size:14px">▶ Video</button>`:""}${(A.ejercicios||[]).some(e=>e.info&&e.t===x.t)?` <button data-info="${esc(x.t)}" type="button" style="margin-top:4px;border:2px solid var(--am);border-radius:999px;background:#FFF4CC;color:#7A5B00;font-weight:700;padding:3px 10px;font-size:14px">💡 Maestro en casa</button>`:""}</span><small>${TXT_P(x.p)}</small></div>`).join("")}`).join("")}
+     ${x.p<80&&videoBase(x.t).ok?`<br><button data-vpda="${A.pdas.indexOf(x)}" type="button" style="margin-top:4px;border:0;border-radius:999px;background:#C4302B;color:#fff;font-weight:700;padding:4px 12px;font-size:14px">▶ Video</button>`:""}${(A.ejercicios||[]).some(e=>e.info&&e.t===x.t)?` <button data-info="${esc(x.t)}" type="button" style="margin-top:4px;border:2px solid var(--am);border-radius:999px;background:#FFF4CC;color:#7A5B00;font-weight:700;padding:3px 10px;font-size:14px">💡 Maestro en casa</button>`:""}</span><small>${TXT_P(x.p)}</small></div>`).join("")}`).join("")}
      <p class="muted" style="margin-top:8px">🟢 Muy bien · 🟡 En proceso · 🔴 Necesita apoyo</p></details></div>`:""}
    ${(A.fort||[]).length?`<div class="av-sec"><h3>👏 Lo que hace bien</h3>${A.fort.map(t=>`<span class="chip2">${esc(t)}</span>`).join("")}<p class="muted">Felicítelo(a) por esto: lo motiva a seguir.</p></div>`:""}
+   ${A.apoyo&&(A.apoyo.acts||[]).length?`<div class="av-sec" style="border:2px solid #7C4DFF;border-radius:14px;padding:10px;background:#F5F1FF"><h3>🤝 Apoyo especial en casa</h3><p class="muted">Su maestro y el equipo de apoyo (USAER) le sugieren estas actividades para ayudar a ${n}. Hagan una o dos al día, con calma y felicitando su esfuerzo.</p>${(A.apoyo.areas||[]).map(t=>`<span class="chip2">${esc(t)}</span>`).join(" ")}${A.apoyo.acts.map(x=>`<div class="ej" style="border-left:5px solid #7C4DFF"><b>${esc(x.ic)} ${esc(x.t)}</b><br>${esc(x.d)}</div>`).join("")}</div>`:""}
    ${(A.ejercicios||[]).length?`<div class="av-sec"><h3>📘 Para practicar en casa</h3><p class="muted">10 minutos al día. Empiece por lo <b style="color:var(--fal)">urgente</b>: lean juntos la explicación, resuelvan y después vean la respuesta.</p>${A.ejercicios.slice().sort((x,y)=>(y.urg?1:0)-(x.urg?1:0)).map(e=>`<div class="ej" style="${e.urg?"border-left:5px solid var(--fal)":"border-left:5px solid var(--ret)"}">${e.urg?`<span class="pill" style="background:var(--fal);color:#fff;margin:0 0 4px">🔴 Urgente</span><br>`:`<span class="pill" style="margin:0 0 4px">🟡 Para reforzar</span><br>`}<b>${esc(e.t)}</b><br><span class="muted">${esc(e.c)}</span>${e.info?`<button class="btn sm" data-info="${esc(e.t)}" type="button" style="display:block;margin:8px 0 4px;background:#FFF4CC;color:#7A5B00;border:2px solid var(--am)">💡 Maestro en casa</button>`:""}${e.recuerda?`<p style="margin:6px 0">💡 ${esc(e.recuerda)}</p>`:""}
      ${(e.ejs||[]).map((x,k)=>`<p style="margin:8px 0 0"><b>${k+1}.</b> ${esc(x.q)}</p><details class="resp"><summary>Ver respuesta</summary><div>${esc(x.r)}</div></details>`).join("")}
      ${e.consejo?`<p class="muted" style="margin-top:8px">🏠 ${esc(e.consejo)}</p>`:""}</div>`).join("")}</div>`:(A.sugerencias||[]).length?`<div class="av-sec"><h3>🏠 Para apoyar en casa</h3>${A.sugerencias.map(t=>`<p>• ${esc(t)}</p>`).join("")}</div>`:""}
@@ -226,6 +227,7 @@ function imprimirActividades(){const h=hijoActual(),A=h&&h.avance;if(!A)return;c
   (A.ejercicios||[]).slice().sort((x,y)=>(y.urg?1:0)-(x.urg?1:0)).forEach(x=>{html+=`<h2>${x.urg?"🔴 Urgente · ":""}${e(x.t)}</h2>${x.recuerda?`<p class="caja">💡 ${e(x.recuerda)}</p>`:""}`;
     (x.ejs||[]).forEach(q=>{k++;resp.push(`${k}) ${q.r}`);html+=`<p><b>${k}.</b> ${e(q.q)}</p><p class="lin">_______________________________________________________________</p>`});
     if(x.consejo)html+=`<p class="tip">🏠 ${e(x.consejo)}</p>`});
+  if(A.apoyo&&(A.apoyo.acts||[]).length){html+=`<h2>🤝 Apoyo especial en casa</h2>`+A.apoyo.acts.map(x=>`<p>☐ <b>${e(x.t)}:</b> ${e(x.d)}</p>`).join("")}
   if(A.lectura){html+=`<h2>📖 Lectura: ${e(A.lectura.titulo)}</h2><p class="caja">${e(A.lectura.texto)}</p>`+(A.lectura.preguntas||[]).map((q,i)=>`<p><b>${i+1}.</b> ${e(q)}</p><p class="lin">_______________________________________________________________</p>`).join("")}
   if(A.calc&&(A.calc.items||[]).length){html+=`<h2>🧮 Cálculo mental (nivel ${e(A.calc.nivel)})</h2><table>${A.calc.items.reduce((rows,x,i)=>{if(i%2===0)rows.push([]);rows[rows.length-1].push(x);return rows},[]).map(r=>`<tr>${r.map(x=>`<td>${e(x.q)} = ______</td>`).join("")}</tr>`).join("")}</table>`;
     resp.push("Cálculo mental: "+A.calc.items.map(x=>`${x.q} = ${x.r}`).join(" · "))}
@@ -241,18 +243,79 @@ function infoHTML(e,paraImprimir){const I=e.info||{},x=esc;
    ${(I.pasos||[]).length?`<h3 style="margin:14px 0 4px">Paso a paso</h3>${I.pasos.map((p,k)=>`<div class="ig-paso"><span>${k+1}</span><div style="padding-top:6px">${x(p)}</div></div>`).join("")}`:""}
    ${I.ejemplo||I.resuelto?`<div class="ig-box ig-ej"><b>Ejemplo</b><br>${I.ejemplo?x(I.ejemplo):""}${I.resuelto?`<br><br><b>Ejercicio resuelto:</b> ${x(I.resuelto.q)}<br>➡️ <b>${x(I.resuelto.r)}</b>`:""}</div>`:""}
    ${I.ayuda||I.casa?`<div class="ig-box ig-ay"><b>Cómo ayudarle en casa</b>${I.ayuda?`<br>${x(I.ayuda)}`:""}${I.casa?`<br>🏠 ${x(I.casa)}`:""}</div>`:""}
-   ${paraImprimir?"":`<button class="btn" data-video="${x(e.t)}" type="button" style="background:#C4302B">▶ Ver video para explicarlo</button>`}`}
+   ${paraImprimir||!videoBase(I.titulo||e.t).ok?"":`<button class="btn" data-video="${x(e.t)}" type="button" style="background:#C4302B">▶ Ver video para explicarlo</button>`}`}
+/* Videos incluidos por tema (PDA); el maestro puede cambiarlos si quiere */
+const VIDEOS_BASE=[
+["desarrollo humano|reproduccion",""],
+["proporcionalidad","WfF9KSpGM9s"],
+["multiplicacion y division","9qwIhPrJ0fc"],
+["suma y resta","1QYwxdNPWpQ"],
+["volumen","np7lvxEF_08"],
+["perimetro|\\barea","lLcxn6i2V6w"],
+["tiempo|reloj","6xB3V65aX3g"],
+["medicion|longitud|masa|capacidad","hhH2KDrKW9Q"],
+["figuras y cuerpos","zblBZbPdzIc"],
+["cuerpos geometricos","5GLduNQ5kA4"],
+["figuras geometricas","SXONzObzFk0"],
+["consumo de agua","w8VrDPpxzz8"],
+["energia","SlCZkJmW9x8"],
+["datos","CvVZpYZcZls"],
+["fraccion","B7I2E78IxsI"],
+["decimales","-Q8LHMgeYgU"],
+["numeros naturales|estudio de los numeros","ymjzqaez1wU"],
+["sucesiones","Jme10PKO99Q"],
+["angulos","FMylO75AfX8"],
+["mayuscula|puntuacion|ortografia","Csf4F5IOP4Y"],
+["sistema solar|planetas","6pMLchWFAa8"],
+["discontinuo","UUilqenOMjI"],
+["anuncios|comentarios sobre em|empaques","VO4qo9997Uc"],
+["cuentos y poemas|poemas y canciones|sentido literal|figurado","h2J_52OkKJY"],
+["diversidad linguistica","3jp52V8AisI"],
+["autobiograf","wQGOBJMf1c8"],
+["resenas","_qjf_zgP4B4"],
+["cartas personales","wgPpm-FrcnQ"],
+["gestionar servicios|textos formales","EITToCwRvao"],
+["busqueda y manejo|indagacion","1Re9HkkuP_s"],
+["croquis|^mapas","kuwCxLQTVjw"],
+["resumen|expositivo|explicativo","FZNCpYJ4ej4"],
+["notas informativas","hh7QJ_zEtyg"],
+["entrevistas","2yO5IKgzyVw"],
+["encuestas","YZQWGpdk_dI"],
+["instructivo","cpzTyy0slf4"],
+["fabulas","awrELHQVQGE"],
+["adjetivos","fwR-fABQCws"],
+["triptico","sl9DCX_OTVc"],
+["teatral|dramatizada","IS8wDF0t-Bc"],
+["bienestar colectivo|servicios publicos","1_uwB1PaAEQ"],
+["pueblos originarios","9UWLAYVZxow"],
+["biodiversidad|mega diversidad","xeceKoDzQQ4"],
+["democracia","bKfPflVnNeM"],
+["migracion","FF8uOiDOhA8"],
+["territorio","Auq5VYgz1os"],
+["sociocultural","QT81GNe82aE"],
+["invasion|colonial","ZdVpSEL_gxc"],
+["discriminacion","61RBaOTs_4M"],
+["toma de decisiones","Ku4VFy7gs_Q"],
+["equidad de genero","DYnCOTCbnCY"],
+["familias como espacio","FNRSSqHNyos"],
+["sentido de comunidad","PjZqwlHg3Is"],
+["afectos|conflictos","iteAEkw8Ptk"],
+["manifestaciones culturales|tradiciones","7QrLgZcQFvo"]];
+function normVid(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim()}
+/* devuelve {url,ok}: ok=false si el tema no lleva video (tema sensible); url vacía si no hay video incluido */
+function videoBase(t){const n=normVid(t);for(const [re,id] of VIDEOS_BASE)if(new RegExp(re).test(n))return {ok:!!id,url:id?"https://www.youtube.com/watch?v="+id:""};return {ok:true,url:""}}
+function vidDe(v,t){const vb=videoBase(t);if(!vb.ok)return null;return v||vb.url||""}
 function gradoHijo(){const g=String((hijoActual()||{}).grupo||"").match(/[1-6]/);return g?g[0]:""}
 function busquedaVideo(tema,pda){const pal=String(pda||"").replace(/[«»"(),.;:]/g," ").split(/\s+/).filter(w=>w.length>3).slice(0,8).join(" ");
   return "https://www.youtube.com/results?search_query="+encodeURIComponent(`${tema} ${pal} ${gradoHijo()?gradoHijo()+"° grado ":""}primaria explicación`)}
 function mostrarAvisoVideo(titulo,desc,url,elegido){let m=$("#mVid");if(!m){m=document.createElement("div");m.id="mVid";m.style.cssText="position:fixed;inset:0;background:#000a;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px";document.body.appendChild(m)}
   m.innerHTML=`<div style="background:#fff;border-radius:18px;max-width:420px;width:100%;padding:20px;max-height:90vh;overflow:auto"><h2 style="margin:0 0 8px">▶ Video para explicar</h2><p style="margin:0"><b>${esc(titulo)}</b></p>${desc?`<p class="muted" style="margin:4px 0 0">${esc(desc)}</p>`:""}
    <div class="ig-box ig-idea" style="margin:12px 0"><b>📶 Aviso:</b> los videos se reproducen con los datos de su plan celular o con su conexión wifi.</div>
-   ${elegido?`<p class="muted">Video elegido por el maestro.</p>`:`<p class="muted">Se abrirá una búsqueda en YouTube de este aprendizaje para su grado. Véanlo juntos y elijan un video corto.</p>`}
+   ${elegido?`<p class="muted">Video recomendado por la escuela para este tema.</p>`:`<p class="muted">Se abrirá una búsqueda en YouTube de este aprendizaje para su grado. Véanlo juntos y elijan un video corto.</p>`}
    <a class="btn am" id="bVidOk" href="${esc(url)}" target="_blank" rel="noopener">Aceptar y ver video</a><button class="btn sec" id="bVidNo" type="button">Cancelar</button></div>`;m.hidden=false}
 function avisoVideo(t){const h=hijoActual(),A=h&&h.avance,e=A&&(A.ejercicios||[]).find(x=>x.t===t);if(!e)return;const I=e.info||{};
-  mostrarAvisoVideo(I.titulo||e.t,I.pda||"",I.video||busquedaVideo(I.titulo||e.t,I.pda),!!I.video)}
-function avisoVideoPda(i){const A=(hijoActual()||{}).avance,x=A&&(A.pdas||[])[+i];if(!x)return;mostrarAvisoVideo(x.t,x.d,x.v||busquedaVideo(x.t,x.d),!!x.v)}
+  const u=vidDe(I.video,I.titulo||e.t);if(u===null)return;mostrarAvisoVideo(I.titulo||e.t,I.pda||"",u||busquedaVideo(I.titulo||e.t,I.pda),!!u)}
+function avisoVideoPda(i){const A=(hijoActual()||{}).avance,x=A&&(A.pdas||[])[+i];if(!x)return;const u=vidDe(x.v,x.t);if(u===null)return;mostrarAvisoVideo(x.t,x.d,u||busquedaVideo(x.t,x.d),!!u)}
 function abrirInfo(t){const h=hijoActual(),A=h&&h.avance,e=A&&(A.ejercicios||[]).find(x=>x.t===t);if(!e||!e.info)return;
   let m=$("#mInfo");if(!m){m=document.createElement("div");m.id="mInfo";document.body.appendChild(m)}
   m.innerHTML=`<div class="hoja">${infoHTML(e)}<button class="btn" id="bInfoPr" type="button">🖨 Imprimir</button><button class="btn sec" id="bInfoX" type="button">Cerrar</button></div>`;m.hidden=false;m.scrollTop=0;m.dataset.t=t;document.body.style.overflow="hidden"}
@@ -340,7 +403,7 @@ addEventListener("appinstalled",()=>{toast("¡Listo! Abra la app desde el ícono
 /* ---------- ejemplo ---------- */
 function demo(){const dias=[],d=new Date();while(dias.length<20){if(d.getDay()>0&&d.getDay()<6){dias.unshift(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))}d.setDate(d.getDate()-1)}
   const v=dias.map((f,i)=>({f,v:i===4?"F":i===11?"R":i===15?"J":"P"})),hoy=hoyISO(),dm=f=>f.slice(8)+"/"+f.slice(5,7)+"/"+f.slice(0,4);
-  return {ok:true,hijos:[{id:"x1",nombre:"Alonzo Sulspicio De la Garza Martí",grupo:"6°A",avance:{f:hoy,sem:"warn",global:72,prom:8.1,campos:[{n:"Lenguajes",cal:8.5,p:84},{n:"Saberes y Pensamiento Científico",cal:7.2,p:63},{n:"Ética, Naturaleza y Sociedades",cal:8.4,p:null},{n:"De lo Humano y lo Comunitario",cal:9,p:null}],
+  return {ok:true,hijos:[{id:"x1",nombre:"Alonzo Sulspicio De la Garza Martí",grupo:"6°A",avance:{apoyo:{areas:["🎯 Atención y concentración"],acts:[{ic:"🎯",t:"Rutina con horario fijo",d:"Hagan la tarea siempre a la misma hora, en una mesa sin tele ni celular cerca."},{ic:"🎯",t:"Tareas en pedacitos",d:"Divida la tarea en partes de 10 minutos. Al terminar cada parte, una pausa corta (tomar agua, estirarse)."},{ic:"🎯",t:"Juegos de memoria y atención",d:"Memorama, «Simón dice», encontrar diferencias o armar rompecabezas 15 minutos al día."}]},f:hoy,sem:"warn",global:72,prom:8.1,campos:[{n:"Lenguajes",cal:8.5,p:84},{n:"Saberes y Pensamiento Científico",cal:7.2,p:63},{n:"Ética, Naturaleza y Sociedades",cal:8.4,p:null},{n:"De lo Humano y lo Comunitario",cal:9,p:null}],
       pdas:[{c:"Lenguajes",t:"Textos expositivos",p:90},{c:"Lenguajes",t:"Uso de mayúsculas y puntos",d:"Usa mayúsculas al inicio de oraciones y en nombres propios, y el punto para separar ideas.",p:78},{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",d:"Identifica, representa y compara fracciones equivalentes en situaciones cotidianas.",p:55},{c:"Saberes y Pensamiento Científico",t:"Perímetro y área",d:"Calcula el perímetro y el área de rectángulos y cuadrados.",p:68},{c:"Saberes y Pensamiento Científico",t:"El sistema solar",p:85}],
       fort:["Textos expositivos","El sistema solar"],
       ejercicios:[{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",urg:true,info:{titulo:"Fracciones equivalentes",pda:"Identifica, representa y compara fracciones equivalentes en situaciones cotidianas.",meta:"Reconocer fracciones que valen lo mismo aunque se escriban diferente.",idea:"Son fracciones que representan la misma parte de un entero, como 1/2 y 2/4.",pasos:["Dibujen un entero (una tortilla o un rectángulo) y pártanlo a la mitad: eso es 1/2.","Ahora parte cada mitad en 2: quedan 4 partes y tomamos 2, o sea 2/4. ¡Es la misma cantidad!","Regla: si multiplicas (o divides) arriba y abajo por el mismo número, la fracción vale lo mismo.","Practiquen: 1/3 = 2/6 = 3/9 (multiplicando por 2 y por 3)."],ejemplo:"1/2 = 2/4 = 4/8: la misma mitad de la pizza, en pedazos más chicos.",resuelto:{q:"Completa: 3/4 = ?/8",r:"6/8 (multiplico arriba y abajo por 2)"},ayuda:"Usen objetos reales para partir (papel, tortilla) antes de usar números.",casa:"Al repartir comida, pregúntele qué fracción le tocó a cada quien."},recuerda:"Dos fracciones son equivalentes si representan la misma parte. Ejemplo: 1/2 = 2/4.",ejs:[{q:"Escribe una fracción equivalente a 1/3.",r:"2/6 (también 3/9)"},{q:"¿Es igual 2/4 que 1/2?",r:"Sí"},{q:"Completa: 3/4 = ?/8",r:"6"}],urg:true,consejo:"Usen una pizza o tortilla de papel para partir en mitades, cuartos y octavos."},
