@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="8">
+<meta name="app-ver" content="10">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -79,6 +79,20 @@ main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main i
   <div class="gr" id="sub">Avisos y asistencia de su hijo(a)</div>
 </header>
 <main>
+  <div class="card" id="cInst" hidden>
+    <h2>📲 Cómo instalar la app</h2>
+    <p class="muted">Queda como cualquier app en su celular y así le llegan los avisos.</p>
+    <div style="display:flex;gap:8px;margin:10px 0"><button class="btn sec" id="tAnd" type="button" style="margin:0">🤖 Tengo Android</button><button class="btn sec" id="tIph" type="button" style="margin:0">🍎 Tengo iPhone</button></div>
+    <div id="pAnd" hidden>
+      <button class="btn am" id="bInstalar" type="button" hidden>📲 Instalar ahora</button>
+      <ol class="pasos" style="font-size:18px"><li>Abra el enlace en <b>Chrome</b> (el navegador redondo de colores).</li><li>Toque los <b>tres puntitos ⋮</b> de arriba a la derecha.</li><li>Toque <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li><li>Toque <b>Instalar</b>.</li><li>En su pantalla aparece el ícono azul <b>Padres BJ</b>: ábralo desde ahí.</li></ol>
+      <a class="btn sec" id="aChrome" href="#" style="display:none">Abrir en Chrome</a>
+    </div>
+    <div id="pIph" hidden>
+      <ol class="pasos" style="font-size:18px"><li>Abra el enlace en <b>Safari</b> (la brújula azul).</li><li>Toque el botón <b>Compartir</b> ⬆️ (abajo, en medio).</li><li>Baje un poco y toque <b>Agregar a pantalla de inicio</b>.</li><li>Toque <b>Agregar</b> (arriba a la derecha).</li><li>Abra la app desde el ícono nuevo <b>Padres BJ</b>.</li></ol>
+      <p class="muted">Para recibir avisos, el iPhone debe tener iOS 16.4 o más reciente (Ajustes › General › Información).</p>
+    </div>
+  </div>
   <!-- ENTRADA -->
   <section id="vEntrar" hidden>
     <div class="card">
@@ -93,11 +107,6 @@ main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main i
         <div class="err" id="eEntrar"></div>
       </form>
       <button class="btn sec" id="bDemo" type="button">Ver cómo funciona (ejemplo)</button>
-    </div>
-    <div class="card" id="cInstalar">
-      <h2>Póngala en su pantalla</h2>
-      <div id="instAndroid"><p>En <b>Chrome</b> toque los tres puntos <b>⋮</b> y elija <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</p><button class="btn am" id="bInstalar" type="button" hidden>Instalar la app</button></div>
-      <div id="instIphone" hidden><ol class="pasos"><li>Abra esta página en <b>Safari</b>.</li><li>Toque <b>Compartir</b> (el cuadro con la flecha ⬆️).</li><li>Elija <b>Agregar a pantalla de inicio</b>.</li><li>Abra la app desde el ícono nuevo.</li></ol></div>
     </div>
   </section>
 
@@ -163,7 +172,9 @@ async function cargar(silencio){if(S.demo){await avisosDemo();S.datos=demo();con
 
 /* ---------- pantalla ---------- */
 function vista(){const app=!!(S.tel||S.demo);$("#vEntrar").hidden=app;$("#vApp").hidden=!app;
-  if(!app){$("#tit").textContent="Bienvenido";$("#sub").textContent="Avisos y asistencia de su hijo(a)";$("#instIphone").hidden=!esIOS;$("#instAndroid").hidden=esIOS;$("#cInstalar").hidden=instalada()}}
+  $("#cInst").hidden=instalada();if(!$("#pAnd").dataset.ini){$("#pAnd").dataset.ini=1;verInst(esIOS?"iph":"and")}
+  if(!app){$("#tit").textContent="Bienvenido";$("#sub").textContent="Avisos y asistencia de su hijo(a)"}}
+function verInst(k){$("#pAnd").hidden=k!=="and";$("#pIph").hidden=k!=="iph";$("#tAnd").className="btn "+(k==="and"?"":"sec");$("#tIph").className="btn "+(k==="iph"?"":"sec");const a=$("#aChrome");if(a){a.href=urlChrome();a.style.display=esAndroid()&&!window.__pi?"block":"none"}}
 function hijoActual(){const H=(S.datos&&S.datos.hijos)||[];return H.find(h=>h.id===S.hijo)||H[0]}
 function pintar(sinRed){vista();const D=S.datos;if(!D)return;const H=D.hijos||[],h=hijoActual();if(!h)return;S.hijo=h.id;
   $("#demoBan").hidden=!S.demo;if(D.escuela)$("#escN").textContent=D.escuela+" · Padres de familia";
@@ -195,13 +206,29 @@ function pintarAvance(h){const c=$("#cAvance"),A=h&&h.avance;if(!A){c.hidden=tru
    ${Object.keys(porC).length?`<div class="av-sec"><details><summary><b>Ver temas (aprendizajes) uno por uno</b></summary>${Object.keys(porC).map(k=>`<p class="muted" style="margin:10px 0 2px"><b>${esc(k)}</b></p>${porC[k].map(x=>`<div class="tema"><span class="sem" style="background:${colP(x.p)}"></span><span class="t">${esc(x.t)}</span><small>${TXT_P(x.p)}</small></div>`).join("")}`).join("")}
      <p class="muted" style="margin-top:8px">🟢 Muy bien · 🟡 En proceso · 🔴 Necesita apoyo</p></details></div>`:""}
    ${(A.fort||[]).length?`<div class="av-sec"><h3>👏 Lo que hace bien</h3>${A.fort.map(t=>`<span class="chip2">${esc(t)}</span>`).join("")}<p class="muted">Felicítelo(a) por esto: lo motiva a seguir.</p></div>`:""}
-   ${(A.ejercicios||[]).length?`<div class="av-sec"><h3>📘 Para practicar en casa</h3><p class="muted">10 minutos al día. Lean juntos la explicación, resuelvan y después vean la respuesta.</p>${A.ejercicios.map(e=>`<div class="ej"><b>${esc(e.t)}</b><br><span class="muted">${esc(e.c)}</span>${e.recuerda?`<p style="margin:6px 0">💡 ${esc(e.recuerda)}</p>`:""}
+   ${(A.ejercicios||[]).length?`<div class="av-sec"><h3>📘 Para practicar en casa</h3><p class="muted">10 minutos al día. Empiece por lo <b style="color:var(--fal)">urgente</b>: lean juntos la explicación, resuelvan y después vean la respuesta.</p>${A.ejercicios.slice().sort((x,y)=>(y.urg?1:0)-(x.urg?1:0)).map(e=>`<div class="ej" style="${e.urg?"border-left:5px solid var(--fal)":"border-left:5px solid var(--ret)"}">${e.urg?`<span class="pill" style="background:var(--fal);color:#fff;margin:0 0 4px">🔴 Urgente</span><br>`:`<span class="pill" style="margin:0 0 4px">🟡 Para reforzar</span><br>`}<b>${esc(e.t)}</b><br><span class="muted">${esc(e.c)}</span>${e.recuerda?`<p style="margin:6px 0">💡 ${esc(e.recuerda)}</p>`:""}
      ${(e.ejs||[]).map((x,k)=>`<p style="margin:8px 0 0"><b>${k+1}.</b> ${esc(x.q)}</p><details class="resp"><summary>Ver respuesta</summary><div>${esc(x.r)}</div></details>`).join("")}
      ${e.consejo?`<p class="muted" style="margin-top:8px">🏠 ${esc(e.consejo)}</p>`:""}</div>`).join("")}</div>`:(A.sugerencias||[]).length?`<div class="av-sec"><h3>🏠 Para apoyar en casa</h3>${A.sugerencias.map(t=>`<p>• ${esc(t)}</p>`).join("")}</div>`:""}
    ${A.lectura?`<div class="av-sec"><h3>📖 Lectura para hoy</h3><div class="lect"><b>${esc(A.lectura.titulo)}</b>\n\n${esc(A.lectura.texto)}</div>${(A.lectura.preguntas||[]).length?`<p style="margin:10px 0 4px"><b>Después de leer, pregúntele:</b></p>${A.lectura.preguntas.map((q,k)=>`<p style="margin:4px 0">${k+1}. ${esc(q)}</p>`).join("")}<p class="muted">Que responda con sus palabras y busque la respuesta en el texto.</p>`:""}</div>`:""}
    ${A.calc&&(A.calc.items||[]).length?`<div class="av-sec"><h3>🧮 Cálculo mental <span class="muted" style="font-weight:400">· nivel ${esc(A.calc.nivel)}</span></h3><p class="muted">Dígale las operaciones en voz alta; que responda sin lápiz.</p><div class="calc">${A.calc.items.map(x=>`<div>${esc(x.q)}</div>`).join("")}</div>
      <details class="resp"><summary>Ver respuestas</summary><div>${A.calc.items.map((x,k)=>`${esc(x.q)} = ${esc(x.r)}`).join("<br>")}</div></details></div>`:""}
+   ${(A.ejercicios||[]).length||A.lectura||(A.calc&&A.calc.items)?`<button class="btn" id="bImpr" type="button">🖨 Imprimir actividades</button>`:""}
    <p class="muted" style="margin-top:12px">Actualizado por la escuela: ${esc(fLarga(A.f))}</p>`}
+function imprimirActividades(){const h=hijoActual(),A=h&&h.avance;if(!A)return;const e=esc,resp=[];let k=0;
+  let html=`<h1>Actividades para casa</h1><p class="sub"><b>${e(h.nombre)}</b> · ${e(h.grupo)} · ${e((S.datos&&S.datos.escuela)||"Esc. Lic. Benito Juárez")} · ${e(fLarga(A.f))}</p>
+   <p class="nota">10 a 15 minutos al día. Empiecen por lo urgente. Las respuestas están al final.</p>`;
+  (A.ejercicios||[]).slice().sort((x,y)=>(y.urg?1:0)-(x.urg?1:0)).forEach(x=>{html+=`<h2>${x.urg?"🔴 Urgente · ":""}${e(x.t)}</h2>${x.recuerda?`<p class="caja">💡 ${e(x.recuerda)}</p>`:""}`;
+    (x.ejs||[]).forEach(q=>{k++;resp.push(`${k}) ${q.r}`);html+=`<p><b>${k}.</b> ${e(q.q)}</p><p class="lin">_______________________________________________________________</p>`});
+    if(x.consejo)html+=`<p class="tip">🏠 ${e(x.consejo)}</p>`});
+  if(A.lectura){html+=`<h2>📖 Lectura: ${e(A.lectura.titulo)}</h2><p class="caja">${e(A.lectura.texto)}</p>`+(A.lectura.preguntas||[]).map((q,i)=>`<p><b>${i+1}.</b> ${e(q)}</p><p class="lin">_______________________________________________________________</p>`).join("")}
+  if(A.calc&&(A.calc.items||[]).length){html+=`<h2>🧮 Cálculo mental (nivel ${e(A.calc.nivel)})</h2><table>${A.calc.items.reduce((rows,x,i)=>{if(i%2===0)rows.push([]);rows[rows.length-1].push(x);return rows},[]).map(r=>`<tr>${r.map(x=>`<td>${e(x.q)} = ______</td>`).join("")}</tr>`).join("")}</table>`;
+    resp.push("Cálculo mental: "+A.calc.items.map(x=>`${x.q} = ${x.r}`).join(" · "))}
+  if(resp.length)html+=`<div class="resp"><h2>Respuestas (para revisar juntos)</h2>${resp.map(r=>`<p>${e(r)}</p>`).join("")}</div>`;
+  const doc=`<!doctype html><html><head><meta charset="utf-8"><title>Actividades para casa</title><style>@page{size:letter;margin:14mm}body{font:12.5pt Arial,sans-serif;color:#111}h1{font-size:18pt;color:#1D4E89;margin:0}h2{font-size:14pt;color:#1D4E89;margin:16px 0 6px}
+   .sub{margin:2px 0 8px}.nota,.tip{font-size:11pt;color:#444}.caja{border:1px solid #bbb;border-radius:6px;padding:8px 10px;background:#f6f8fb;white-space:pre-wrap}.lin{color:#999;margin:0 0 6px}
+   table{width:100%;border-collapse:collapse}td{border:1px solid #bbb;padding:10px;font-size:14pt}.resp{page-break-before:always}</style></head><body>${html}</body></html>`;
+  const f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+  const d=f.contentWindow.document;d.open();d.write(doc);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(err){toast("No se pudo abrir la impresión.")}setTimeout(()=>f.remove(),60000)},400)}
 /* ---------- avisos al celular ---------- */
 function soportaPush(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window}
 function esAndroid(){return /Android/i.test(navigator.userAgent)}
@@ -214,11 +241,9 @@ function pintarAvisos(){const c=$("#cAvisos"),demo=!!S.demo,listo=demo?S.demoPus
   if(listo&&soportaPush()&&Notification.permission==="granted"){if(demo){c.hidden=false;c.innerHTML=`<h2>✅ Avisos de prueba activados</h2><p>Número: <b>${esc(S.demoTel||"")}</b>. Cuando la escuela mande el aviso, le sonará el celular.</p>`}else c.hidden=true;return}
   c.hidden=false;
   /* iPhone sin instalar */
-  if(esIOS&&!instalada()){c.innerHTML=`<h2>${tit}</h2>${pasoTxt(1,"Toque el botón Compartir")}<p style="margin:-4px 0 10px 44px">Es el cuadrito con flecha hacia arriba <b style="font-size:22px">⬆️</b>, abajo en la pantalla.</p>${pasoTxt(2,"Toque «Agregar a pantalla de inicio»")}${pasoTxt(3,"Abra la app desde el ícono nuevo")}<p class="muted">Ahí aparecerá el botón para activar los avisos.</p>`;return}
+  if(esIOS&&!instalada()){c.innerHTML=`<h2>${tit}</h2><p>Primero instale la app con los pasos de <b>📲 Cómo instalar la app</b> (arriba). Después ábrala desde el ícono y aquí aparecerá el botón para activar los avisos.</p>`;return}
   /* Android sin instalar: primero instalar */
-  if(esAndroid()&&!instalada()){c.innerHTML=`<h2>${tit}</h2>${pasoTxt(1,"Instale la app")}${window.__pi?`<button class="btn" id="bInst2" type="button">📲 Instalar la app</button>`:`<a class="btn" href="${urlChrome()}">📲 Abrir en Chrome para instalar</a><p class="muted" style="margin-top:8px">Si ya está en Chrome: toque los tres puntos <b>⋮</b> de arriba y elija <b>Instalar app</b>.</p>`}
-    <p class="muted" style="margin-top:12px">Después abra la app desde el ícono <b>Padres BJ</b> y toque <b>Activar avisos</b>.</p>
-    <details style="margin-top:8px"><summary class="muted">No puedo instalarla</summary>${tel}${btnAct}</details>`;return}
+  if(esAndroid()&&!instalada()){c.innerHTML=`<h2>${tit}</h2><p>Primero instale la app con los pasos de <b>📲 Cómo instalar la app</b> (arriba). Después ábrala desde el ícono <b>Padres BJ</b> y toque <b>Activar avisos</b>.</p><details style="margin-top:8px"><summary class="muted">No puedo instalarla</summary>${tel}${btnAct}</details>`;return}
   if(!soportaPush()){c.innerHTML=`<h2>${tit}</h2><p>Este navegador no puede recibir avisos. Abra la app en <b>Chrome</b> (Android) o <b>Safari</b> (iPhone).</p>${esAndroid()?`<a class="btn" href="${urlChrome()}">Abrir en Chrome</a>`:""}<p class="muted">Aunque no lleguen notificaciones, aquí verá todos los avisos.</p>`;return}
   if(Notification.permission==="denied"){c.innerHTML=`<h2>🔕 Los avisos están apagados en este celular</h2><p>Hay que prenderlos una sola vez:</p>
     ${pasoTxt(1,"Abra los <u>Ajustes</u> del celular ⚙️")}${pasoTxt(2,"Toque «Aplicaciones»")}${pasoTxt(3,(instalada()?"Busque «Padres BJ»":"Busque «Chrome»")+" › Notificaciones › Activar")}
@@ -259,6 +284,8 @@ document.addEventListener("click",async e=>{const t=e.target;
     if(!S.demo)mandar({accion:"pLeido",tel:S.tel,ap:S.ap,ids:[id]}).catch(()=>{});return}
   if(t.id==="bPush"){activarPush();return}
   if(t.id==="bPushDemo"){activarPushDemo();return}
+  if(t.id==="bImpr"){imprimirActividades();return}
+  if(t.id==="tAnd"){verInst("and");return}if(t.id==="tIph"){verInst("iph");return}
   if(t.id==="bInst2"&&window.__pi){window.__pi.prompt();const ch=await window.__pi.userChoice;window.__pi=null;if(ch&&ch.outcome==="accepted")toast("¡Listo! Abra la app desde el ícono Padres BJ.");pintarAvisos();return}
   if(t.id==="bAct"){cargar();return}
   if(t.id==="bSalir"){if(t.dataset.conf!=="1"){t.dataset.conf="1";t.textContent="¿Seguro? Toque otra vez";setTimeout(()=>{t.dataset.conf="";t.textContent="Salir de este celular"},4000);return}salir();return}
@@ -276,7 +303,9 @@ function demo(){const dias=[],d=new Date();while(dias.length<20){if(d.getDay()>0
   return {ok:true,hijos:[{id:"x1",nombre:"Alonzo Sulspicio De la Garza Martí",grupo:"6°A",avance:{f:hoy,sem:"warn",global:72,prom:8.1,campos:[{n:"Lenguajes",cal:8.5,p:84},{n:"Saberes y Pensamiento Científico",cal:7.2,p:63},{n:"Ética, Naturaleza y Sociedades",cal:8.4,p:null},{n:"De lo Humano y lo Comunitario",cal:9,p:null}],
       pdas:[{c:"Lenguajes",t:"Textos expositivos",p:90},{c:"Lenguajes",t:"Uso de mayúsculas y puntos",p:78},{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",p:55},{c:"Saberes y Pensamiento Científico",t:"Perímetro y área",p:68},{c:"Saberes y Pensamiento Científico",t:"El sistema solar",p:85}],
       fort:["Textos expositivos","El sistema solar"],
-      ejercicios:[{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",recuerda:"Dos fracciones son equivalentes si representan la misma parte. Ejemplo: 1/2 = 2/4.",ejs:[{q:"Escribe una fracción equivalente a 1/3.",r:"2/6 (también 3/9)"},{q:"¿Es igual 2/4 que 1/2?",r:"Sí"},{q:"Completa: 3/4 = ?/8",r:"6"}],consejo:"Usen una pizza o tortilla de papel para partir en mitades, cuartos y octavos."}],
+      ejercicios:[{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",urg:true,recuerda:"Dos fracciones son equivalentes si representan la misma parte. Ejemplo: 1/2 = 2/4.",ejs:[{q:"Escribe una fracción equivalente a 1/3.",r:"2/6 (también 3/9)"},{q:"¿Es igual 2/4 que 1/2?",r:"Sí"},{q:"Completa: 3/4 = ?/8",r:"6"}],urg:true,consejo:"Usen una pizza o tortilla de papel para partir en mitades, cuartos y octavos."},
+        {c:"Saberes y Pensamiento Científico",t:"Perímetro y área",urg:false,recuerda:"El perímetro es lo que mide el contorno (se suman los lados). El área es lo que mide la superficie (en un rectángulo: base × altura).",ejs:[{q:"Un rectángulo mide 5 cm de base y 3 cm de altura. ¿Cuál es su perímetro?",r:"16 cm (5+3+5+3)"},{q:"¿Cuál es el área de ese rectángulo?",r:"15 cm² (5 × 3)"},{q:"Un cuadrado mide 4 cm por lado. ¿Cuál es su perímetro?",r:"16 cm"}],consejo:"Midan juntos una mesa o una puerta con una cinta y calculen su contorno."},
+        {c:"Lenguajes",t:"Uso de mayúsculas y puntos",urg:false,recuerda:"Se usa mayúscula al empezar un escrito, después de un punto y en nombres propios. El punto marca el final de una idea.",ejs:[{q:"Corrige: hoy fui con maría al parque. jugamos mucho",r:"Hoy fui con María al parque. Jugamos mucho."},{q:"¿Por qué «Monterrey» lleva mayúscula?",r:"Porque es un nombre propio (de una ciudad)."},{q:"Escribe dos oraciones sobre tu día con mayúsculas y puntos.",r:"Respuesta libre: revise que cada oración empiece con mayúscula y termine con punto."}],consejo:"Pídale que le escriba un recado de 3 renglones y revísenlo juntos."}],
       lectura:{titulo:"Las abejas y la miel",texto:"Las abejas viven en colmenas y trabajan en equipo. Unas buscan el néctar de las flores, otras cuidan a las crías y otras protegen la entrada. Con el néctar hacen la miel, que guardan para el invierno. Además, al volar de flor en flor llevan polen, y así ayudan a que crezcan frutas y verduras.",preguntas:["¿Dónde viven las abejas?","¿Qué hacen con el néctar?","¿Por qué son importantes para las plantas?"]},
       calc:{nivel:"Avanzado",items:[{q:"25 × 4",r:"100"},{q:"50% de 80",r:"40"},{q:"1/4 de 36",r:"9"},{q:"1 000 − 375",r:"625"},{q:"3.5 × 10",r:"35"},{q:"144 ÷ 12",r:"12"}]}},asis:{hoy:v[v.length-1].f===hoy?"P":"",dias:v},msgs:[
     {id:"d1",fecha:dm(hoy),hora:"08:15",tipo:"Asistencia",titulo:"Llegó a tiempo",texto:"Alonzo llegó a tiempo a la escuela.",de:"Mtro. Alejandro"},
