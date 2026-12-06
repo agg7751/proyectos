@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="4">
+<meta name="app-ver" content="5">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -188,7 +188,7 @@ function pintarAvisos(){const c=$("#cAvisos");if(S.demo){c.hidden=false;
   c.innerHTML=`<h2>🔔 Reciba los avisos en su celular</h2><p>Le llegará una notificación cuando la escuela mande un aviso, como un mensaje.</p><button class="btn am" id="bPush" type="button">Activar avisos</button>`}
 const b64=s=>{const p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
 async function activarPush(){const b=$("#bPush");if(b){b.disabled=true;b.textContent="Activando…"}
-  try{const perm=await Notification.requestPermission();if(perm!=="granted"){toast("Para recibir avisos, toque «Permitir».");pintarAvisos();return}
+  try{const perm=await Notification.requestPermission();if(perm!=="granted"){const c=$("#cAvisos");c.innerHTML=(esIOS?`<h2>🔔 Falta permitir las notificaciones</h2><ol class="pasos"><li>Abra <b>Configuración</b> del iPhone › <b>Notificaciones</b>.</li><li>Busque <b>Padres BJ</b> y active <b>Permitir notificaciones</b>.</li><li>Regrese aquí y toque el botón otra vez.</li></ol>`:`<h2>🔔 Falta permitir las notificaciones</h2><ol class="pasos"><li>Toque el ícono a la izquierda de la dirección (arriba, junto a «controlescolarmx.com»).</li><li>Entre a <b>Permisos</b> › <b>Notificaciones</b> y elija <b>Permitir</b>.</li><li>Regrese aquí y toque el botón otra vez.</li></ol>`)+`<button class="btn am" id="bPush" type="button">Ya las permití</button>`;return}
     const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
     await guardarYo();
@@ -199,7 +199,7 @@ async function activarPush(){const b=$("#bPush");if(b){b.disabled=true;b.textCon
 
 async function activarPushDemo(){const tel=($("#dTel")||{}).value?$("#dTel").value.replace(/\D/g,"").slice(-10):"",b=$("#bPushDemo");
   if(tel.length!==10){toast("Escriba los 10 dígitos de su celular.");return}if(b){b.disabled=true;b.textContent="Activando…"}
-  try{const perm=await Notification.requestPermission();if(perm!=="granted"){toast("Para recibir el aviso, toque «Permitir».");if(b){b.disabled=false;b.textContent="Recibir avisos de prueba"}return}
+  try{const perm=await Notification.requestPermission();if(perm!=="granted"){const c=$("#cAvisos");c.innerHTML=(esIOS?`<h2>🔔 Falta permitir las notificaciones</h2><ol class="pasos"><li>Abra <b>Configuración</b> del iPhone › <b>Notificaciones</b>.</li><li>Busque <b>Padres BJ</b> y active <b>Permitir notificaciones</b>.</li><li>Regrese aquí y toque el botón otra vez.</li></ol>`:`<h2>🔔 Falta permitir las notificaciones</h2><ol class="pasos"><li>Toque el ícono a la izquierda de la dirección (arriba, junto a «controlescolarmx.com»).</li><li>Entre a <b>Permisos</b> › <b>Notificaciones</b> y elija <b>Permitir</b>.</li><li>Regrese aquí y toque el botón otra vez.</li></ol>`)+`<input id="dTel" type="tel" inputmode="numeric" value="${esc(tel)}"><button class="btn am" id="bPushDemo" type="button">Recibir avisos de prueba</button>`;return}
     const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
     try{const c=await caches.open("padresbj-yo");await c.put("__yo",new Response(JSON.stringify({tel,ap:"DEMO"})))}catch(e){}
     const ua=navigator.userAgent,eq=(esIOS?"iPhone":/Android/.test(ua)?"Android":"Computadora")+" (demostración)";
