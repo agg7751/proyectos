@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="1">
+<meta name="app-ver" content="2">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -66,7 +66,7 @@ main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main i
 </head>
 <body>
 <header>
-  <div class="esc"><span>Esc. Lic. Benito Juárez · Padres de familia</span><span id="ver"></span></div>
+  <div class="esc"><span id="escN">Esc. Lic. Benito Juárez · Padres de familia</span><span id="ver"></span></div>
   <h1 id="tit">Bienvenido</h1>
   <div class="gr" id="sub">Avisos y asistencia de su hijo(a)</div>
 </header>
@@ -156,7 +156,7 @@ function vista(){const app=!!(S.tel||S.demo);$("#vEntrar").hidden=app;$("#vApp")
   if(!app){$("#tit").textContent="Bienvenido";$("#sub").textContent="Avisos y asistencia de su hijo(a)";$("#instIphone").hidden=!esIOS;$("#instAndroid").hidden=esIOS;$("#cInstalar").hidden=instalada()}}
 function hijoActual(){const H=(S.datos&&S.datos.hijos)||[];return H.find(h=>h.id===S.hijo)||H[0]}
 function pintar(sinRed){vista();const D=S.datos;if(!D)return;const H=D.hijos||[],h=hijoActual();if(!h)return;S.hijo=h.id;
-  $("#demoBan").hidden=!S.demo;
+  $("#demoBan").hidden=!S.demo;if(D.escuela)$("#escN").textContent=D.escuela+" · Padres de familia";
   $("#tit").textContent=nombrePila(h.nombre);$("#sub").textContent=h.nombre+" · "+h.grupo;
   $("#hijos").innerHTML=H.length>1?H.map(x=>`<button class="hijo" data-h="${esc(x.id)}" aria-pressed="${x.id===h.id}">${esc(nombrePila(x.nombre))}${(x.msgs||[]).some(m=>!m.leido)?" •":""}</button>`).join(""):"";
   const A=h.asis||{dias:[],hoy:""},TX={P:["✅","Llegó a tiempo"],R:["⏰","Llegó tarde"],F:["❌","No asistió"],J:["📝","Falta justificada"],"":["⏳","Aún no se pasa lista"]},t=TX[A.hoy||""]||TX[""];
