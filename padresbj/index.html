@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="11">
+<meta name="app-ver" content="12">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -239,7 +239,16 @@ function infoHTML(e,paraImprimir){const I=e.info||{},x=esc;
    ${I.idea?`<div class="ig-box ig-idea"><b>¿Qué es?</b><br>${x(I.idea)}</div>`:""}
    ${(I.pasos||[]).length?`<h3 style="margin:14px 0 4px">Paso a paso</h3>${I.pasos.map((p,k)=>`<div class="ig-paso"><span>${k+1}</span><div style="padding-top:6px">${x(p)}</div></div>`).join("")}`:""}
    ${I.ejemplo||I.resuelto?`<div class="ig-box ig-ej"><b>Ejemplo</b><br>${I.ejemplo?x(I.ejemplo):""}${I.resuelto?`<br><br><b>Ejercicio resuelto:</b> ${x(I.resuelto.q)}<br>➡️ <b>${x(I.resuelto.r)}</b>`:""}</div>`:""}
-   ${I.ayuda||I.casa?`<div class="ig-box ig-ay"><b>Cómo ayudarle en casa</b>${I.ayuda?`<br>${x(I.ayuda)}`:""}${I.casa?`<br>🏠 ${x(I.casa)}`:""}</div>`:""}`}
+   ${I.ayuda||I.casa?`<div class="ig-box ig-ay"><b>Cómo ayudarle en casa</b>${I.ayuda?`<br>${x(I.ayuda)}`:""}${I.casa?`<br>🏠 ${x(I.casa)}`:""}</div>`:""}
+   ${paraImprimir?"":`<button class="btn" data-video="${x(e.t)}" type="button" style="background:#C4302B">▶ Ver video del tema</button>`}`}
+function urlVideo(e){const h=hijoActual(),I=e.info||{};if(I.video)return I.video;const g=String((h&&h.grupo)||"").match(/[1-6]/);
+  return "https://www.youtube.com/results?search_query="+encodeURIComponent(`${I.titulo||e.t} ${g?g[0]+"° grado ":""}primaria explicación para niños`)}
+function avisoVideo(t){const h=hijoActual(),A=h&&h.avance,e=A&&(A.ejercicios||[]).find(x=>x.t===t);if(!e)return;const url=urlVideo(e),elegido=!!(e.info&&e.info.video);
+  let m=$("#mVid");if(!m){m=document.createElement("div");m.id="mVid";m.style.cssText="position:fixed;inset:0;background:#000a;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px";document.body.appendChild(m)}
+  m.innerHTML=`<div style="background:#fff;border-radius:18px;max-width:420px;width:100%;padding:20px"><h2 style="margin:0 0 8px">▶ Video del tema</h2><p><b>${esc(e.t)}</b></p>
+   <div class="ig-box ig-idea" style="margin:12px 0"><b>📶 Aviso:</b> los videos se reproducen con los datos de su plan celular o con su conexión wifi.</div>
+   ${elegido?`<p class="muted">Video elegido por el maestro.</p>`:`<p class="muted">Se abrirá una búsqueda en YouTube del tema para su grado. Véanlo juntos y elijan un video corto.</p>`}
+   <a class="btn am" id="bVidOk" href="${esc(url)}" target="_blank" rel="noopener">Aceptar y ver video</a><button class="btn sec" id="bVidNo" type="button">Cancelar</button></div>`;m.hidden=false}
 function abrirInfo(t){const h=hijoActual(),A=h&&h.avance,e=A&&(A.ejercicios||[]).find(x=>x.t===t);if(!e||!e.info)return;
   let m=$("#mInfo");if(!m){m=document.createElement("div");m.id="mInfo";document.body.appendChild(m)}
   m.innerHTML=`<div class="hoja">${infoHTML(e)}<button class="btn" id="bInfoPr" type="button">🖨 Imprimir</button><button class="btn sec" id="bInfoX" type="button">Cerrar</button></div>`;m.hidden=false;m.scrollTop=0;m.dataset.t=t;document.body.style.overflow="hidden"}
@@ -306,6 +315,9 @@ document.addEventListener("click",async e=>{const t=e.target;
   if(t.id==="bPushDemo"){activarPushDemo();return}
   if(t.id==="bImpr"){imprimirActividades();return}
   const inf=t.closest("[data-info]");if(inf){abrirInfo(inf.dataset.info);return}
+  const vd=t.closest("[data-video]");if(vd){avisoVideo(vd.dataset.video);return}
+  if(t.id==="bVidNo"||t.id==="mVid"){$("#mVid").hidden=true;return}
+  if(t.id==="bVidOk"){setTimeout(()=>{const m=$("#mVid");if(m)m.hidden=true},300);return}
   if(t.id==="bInfoX"||t.id==="mInfo"){cerrarInfo();return}
   if(t.id==="bInfoPr"){imprimirInfo($("#mInfo").dataset.t);return}
   if(t.id==="tAnd"){verInst("and");return}if(t.id==="tIph"){verInst("iph");return}
