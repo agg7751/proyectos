@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="5">
+<meta name="app-ver" content="6">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -60,6 +60,14 @@ input:focus{outline:none;border-color:var(--az)}
 .foot{text-align:center;font-size:13px;color:var(--mu);margin-top:20px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:#1B2330;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;max-width:90vw;z-index:9;box-shadow:0 6px 20px #0004}
 [hidden]{display:none!important}
+.sem{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.av-sec{margin-top:16px}.av-sec h3{font-size:18px;margin:0 0 8px}
+.tema{display:flex;align-items:center;padding:7px 0;border-bottom:1px solid #EEF1F5;font-size:16px}.tema span.t{flex:1}.tema small{color:var(--mu);margin-left:8px}
+.chip2{display:inline-block;background:#E6F4EA;color:#1E6B3E;border-radius:999px;padding:5px 12px;margin:3px 4px 3px 0;font-size:15px;font-weight:600}
+.ej{background:var(--fondo);border-radius:12px;padding:10px 12px;margin:8px 0}
+details.resp summary{color:var(--az);font-weight:700;cursor:pointer;margin-top:6px}details.resp div{margin-top:4px;font-weight:700;color:var(--ok)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.calc div{background:var(--fondo);border-radius:10px;padding:10px;font-size:19px;font-weight:700;text-align:center}
+.lect{background:#FFFBEA;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:17px}
 body.privado main,body.privado header{filter:blur(18px)}
 main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main input{-webkit-user-select:text;user-select:text}
 </style>
@@ -108,6 +116,8 @@ main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main i
       <h2>Avisos de la escuela <span class="pill" id="nNuevos" hidden></span></h2>
       <div id="lista"></div>
     </div>
+
+    <div class="card" id="cAvance" hidden></div>
 
     <div class="card">
       <h2>Asistencia</h2>
@@ -169,10 +179,29 @@ function pintar(sinRed){vista();const D=S.datos;if(!D)return;const H=D.hijos||[]
   $("#cuenta").innerHTML=`<div><b style="color:var(--ok)">${c.P}</b>Asistió</div><div><b style="color:var(--ret)">${c.R}</b>Tarde</div><div><b style="color:var(--fal)">${c.F}</b>Faltó</div>`;
   $("#dias").innerHTML=d.length?d.map(x=>{const f=new Date(x.f+"T12:00:00");return `<div class="dia ${x.v}" title="${esc(fLarga(x.f))}">${f.getDate()}<small>${MES[f.getMonth()].slice(0,3)}</small></div>`}).join(""):`<p class="muted">Aún no hay días registrados.</p>`;
   if(!sinRed)$("#upd").textContent=S.en?"Actualizado: "+new Date(S.en).toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"}):"";
+  pintarAvance(h);
   pintarAvisos();
   const q=new URLSearchParams(location.search).get("m");if(q){const el=document.getElementById("m-"+q);if(el){el.scrollIntoView({behavior:"smooth",block:"center"})}history.replaceState(null,"",location.pathname)}
   try{if(navigator.setAppBadge){const n=H.reduce((s,x)=>s+(x.msgs||[]).filter(m=>!m.leido).length,0);n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}}
 
+/* ---------- cómo va mi hijo ---------- */
+const COL={ok:"var(--ok)",warn:"var(--ret)",bad:"var(--fal)"},colP=p=>p===null||p===undefined?"#9AA5B1":p>=80?COL.ok:p>=60?COL.warn:COL.bad;
+const TXT_P=p=>p===null||p===undefined?"Sin datos":p>=80?"Muy bien":p>=60?"En proceso":"Necesita apoyo";
+const SEM_T={ok:["🟢","Va muy bien"],warn:["🟡","Va bien, con temas por reforzar"],bad:["🔴","Necesita apoyo en casa"]};
+function pintarAvance(h){const c=$("#cAvance"),A=h&&h.avance;if(!A){c.hidden=true;return}c.hidden=false;const n=esc(nombrePila(h.nombre)),st=SEM_T[A.sem]||["⚪","Aún sin evaluaciones"];
+  const porC={};(A.pdas||[]).forEach(x=>(porC[x.c]=porC[x.c]||[]).push(x));
+  c.innerHTML=`<h2>Cómo va ${n}</h2><div class="hoy"><div class="ic">${st[0]}</div><div><b>${st[1]}</b><span class="muted">${A.prom!==null&&A.prom!==undefined?"Promedio "+Number(A.prom).toFixed(1)+" · ":""}${A.global!==null&&A.global!==undefined?"Aciertos en exámenes: "+A.global+"%":""}</span></div></div>
+   ${(A.campos||[]).some(x=>x.cal!==null||x.p!==null)?`<div class="av-sec"><h3>Por campo formativo</h3>${A.campos.map(x=>{const v=x.p!==null&&x.p!==undefined?x.p:x.cal!==null&&x.cal!==undefined?x.cal*10:null;return `<div class="tema"><span class="sem" style="background:${colP(v)}"></span><span class="t">${esc(x.n)}</span><small>${x.cal!==null&&x.cal!==undefined?Number(x.cal).toFixed(1)+" · ":""}${TXT_P(v)}</small></div>`}).join("")}</div>`:""}
+   ${Object.keys(porC).length?`<div class="av-sec"><details><summary><b>Ver temas (aprendizajes) uno por uno</b></summary>${Object.keys(porC).map(k=>`<p class="muted" style="margin:10px 0 2px"><b>${esc(k)}</b></p>${porC[k].map(x=>`<div class="tema"><span class="sem" style="background:${colP(x.p)}"></span><span class="t">${esc(x.t)}</span><small>${TXT_P(x.p)}</small></div>`).join("")}`).join("")}
+     <p class="muted" style="margin-top:8px">🟢 Muy bien · 🟡 En proceso · 🔴 Necesita apoyo</p></details></div>`:""}
+   ${(A.fort||[]).length?`<div class="av-sec"><h3>👏 Lo que hace bien</h3>${A.fort.map(t=>`<span class="chip2">${esc(t)}</span>`).join("")}<p class="muted">Felicítelo(a) por esto: lo motiva a seguir.</p></div>`:""}
+   ${(A.ejercicios||[]).length?`<div class="av-sec"><h3>📘 Para practicar en casa</h3><p class="muted">10 minutos al día. Lean juntos la explicación, resuelvan y después vean la respuesta.</p>${A.ejercicios.map(e=>`<div class="ej"><b>${esc(e.t)}</b><br><span class="muted">${esc(e.c)}</span>${e.recuerda?`<p style="margin:6px 0">💡 ${esc(e.recuerda)}</p>`:""}
+     ${(e.ejs||[]).map((x,k)=>`<p style="margin:8px 0 0"><b>${k+1}.</b> ${esc(x.q)}</p><details class="resp"><summary>Ver respuesta</summary><div>${esc(x.r)}</div></details>`).join("")}
+     ${e.consejo?`<p class="muted" style="margin-top:8px">🏠 ${esc(e.consejo)}</p>`:""}</div>`).join("")}</div>`:(A.sugerencias||[]).length?`<div class="av-sec"><h3>🏠 Para apoyar en casa</h3>${A.sugerencias.map(t=>`<p>• ${esc(t)}</p>`).join("")}</div>`:""}
+   ${A.lectura?`<div class="av-sec"><h3>📖 Lectura para hoy</h3><div class="lect"><b>${esc(A.lectura.titulo)}</b>\n\n${esc(A.lectura.texto)}</div>${(A.lectura.preguntas||[]).length?`<p style="margin:10px 0 4px"><b>Después de leer, pregúntele:</b></p>${A.lectura.preguntas.map((q,k)=>`<p style="margin:4px 0">${k+1}. ${esc(q)}</p>`).join("")}<p class="muted">Que responda con sus palabras y busque la respuesta en el texto.</p>`:""}</div>`:""}
+   ${A.calc&&(A.calc.items||[]).length?`<div class="av-sec"><h3>🧮 Cálculo mental <span class="muted" style="font-weight:400">· nivel ${esc(A.calc.nivel)}</span></h3><p class="muted">Dígale las operaciones en voz alta; que responda sin lápiz.</p><div class="calc">${A.calc.items.map(x=>`<div>${esc(x.q)}</div>`).join("")}</div>
+     <details class="resp"><summary>Ver respuestas</summary><div>${A.calc.items.map((x,k)=>`${esc(x.q)} = ${esc(x.r)}`).join("<br>")}</div></details></div>`:""}
+   <p class="muted" style="margin-top:12px">Actualizado por la escuela: ${esc(fLarga(A.f))}</p>`}
 /* ---------- avisos al celular ---------- */
 function soportaPush(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window}
 function pintarAvisos(){const c=$("#cAvisos");if(S.demo){c.hidden=false;
@@ -234,7 +263,12 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__pi=e;$("#
 /* ---------- ejemplo ---------- */
 function demo(){const dias=[],d=new Date();while(dias.length<20){if(d.getDay()>0&&d.getDay()<6){dias.unshift(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))}d.setDate(d.getDate()-1)}
   const v=dias.map((f,i)=>({f,v:i===4?"F":i===11?"R":i===15?"J":"P"})),hoy=hoyISO(),dm=f=>f.slice(8)+"/"+f.slice(5,7)+"/"+f.slice(0,4);
-  return {ok:true,hijos:[{id:"x1",nombre:"GARZA LÓPEZ ANA SOFÍA",grupo:"6°A",asis:{hoy:v[v.length-1].f===hoy?"P":"",dias:v},msgs:[
+  return {ok:true,hijos:[{id:"x1",nombre:"GARZA LÓPEZ ANA SOFÍA",grupo:"6°A",avance:{f:hoy,sem:"warn",global:72,prom:8.1,campos:[{n:"Lenguajes",cal:8.5,p:84},{n:"Saberes y Pensamiento Científico",cal:7.2,p:63},{n:"Ética, Naturaleza y Sociedades",cal:8.4,p:null},{n:"De lo Humano y lo Comunitario",cal:9,p:null}],
+      pdas:[{c:"Lenguajes",t:"Textos expositivos",p:90},{c:"Lenguajes",t:"Uso de mayúsculas y puntos",p:78},{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",p:55},{c:"Saberes y Pensamiento Científico",t:"Perímetro y área",p:68},{c:"Saberes y Pensamiento Científico",t:"El sistema solar",p:85}],
+      fort:["Textos expositivos","El sistema solar"],
+      ejercicios:[{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",recuerda:"Dos fracciones son equivalentes si representan la misma parte. Ejemplo: 1/2 = 2/4.",ejs:[{q:"Escribe una fracción equivalente a 1/3.",r:"2/6 (también 3/9)"},{q:"¿Es igual 2/4 que 1/2?",r:"Sí"},{q:"Completa: 3/4 = ?/8",r:"6"}],consejo:"Usen una pizza o tortilla de papel para partir en mitades, cuartos y octavos."}],
+      lectura:{titulo:"Las abejas y la miel",texto:"Las abejas viven en colmenas y trabajan en equipo. Unas buscan el néctar de las flores, otras cuidan a las crías y otras protegen la entrada. Con el néctar hacen la miel, que guardan para el invierno. Además, al volar de flor en flor llevan polen, y así ayudan a que crezcan frutas y verduras.",preguntas:["¿Dónde viven las abejas?","¿Qué hacen con el néctar?","¿Por qué son importantes para las plantas?"]},
+      calc:{nivel:"Avanzado",items:[{q:"25 × 4",r:"100"},{q:"50% de 80",r:"40"},{q:"1/4 de 36",r:"9"},{q:"1 000 − 375",r:"625"},{q:"3.5 × 10",r:"35"},{q:"144 ÷ 12",r:"12"}]}},asis:{hoy:v[v.length-1].f===hoy?"P":"",dias:v},msgs:[
     {id:"d1",fecha:dm(hoy),hora:"08:15",tipo:"Asistencia",titulo:"Llegó a tiempo",texto:"Ana Sofía llegó a tiempo a la escuela.",de:"Mtro. Alejandro"},
     {id:"d2",fecha:dm(dias[18]),hora:"13:30",tipo:"Calendario",titulo:"Sin clases el viernes",texto:"Les informamos que el viernes no habrá clases por sesión de Consejo Técnico Escolar. Las clases se reanudan el lunes.",de:"Mtro. Alejandro",leido:"sí"},
     {id:"d3",fecha:dm(dias[16]),hora:"12:00",tipo:"Refuerzo",titulo:"Actividades para casa",texto:"Le comparto ejercicios cortos de fracciones para practicar 10 minutos al día. ¡Gracias por su apoyo!",de:"Mtro. Alejandro",leido:"sí"}]}]}}
