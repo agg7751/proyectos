@@ -221,6 +221,7 @@ NEE_PERF.sobresaliente={re:/aptitud|sobresalient|talento/,nom:"Aptitudes sobresa
 ["motriz","sobresaliente"].forEach(k=>{if(!NEE_ORDEN.includes(k))NEE_ORDEN.push(k)});
 try{if(typeof NEE_EVAL!=="undefined"){NEE_EVAL.motriz=NEE_EVAL.motriz||"Evaluar de forma oral o señalando; dar más tiempo y no calificar la letra.";NEE_EVAL.sobresaliente=NEE_EVAL.sobresaliente||"Evaluar con productos de mayor complejidad y autoevaluación."}}catch(e){}
 
+let NEE_MAE_OVR=null;
 /* conocimiento por área: definición, manifestaciones, recomendaciones, adecuaciones permanentes, por campo, evaluación, familia y alertas */
 const NEE_INFO={
  atencion:{def:"Trastorno por Déficit de Atención con o sin Hiperactividad (TDAH). Es una condición del neurodesarrollo que afecta la capacidad de mantener la atención, controlar los impulsos y regular la actividad motora. No es falta de interés ni de educación: el alumno sí quiere aprender, pero le cuesta organizar su conducta para hacerlo. Su diagnóstico lo realiza un especialista (neurólogo, paidopsiquiatra o psicólogo clínico) y USAER orienta los apoyos en la escuela.",
@@ -336,7 +337,7 @@ function neePaiHTML(x){const c=cfg(),hoy=iso(ahora()),P=x.perf.length?x.perf:[],
   const li=L=>`<ul>${L.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
   let h=`${cab}<p class="d-h1">Plan de atención individual · Educación especial</p>
   <table class="d"><tr><td class="lb">Alumno(a)</td><td><b>${esc(x.n)}</b></td><td class="lb">Grado y grupo</td><td>${esc(x.g)}° ${esc(x.gr)}</td></tr>
-  <tr><td class="lb">Maestro(a) de grupo</td><td>${esc(c.maestro||"")}</td><td class="lb">Fecha</td><td>${esc(fLarga(hoy))}</td></tr>
+  <tr><td class="lb">Maestro(a) de grupo</td><td>${esc(NEE_MAE_OVR!==null?NEE_MAE_OVR:(c.maestro||""))}</td><td class="lb">Fecha</td><td>${esc(fLarga(hoy))}</td></tr>
   <tr><td class="lb">Diagnóstico registrado por USAER</td><td colspan="3">${esc(x.nec.map(neeDetalle).join(" / ")||"—")}</td></tr>
   <tr><td class="lb">Servicio de apoyo</td><td colspan="3">${esc(x.serv.join(", ")||"USAER")}</td></tr></table>`;
   if(!I.length)return h+`<p>No hay una descripción registrada para esta necesidad. Acordar con USAER la descripción, recomendaciones y adecuaciones.</p>`;
@@ -359,6 +360,31 @@ function neeAlumnosDir(){const M={};((D.nee||{}).lista||[]).forEach(r=>{const k=
   if(r.cat==="D")x.serv.push(String(r.nec).replace(/^.*->/,""));else x.nec.push(String(r.nec))});
   return Object.values(M).map(x=>Object.assign(x,{perf:neePerfiles(x.nec),grupo:normG(x.g+"°"+x.gr)})).sort((a,b)=>a.grupo.localeCompare(b.grupo)||a.n.localeCompare(b.n))}
 try{NEE_ORDEN.forEach(k=>{if(NEE_INFO[k])NEE_PERF[k].maestro=NEE_INFO[k].rec})}catch(e){}
+/* ===== Repositorio de necesidades (definiciones, recomendaciones, adecuaciones y actividades) ===== */
+function repoAplicar(R){(R||[]).forEach(x=>{if(!x||!x.k)return;const k=x.k;
+  if(!NEE_PERF[k]){NEE_PERF[k]={re:/^\b$/,nom:x.nom||k,ic:x.ic||"🔹",maestro:[],casa:[]};if(!NEE_ORDEN.includes(k))NEE_ORDEN.push(k)}
+  const P=NEE_PERF[k];if(x.nom)P.nom=x.nom;if(x.ic)P.ic=x.ic;
+  const cl=String(x.claves||"").split(/[,;\n]+/).map(s=>sinAc(s.trim())).filter(s=>s.length>2).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  if(cl.length){const base=P._re0||(P._re0=P.re);P.re=new RegExp((base&&base.source!=="^\\b$"?base.source+"|":"")+cl.join("|"))}
+  if(Array.isArray(x.casa)&&x.casa.length)P.casa=x.casa;
+  const I=NEE_INFO[k]||(NEE_INFO[k]={def:"",car:[],rec:[],perm:[],campo:{},ev:"",fam:"",alerta:""});
+  ["def","ev","fam","alerta"].forEach(f=>{if(x[f])I[f]=x[f]});["car","rec","perm"].forEach(f=>{if(Array.isArray(x[f])&&x[f].length)I[f]=x[f]});
+  if(x.campo)Object.keys(x.campo).forEach(c=>{if(x.campo[c])I.campo[c]=x.campo[c]});if(I.rec&&I.rec.length)P.maestro=I.rec;
+  try{if(x.que&&typeof NEE_PADRES!=="undefined"){NEE_PADRES[k]=Object.assign({aula:I.rec.slice(0,4),cuando:I.alerta},NEE_PADRES[k]||{},{que:x.que})}}catch(e){}})}
+function repoFicha(k){const P=NEE_PERF[k]||{},I=NEE_INFO[k]||{campo:{}};return {k,nom:P.nom,ic:P.ic,claves:"",def:I.def||"",car:I.car||[],rec:I.rec||[],perm:I.perm||[],campo:Object.assign({},I.campo||{}),ev:I.ev||"",fam:I.fam||"",alerta:I.alerta||"",casa:P.casa||[]}}
+/* necesidades de la lista que el repositorio todavía no describe */
+function repoSinCubrir(T){const m={};T.filter(x=>!x.perf.length).forEach(x=>x.nec.forEach(n=>{const t=neeDetalle(n);(m[t]=m[t]||[]).push(x)}));return Object.entries(m).map(([n,L])=>({n,L}))}
+/* informe completo de la escuela: resumen + plan de atención de cada alumno */
+function informeUsaerHTML(T,opc){opc=opc||{};const e=(typeof datosEsc==="function")?datosEsc():{escuela:cfg().escuela,cct:cfg().cct,ciclo:cfg().ciclo};
+  const G=[...new Set(T.map(x=>x.grupo||(x.g+"°"+x.gr)))].sort(),cnt={};T.forEach(x=>x.perf.forEach(k=>cnt[k]=(cnt[k]||0)+1));const sin=repoSinCubrir(T);
+  const mae=g=>{try{return opc.maestro?opc.maestro(g):""}catch(err){return ""}};
+  let h=`<p class="d-h1">Informe de atención a alumnos con necesidades educativas · USAER</p><p class="small">${esc(e.escuela||"")} · C.C.T. ${esc(e.cct||"")} · Ciclo ${esc(e.ciclo||"")} · ${esc(fLarga(iso(ahora())))}</p>
+  <p class="ses">1. Resumen</p><p>Alumnos atendidos: <b>${T.length}</b> en ${G.length} grupo(s).</p>
+  <table class="d"><tr><th class="sh">Área de apoyo</th><th class="sh">Alumnos</th></tr>${NEE_ORDEN.filter(k=>cnt[k]).map(k=>`<tr><td>${NEE_PERF[k].ic} ${esc(NEE_PERF[k].nom)}</td><td>${cnt[k]}</td></tr>`).join("")}</table>
+  <table class="d"><tr><th class="sh">Grupo</th><th class="sh">Maestro(a)</th><th class="sh">Alumnos</th></tr>${G.map(g=>`<tr><td>${esc(g)}</td><td>${esc(mae(g))}</td><td>${esc(T.filter(x=>(x.grupo||(x.g+"°"+x.gr))===g).map(x=>x.n).join(", "))}</td></tr>`).join("")}</table>
+  ${sin.length?`<p class="ses">Necesidades que aún no están en el repositorio</p><p class="small">Agréguelas en el repositorio para que sus alumnos reciban descripción, recomendaciones y adecuaciones.</p><ul>${sin.map(s=>`<li><b>${esc(s.n)}</b>: ${esc(s.L.map(x=>x.n).join(", "))}</li>`).join("")}</ul>`:""}`;
+  T.filter(x=>x.perf.length).forEach(x=>{try{if(typeof NEE_CTX!=="undefined")NEE_CTX=x}catch(err){}h+=`<div class="pb"></div>`+neePaiHTML(x)});
+  return h}
 
 /* ===== Sistema de Dirección · encadenado a los grupos del Aula ===== */
 const R="https://script.google.com/macros/s/AKfycbwDGBmWCdzYogeOI-ttxiiLtVhzwp2Ai3QhEnfcRMPlM148eR_qckwbvQuTY00Uukk/exec";
@@ -393,7 +419,7 @@ async function cargarTodo(avisar){if(!C)return;const st=$("#sync");if(st)st.text
   const tareas={tab:get("tablero"),lista:get("lista"),pers:get("personal"),nee:get("nee"),esc:get("escuela"),dd:get("dirDatos"),est:get("pEstado"),acts:get("actividades")};
   const ks=Object.keys(tareas),rs=await Promise.allSettled(Object.values(tareas));let fallas=0;
   rs.forEach((x,i)=>{const k=ks[i];if(x.status==="fulfilled"&&x.value&&x.value.ok){D[k]=x.value}else{fallas++;if(x.status==="fulfilled"&&x.value&&x.value.error==="dispositivo"){C=null;LS.d("dirC")}}});
-  D.t=new Date().toISOString();guarda();render();
+  D.t=new Date().toISOString();guarda();try{repoAplicar((D.dd||{}).repo)}catch(e){}render();
   if(avisar)toast(fallas?`Datos actualizados (${fallas} sección(es) sin respuesta).`:"Datos actualizados.")}
 
 /* ---------- datos ---------- */
@@ -418,11 +444,11 @@ function datosEsc(){const e=Object.assign({},esc_());const p=Object.values(paque
 
 /* ---------- interfaz ---------- */
 const NAV=[["inicio","🏠","Inicio"],["grupos","🏫","Grupos"],["alumnos","👧","Alumnos"],["comunica","📢","Avisos"],["agenda","📅","Agenda"],["mas","☰","Más"]];
-const MAS=[["semaforo","🚦","Semáforo de alumnos","Riesgo por faltas, desempeño y conducta"],["usaer","🧩","Atención USAER","Alumnos con apoyo por grupo"],["maestros","👩‍🏫","Directorio de maestros","Datos, grupo y contacto"],["supervision","📝","Supervisión","Visitas al aula, acuerdos y seguimiento"],["formatos","📄","Formatos","Constancias, citatorios y los que agregues"],["reporte","📊","Reporte mensual","Concentrado para supervisión"]];
+const MAS=[["semaforo","🚦","Semáforo de alumnos","Riesgo por faltas, desempeño y conducta"],["usaer","🧩","Atención USAER","Alumnos con apoyo por grupo"],["repositorio","📚","Repositorio USAER","Definiciones, recomendaciones y actividades por necesidad"],["maestros","👩‍🏫","Directorio de maestros","Datos, grupo y contacto"],["supervision","📝","Supervisión","Visitas al aula, acuerdos y seguimiento"],["formatos","📄","Formatos","Constancias, citatorios y los que agregues"],["reporte","📊","Reporte mensual","Concentrado para supervisión"]];
 function irA(v,extra){Object.assign(V,{v},extra||{});render();window.scrollTo(0,0)}
 function render(){const app=$("#app");if(!C){app.innerHTML=vLogin();$("#nav").innerHTML="";bindLogin();return}
-  const f={inicio:vInicio,grupos:vGrupos,grupo:vGrupo,grado:vGrado,alumnos:vAlumnos,alumno:vAlumno,comunica:vComunica,agenda:vAgenda,mas:vMas,semaforo:vSemaforo,usaer:vUsaer,maestros:vMaestros,supervision:vSupervision,formatos:vFormatos,formato:vFormato,reporte:vReporte}[V.v]||vInicio;
-  app.innerHTML=f();const act={grupo:"grupos",grado:"grupos",alumno:"alumnos",formato:"mas",semaforo:"mas",usaer:"mas",maestros:"mas",supervision:"mas",formatos:"mas",reporte:"mas"}[V.v]||V.v;
+  const f={inicio:vInicio,grupos:vGrupos,grupo:vGrupo,grado:vGrado,repositorio:vRepo,alumnos:vAlumnos,alumno:vAlumno,comunica:vComunica,agenda:vAgenda,mas:vMas,semaforo:vSemaforo,usaer:vUsaer,maestros:vMaestros,supervision:vSupervision,formatos:vFormatos,formato:vFormato,reporte:vReporte}[V.v]||vInicio;
+  app.innerHTML=f();const act={grupo:"grupos",grado:"grupos",repositorio:"mas",alumno:"alumnos",formato:"mas",semaforo:"mas",usaer:"mas",maestros:"mas",supervision:"mas",formatos:"mas",reporte:"mas"}[V.v]||V.v;
   $("#nav").innerHTML=NAV.map(([k,i,t])=>`<button data-go="${k}" class="${k===act?"on":""}"><span>${i}</span>${t}</button>`).join("");
   $("#hdSub").textContent=datosEsc().escuela+(D.t?` · ${new Date(D.t).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}`:"");
   (BIND[V.v]||(()=>{}))()}
@@ -611,8 +637,25 @@ function vUsaer(){if(V.pai){const x=neeAlumnosDir().find(y=>(y.curp||y.n)===V.pa
   const gs=[...new Set(T.map(x=>x.grupo))].sort(),cnt={};T.forEach(x=>x.perf.forEach(k=>cnt[k]=(cnt[k]||0)+1));
   return `<section class="card"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Atención USAER</h2><p class="small muted">${T.length} alumno(s) registrados por USAER, cada uno con su maestro. Desde aquí se genera su plan de atención, su cuadernillo y la hoja para la familia.</p>
    <div class="row wrap" style="gap:4px">${NEE_ORDEN.filter(k=>cnt[k]).map(k=>`<span class="pill">${NEE_PERF[k].ic} ${esc(NEE_PERF[k].nom)}: ${cnt[k]}</span>`).join("")}</div>
-   <div class="row wrap" style="margin-top:8px"><select id="nf"><option value="">Todos los grupos</option>${gs.map(g=>`<option ${f===g?"selected":""}>${g}</option>`).join("")}${NEE_ORDEN.filter(k=>cnt[k]).map(k=>`<option value="${k}" ${f===k?"selected":""}>${esc(NEE_PERF[k].nom)}</option>`).join("")}</select><button class="btn sm" id="nPr">🖨 Imprimir lista</button></div></section>`+
+   <div class="row wrap" style="margin-top:8px"><select id="nf"><option value="">Todos los grupos</option>${gs.map(g=>`<option ${f===g?"selected":""}>${g}</option>`).join("")}${NEE_ORDEN.filter(k=>cnt[k]).map(k=>`<option value="${k}" ${f===k?"selected":""}>${esc(NEE_PERF[k].nom)}</option>`).join("")}</select><button class="btn sm" id="nPr">🖨 Imprimir lista</button><button class="btn sm pri" id="nInf">📑 Informe USAER de la escuela</button><button class="btn sm" id="nInfW">⬇️ Word</button></div>${(()=>{const sn=repoSinCubrir(T);return sn.length?`<p class="alerta">${sn.length} necesidad(es) de la lista no están en el repositorio: ${esc(sn.map(x=>x.n).join(", "))}. <a href="#" data-go="repositorio">Agrégalas aquí</a>.</p>`:""})()}</section>`+
    (G.length?G.map(g=>`<section class="card"><h2>${esc(g)} · ${esc(maestroDe(g)||"Sin maestro registrado")}</h2><div class="list">${L.filter(x=>x.grupo===g).map(usaerItemHTML).join("")}</div></section>`).join(""):`<section class="card"><p class="muted">${(D.nee||{}).lista?"Sin alumnos con ese filtro.":"Sin registros de USAER todavía. La lista se carga desde el Aula del administrador."}</p></section>`)}
+const RCAMPOS=[["len","Lenguajes"],["sab","Saberes y pensamiento científico"],["eti","Ética, naturaleza y sociedades"],["hum","De lo humano y lo comunitario"]];
+function vRepo(){const R=(dd().repo||[]),ed=V.redit;
+  if(ed!==undefined&&ed!==null){const f=ed==="nuevo"?{k:"",nom:"",ic:"🔹",claves:"",def:"",car:[],rec:[],perm:[],campo:{},ev:"",fam:"",alerta:"",casa:[]}:Object.assign(repoFicha(ed),(R.find(x=>x.k===ed)||{}));
+    const ta=(id,lab,v,rows,ph)=>`<label class="f">${lab}<textarea id="${id}" rows="${rows||3}" placeholder="${esc(ph||"")}">${esc(v)}</textarea></label>`;
+    return `<section class="card"><button class="btn sm ghost" id="reX">← Repositorio</button><h2 style="margin-top:6px">${ed==="nuevo"?"Agregar necesidad":"Editar: "+esc(f.nom)}</h2>
+    <div class="row wrap"><label class="f" style="flex:3">Nombre del área<input id="reN" value="${esc(f.nom)}" placeholder="Ej.: Síndrome de Down"></label><label class="f" style="flex:1">Ícono<input id="reI" value="${esc(f.ic||"🔹")}"></label></div>
+    ${ta("reC","Palabras clave (cómo aparece en la lista de USAER, separadas por coma)",f.claves,2,"Ej.: sindrome de down, trisomia 21")}
+    ${ta("reD","¿Qué es? (definición)",f.def,4)}${ta("reCar","Cómo se manifiesta en el aula (una por renglón)",f.car.join("\n"),4)}${ta("reRec","Recomendaciones para el aula (una por renglón)",f.rec.join("\n"),5)}
+    ${ta("rePerm","Adecuaciones permanentes (una por renglón, «Tipo: adecuación»)",f.perm.join("\n"),4,"Metodología: material concreto")}
+    ${RCAMPOS.map(([c,n])=>ta("reF"+c,"Adecuación en "+n,(f.campo||{})[c]||"",2)).join("")}
+    ${ta("reEv","Evaluación",f.ev,2)}${ta("reFam","Orientación a la familia",f.fam,2)}${ta("reAl","Cuándo pedir apoyo adicional",f.alerta,2)}
+    ${ta("reCasa","Actividades para casa (una por renglón, «Título: descripción»)",(f.casa||[]).map(x=>x[0]+": "+x[1]).join("\n"),4)}
+    ${ta("reQue","Explicación sencilla para la familia (app de padres)",f.que||"",3)}
+    <button class="btn pri big" id="reG">Guardar en el repositorio</button></section>`}
+  const keys=NEE_ORDEN.slice();return `<section class="card"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Repositorio USAER</h2><p class="small muted">Definiciones, recomendaciones, adecuaciones y actividades por necesidad. Lo que edites o agregues se usa en los planes de atención, en el informe USAER, en las planeaciones de los maestros y en la app de padres.</p>
+   <button class="btn pri" data-red="nuevo">➕ Agregar necesidad</button></section>
+   <section class="card"><div class="list">${keys.map(k=>{const P=NEE_PERF[k],I=NEE_INFO[k]||{},mod=R.some(x=>x.k===k);return `<div class="item" style="display:block"><div class="row sb"><b>${P.ic} ${esc(P.nom)}</b><span>${mod?'<span class="pill ok">Editado</span> ':""}<button class="btn sm" data-red="${k}">Editar</button></span></div><p class="small muted" style="margin:4px 0">${esc(String(I.def||"Sin definición").slice(0,180))}${String(I.def||"").length>180?"…":""}</p><p class="small muted">${(I.rec||[]).length} recomendaciones · ${(I.perm||[]).length} adecuaciones · ${(P.casa||[]).length} actividades para casa</p></div>`}).join("")}</div></section>`}
 function vMaestros(){const P=pers();return `<section class="card"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Directorio de maestros y personal</h2><p class="small muted">${P.length} persona(s). Se edita en el Aula › Dirección › Mi escuela.</p></section>
   <section class="card"><div class="list">${P.map(p=>{const t=String(p.tel||"").replace(/\D/g,"").slice(-10),gs=String(p.grupos||"").split(/[,;\/]+|\s+y\s+/).map(normG).filter(g=>/^[1-6]°[A-F]$/.test(g)),pq=gs.map(g=>paquetes()[g]).filter(Boolean)[0];
     return `<div class="item" style="display:block"><div class="row sb"><b>${esc(titulo(p.nombre))}</b><span class="pill">${esc(p.funcion||"")}</span></div><p class="small muted">${gs.length?"Grupo "+gs.join(", "):esc(p.grupos||"")}${t?" · "+t:""}${p.correo?" · "+esc(p.correo):""}${pq?` · Aula al día: ${esc(fCorta(pq.fecha))}`:""}</p>
@@ -710,7 +753,12 @@ const BIND={
  reporte(){$("#rpPr").onclick=()=>imprimir(reporteHTML());$("#rpW").onclick=()=>word("Reporte mensual de Dirección",reporteHTML())},
  usaer(){const x=$("#paiX");if(x)x.onclick=()=>irA("usaer",{pai:""});const sel=$("#nf");if(sel)sel.onchange=()=>{V.nf=sel.value;render()};
   const nx=()=>neeAlumnosDir().find(y=>(y.curp||y.n)===V.pai);const p=$("#paiPr");if(p)p.onclick=()=>{const x0=nx();NEE_CTX=x0;imprimir(`<div class="hoja doc">${neePaiHTML(x0)}</div>`)};const w=$("#paiW");if(w)w.onclick=()=>{const x0=nx();NEE_CTX=x0;word("Plan de atención "+titulo(x0.n),`<div class="doc">${neePaiHTML(x0)}</div>`)};
+  const inf=()=>`<div class="hoja doc">${informeUsaerHTML(neeAlumnosDir(),{maestro:maestroDe})}</div>`;const ni=$("#nInf");if(ni)ni.onclick=()=>imprimir(inf());const nw=$("#nInfW");if(nw)nw.onclick=()=>word("Informe USAER "+datosEsc().ciclo,inf());
   const pr=$("#nPr");if(pr)pr.onclick=()=>{const T=neeAlumnosDir().filter(x=>!V.nf||x.grupo===V.nf||x.perf.includes(V.nf)),e=datosEsc();imprimir(`<div class="hoja"><div class="enc"><b>${esc(e.escuela).toUpperCase()}</b><br><span>C.C.T. ${esc(e.cct)} · Ciclo ${esc(e.ciclo)}</span></div><h3 class="ta-c">ALUMNOS ATENDIDOS POR USAER</h3><table class="tf"><tr><th>#</th><th>Grupo</th><th>Maestro(a)</th><th>Alumno</th><th>Necesidad</th><th>Área de apoyo</th></tr>${T.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.grupo)}</td><td>${esc(maestroDe(x.grupo))}</td><td>${esc(titulo(x.n))}</td><td>${esc(x.nec.map(neeDetalle).join(" / "))}${x.serv.length?"<br>Recibe: "+esc(x.serv.join(", ")):""}</td><td>${x.perf.map(k=>esc(NEE_PERF[k].nom)).join(", ")}</td></tr>`).join("")}</table></div>`)}},
+ repositorio(){const x=$("#reX");if(x)x.onclick=()=>{V.redit=null;render()};const g=$("#reG");if(g)g.onclick=async()=>{const v=id=>($("#"+id)||{}).value||"",lines=id=>v(id).split("\n").map(t=>t.trim()).filter(Boolean),nom=v("reN").trim();if(!nom){toast("Escribe el nombre del área.");return}
+   const k=V.redit==="nuevo"?"r_"+sinAc(nom).replace(/[^a-z0-9]+/g,"_").slice(0,30):V.redit;if(V.redit==="nuevo"&&!v("reC").trim()){toast("Escribe al menos una palabra clave para reconocerla en la lista.");return}
+   const f={k,nom,ic:v("reI").trim()||"🔹",claves:v("reC"),def:v("reD").trim(),car:lines("reCar"),rec:lines("reRec"),perm:lines("rePerm"),campo:Object.fromEntries(RCAMPOS.map(([c])=>[c,v("reF"+c).trim()])),ev:v("reEv").trim(),fam:v("reFam").trim(),alerta:v("reAl").trim(),casa:lines("reCasa").map(t=>{const i=t.indexOf(":");return i>0?[t.slice(0,i).trim(),t.slice(i+1).trim()]:[t,""]}),que:v("reQue").trim()};
+   g.disabled=true;g.textContent="Guardando…";try{await editaLista("repo",L=>L.filter(x=>x.k!==k).concat([f]));repoAplicar([f]);V.redit=null;toast("Guardado en el repositorio.");render()}catch(err){toast(err.message);g.disabled=false;g.textContent="Guardar en el repositorio"}}},
  mas(){const s=$("#salir");if(s)s.onclick=()=>{if(confirm("¿Cerrar sesión en este equipo?")){C=null;LS.d("dirC");render()}};const i=$("#insB");if(i)i.onclick=()=>abrirInstalador()}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-npai],[data-ninf],[data-ncu],[data-nca]");if(!b)return;const id=b.dataset.npai||b.dataset.ninf||b.dataset.ncu||b.dataset.nca,x=neeAlumnosDir().find(y=>(y.curp||y.n)===id);if(!x)return;NEE_CTX=x;
@@ -719,7 +767,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-npai],[dat
   if(b.dataset.nca){imprimir(`<div class="hoja doc">${neeCasaHTML(x)}</div>`);return}
   const box=b.closest("[data-nx]"),old=box.querySelector(".neeInfo");if(old){old.remove();return}
   const d=document.createElement("div");d.className="neeInfo note";d.style.marginTop="8px";d.innerHTML=x.perf.map(k=>NEE_INFO[k]?`<p><b>${NEE_PERF[k].ic} ${esc(NEE_PERF[k].nom)}</b></p><p class="small">${esc(NEE_INFO[k].def)}</p><p class="small"><b>En el aula:</b></p><ul class="small">${NEE_INFO[k].rec.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"").join("")||"<p class='small'>Sin descripción para esta necesidad.</p>";box.appendChild(d)});
-document.addEventListener("click",async e=>{const t=e.target.closest("[data-gt],[data-gr2],[data-go],[data-gr],[data-al],[data-fmt],[data-avm],[data-avp],[data-vis],[data-ct],[data-chip],[data-avdel],[data-agdel],[data-spdel],[data-fdel],[data-avp1],#sync");if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-red],[data-gt],[data-gr2],[data-go],[data-gr],[data-al],[data-fmt],[data-avm],[data-avp],[data-vis],[data-ct],[data-chip],[data-avdel],[data-agdel],[data-spdel],[data-fdel],[data-avp1],#sync");if(!t)return;
   const d=t.dataset;
   if(t.id==="sync"){t.disabled=true;await cargarTodo(true);return}
   if(d.chip){const box=t.parentElement;if(d.chip==="todos"){box.querySelectorAll("[data-chip]").forEach(b=>b.setAttribute("aria-pressed",b===t))}else{t.setAttribute("aria-pressed",t.getAttribute("aria-pressed")!=="true");const any=box.querySelector('[data-chip]:not([data-chip="todos"])[aria-pressed="true"]');box.querySelector('[data-chip="todos"]').setAttribute("aria-pressed",!any)}return}
@@ -740,8 +788,9 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-gt],
   if(d.agdel){if(!confirm("¿Quitar esta actividad de la agenda?"))return;const a=((D.acts||{}).acts||[]).find(x=>x.id===d.agdel);post({accion:"actividad",op:"del",quien:"Dirección",act:a||{id:d.agdel}}).then(r=>{if(Array.isArray(r.acts)){D.acts={ok:true,acts:r.acts};guarda()}toast("Listo.");render()}).catch(err=>toast(err.message));return}
   if(d.spdel)return del("bitacora",d.spdel,"¿Quitar este registro de supervisión?");
   if(d.fdel)return del("formatos",d.fdel,"¿Quitar este formato?");
+  if(d.red){V.redit=d.red;render();window.scrollTo(0,0);return}
 });
-render();if(C){cargarTodo(false);setInterval(()=>{if(navigator.onLine&&document.visibilityState==="visible")cargarTodo(false)},10*60*1000)}
+try{repoAplicar((D.dd||{}).repo)}catch(e){}render();if(C){cargarTodo(false);setInterval(()=>{if(navigator.onLine&&document.visibilityState==="visible")cargarTodo(false)},10*60*1000)}
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body></html>
