@@ -386,6 +386,126 @@ function informeUsaerHTML(T,opc){opc=opc||{};const e=(typeof datosEsc==="functio
   T.filter(x=>x.perf.length).forEach(x=>{try{if(typeof NEE_CTX!=="undefined")NEE_CTX=x}catch(err){}h+=`<div class="pb"></div>`+neePaiHTML(x)});
   return h}
 
+/* necesidades de aprendizaje */
+const NEA=[ {k:"escritura",c:"len",ic:"✍️",nom:"Producción de textos escritos",re:/escrib|redact|produce|elabora.*text|texto propio|guion|carta|reseña|cuento|poema|resumen/i,
+  def:"Capacidad de planear, escribir y revisar textos con un propósito y un destinatario: ideas ordenadas, oraciones completas y vocabulario adecuado.",
+  dif:"Escribe ideas sueltas o muy cortas, no usa conectores, repite palabras o no sabe cómo empezar y terminar un texto.",
+  est:["Planear antes de escribir con una lluvia de ideas y un esquema.","Dar un modelo del tipo de texto y analizar sus partes.","Usar bancos de palabras y conectores (primero, después, porque, sin embargo).","Revisar en parejas con una lista de cotejo sencilla y reescribir.","Escribir con frecuencia textos breves con un propósito real."],
+  act:["Completar un texto modelo con sus propias ideas.","Escribir a partir de una secuencia de imágenes.","Taller de revisión: corregir un texto con errores y reescribirlo."],
+  casa:[["Diario breve","Que escriba 5 renglones sobre su día y se los lea a usted."],["Recados y listas","Pídale que escriba la lista del mandado o un recado para la familia."]],
+  ev:"Rúbrica sencilla: propósito, orden de ideas, oraciones completas y ortografía básica."},
+ {k:"ortografia",c:"len",ic:"🔤",nom:"Ortografía y puntuación",re:/ortogra|acentu|puntuaci|mayúscul|signos|b y v|uso de la/i,
+  def:"Uso correcto de letras, acentos, mayúsculas y signos de puntuación para que el texto se entienda y se lea con fluidez.",
+  dif:"Confunde letras de sonido parecido (b/v, s/c/z, g/j), omite acentos o no usa puntos y comas.",
+  est:["Enseñar reglas ortográficas de una en una, con ejemplos y familias de palabras.","Crear un diccionario personal de palabras difíciles.","Dictados cortos con autocorrección.","Leer en voz alta respetando la puntuación para notar su función."],
+  act:["Juego de clasificar palabras por regla.","Corregir un texto con errores marcados.","Dictado de oraciones y autocorrección con modelo."],
+  casa:[["Palabras de la semana","Practiquen 5 palabras difíciles: escribirlas, usarlas en oraciones."],["Lectura en voz alta","Que lea respetando puntos y comas."]],
+  ev:"Dictado breve y revisión de un texto propio con las reglas trabajadas."},
+ {k:"oralidad",c:"len",ic:"🗣️",nom:"Expresión oral y argumentación",re:/expon|exposici|argument|debate|opini|dialog|oral|entrevista/i,
+  def:"Capacidad de expresar ideas, opiniones y argumentos de forma clara y ordenada, escuchando y respetando a los demás.",
+  dif:"Le cuesta ordenar lo que quiere decir, da opiniones sin razones o se pone nervioso al hablar frente al grupo.",
+  est:["Practicar en parejas y grupos pequeños antes de exponer al grupo.","Dar estructuras de apoyo: «Yo pienso que… porque…».","Usar tarjetas con palabras clave para exponer.","Modelar cómo se da y se defiende una opinión."],
+  act:["Debate en equipos sobre un tema cercano.","Exposición de 1 minuto con tarjeta de apoyo.","Ronda de opiniones con «porque»."],
+  casa:[["Plática de la cena","Pregúntele su opinión sobre algo y por qué piensa así."],["Contar lo aprendido","Que le explique lo que aprendió en la escuela."]],
+  ev:"Rúbrica de exposición: claridad, orden, uso de razones y escucha."},
+
+ {k:"comprension",c:"len",ic:"📖",nom:"Comprensión lectora",re:/lee|lectur|comprend|tema central|idea principal|infier|infer|interpreta|texto/i,
+  def:"Capacidad de entender lo que se lee: identificar el tema y las ideas principales, localizar información, relacionar datos e inferir lo que el texto no dice de forma explícita.",
+  dif:"El alumno decodifica pero no construye el significado: contesta de memoria, se queda con un detalle, no relaciona párrafos o no distingue lo importante de lo accesorio.",
+  est:["Leer en voz alta modelando cómo se piensa: «¿de qué trata?, ¿qué pasará?, ¿qué quiso decir?».","Antes de leer, activar lo que saben del tema y anticipar con el título y las imágenes.","Enseñar a subrayar la idea principal de cada párrafo y a resumir en una oración.","Hacer preguntas de tres niveles: literal (qué dice), inferencial (qué se puede deducir) y crítica (qué opino).","Practicar 15 minutos diarios con textos breves de distintos tipos."],
+  act:["Lectura en parejas: uno lee un párrafo y el otro dice la idea principal.","Organizador gráfico de tema, ideas principales y conclusión.","«Detective del texto»: buscar pistas para responder preguntas de inferencia."],
+  casa:[["Leer juntos 15 minutos","Lean un cuento o noticia y pregúntele de qué trató y qué fue lo más importante."],["Preguntas de por qué","Al leer, pregúntele por qué cree que pasó algo o qué pasará después."]],
+  ev:"Preguntas literales, inferenciales y críticas sobre un texto nuevo; pedir que resuma en sus palabras."},
+ {k:"fracciones",c:"sab",ic:"🍕",nom:"Fracciones, decimales y proporciones",re:/fracci|decimal|porcentaj|proporci|razón|equivalent/i,
+  def:"Comprender partes de un entero o de una colección, su relación con los decimales y porcentajes, y comparar y operar con ellas.",
+  dif:"Cree que 1/8 es mayor que 1/4, confunde numerador y denominador o no relaciona 0.5 con 1/2.",
+  est:["Partir objetos reales (papel, pizzas de cartón) en partes iguales.","Usar tiras de fracciones para comparar y encontrar equivalencias.","Relacionar fracciones, decimales y porcentajes con dinero y medidas.","Resolver problemas de reparto."],
+  act:["Doblado de papel para fracciones equivalentes.","Recetas: duplicar o reducir cantidades.","Tienda con descuentos de 10%, 25% y 50%."],
+  casa:[["Cocinar juntos","Midan medio litro o un cuarto de taza."],["Repartir","Repartan una pizza o fruta en partes iguales y nómbrenlas."]],
+  ev:"Representar, comparar y operar fracciones con apoyo gráfico y en problemas."},
+ {k:"geometria",c:"sab",ic:"📐",nom:"Geometría y medición",re:/figura|ángulo|angul|perímetro|perimetr|área|volumen|cuerpo geom|simetr|medi|longitud|masa|capacidad|tiempo|reloj|unidad/i,
+  def:"Reconocer y construir figuras y cuerpos, sus propiedades, y medir longitudes, superficies, capacidades, masa y tiempo con las unidades adecuadas.",
+  dif:"Confunde perímetro con área, mide desde el 1 de la regla o no elige la unidad adecuada.",
+  est:["Medir objetos reales del salón con regla, metro y balanza.","Construir figuras con geoplano, palillos o papel.","Diferenciar perímetro (contorno) y área (superficie) con cuadrícula.","Estimar antes de medir."],
+  act:["Medir el salón y calcular su perímetro y área.","Construir cuerpos geométricos con desarrollos planos.","Búsqueda de figuras en el entorno."],
+  casa:[["Medir en casa","Midan muebles o su estatura con una cinta métrica."],["Formas a nuestro alrededor","Busquen figuras y cuerpos en casa."]],
+  ev:"Medir y calcular con objetos reales; identificar propiedades de figuras."},
+ {k:"datos",c:"sab",ic:"📊",nom:"Análisis de datos",re:/dato|gráfic|grafic|tabla|encuest|probabil|media|moda|mediana|frecuenc/i,
+  def:"Recolectar, organizar e interpretar información en tablas y gráficas, y obtener conclusiones con medidas como la moda o el promedio.",
+  dif:"Lee mal los ejes de una gráfica, no relaciona la tabla con la gráfica o confunde moda y promedio.",
+  est:["Hacer encuestas reales en el grupo.","Construir tablas y gráficas a partir de sus datos.","Preguntar qué dice la gráfica y qué no dice.","Calcular la moda y el promedio con datos cercanos."],
+  act:["Encuesta de gustos del grupo y su gráfica.","Interpretar gráficas de periódicos.","Registro del clima de la semana."],
+  casa:[["Gráficas en noticias","Revisen juntos una gráfica y comenten qué muestra."],["Registro familiar","Anoten el gasto o el tiempo de pantalla y comparen."]],
+  ev:"Construir e interpretar una tabla y una gráfica con conclusiones."},
+ {k:"numeracion",c:"sab",ic:"🔢",nom:"Números y valor posicional",re:/número|numer|valor posicional|ordena|compara|cifra|millares|millón|decimal(es)? .*orden|sucesi|patr/i,
+  def:"Comprender cómo se forman los números: leerlos, escribirlos, ordenarlos y saber cuánto vale cada cifra según su posición.",
+  dif:"Lee mal números grandes o decimales, confunde el valor de las cifras (el 4 de 450 vale 400) o compara solo por la cantidad de cifras.",
+  est:["Usar tableros de valor posicional y material (billetes y monedas de juguete).","Descomponer números: 3 452 = 3 000 + 400 + 50 + 2.","Ubicar números en la recta numérica.","Practicar lectura y escritura de números de la vida real (precios, poblaciones)."],
+  act:["Banco escolar con billetes de juguete.","Ordenar tarjetas de números en la recta.","Dictado de números y su descomposición."],
+  casa:[["Precios del súper","Lean precios y comparen cuál es mayor."],["Números grandes","Escriba números y que le diga cuánto vale cada cifra."]],
+  ev:"Leer, escribir, ordenar y descomponer números del rango del grado."},
+ {k:"operaciones",c:"sab",ic:"➕",nom:"Operaciones y cálculo",re:/suma|resta|multiplic|divi|cálculo|calcul|operaci|algoritm/i,
+  def:"Dominio de la suma, resta, multiplicación y división: saber cuándo usarlas, hacerlas con el algoritmo y estimar resultados.",
+  dif:"Comete errores al llevar o pedir prestado, no domina las tablas o no sabe qué operación usar en un problema.",
+  est:["Cálculo mental diario de 10 minutos.","Practicar las tablas con juegos y patrones.","Enseñar el algoritmo paso a paso con material concreto y luego sin él.","Estimar antes de calcular y comprobar después."],
+  act:["Rally de operaciones por equipos.","Dominó o lotería de tablas.","Corregir operaciones resueltas con errores."],
+  casa:[["Tablas en el camino","Practiquen tablas de forma oral en el carro o al caminar."],["Cuentas de la tienda","Que calcule cuánto se paga y cuánto sobra de cambio."]],
+  ev:"Operaciones del nivel del grado y explicación oral del procedimiento."},
+ {k:"problemas",c:"sab",ic:"🧩",nom:"Resolución de problemas",re:/problema|situaci|resuelve|plantea/i,
+  def:"Capacidad de comprender una situación, identificar los datos y la pregunta, elegir una estrategia u operación y comprobar si el resultado tiene sentido.",
+  dif:"Opera con los números sin leer el problema, no identifica la pregunta o hace solo un paso cuando se necesitan dos.",
+  est:["Enseñar pasos: leo, subrayo la pregunta, encierro los datos, elijo la operación, compruebo.","Representar el problema con dibujos o esquemas.","Analizar palabras clave (en total, faltan, cada uno, veces).","Inventar problemas a partir de una operación."],
+  act:["Problemas con datos de más o de menos.","Inventar y resolver problemas en parejas.","Explicar la solución a un compañero."],
+  casa:[["Problemas de la vida diaria","Planteen problemas con compras, tiempo o recetas."],["¿Tiene sentido?","Pregúntele si su resultado es lógico."]],
+  ev:"Problemas de uno y dos pasos, con explicación del procedimiento."},
+ {k:"ciencias",c:"sab",ic:"🔬",nom:"Conocimiento científico",re:/cuerpo|salud|aliment|sistema|órgano|ecosistem|biodivers|seres vivos|materia|energía|fuerza|calor|luz|mezcla|estado|planta|animal|ambiente|tierra|sol/i,
+  def:"Comprender fenómenos naturales y del cuerpo humano, explicarlos con sus palabras y relacionarlos con la vida diaria y el cuidado del ambiente y la salud.",
+  dif:"Memoriza términos sin entenderlos, confunde procesos (rotación y traslación, estados del agua) o no relaciona causa y efecto.",
+  est:["Partir de preguntas y observaciones de la vida diaria.","Hacer experimentos sencillos con predicción, observación y conclusión.","Usar modelos y esquemas para explicar procesos.","Relacionar cada tema con acciones de cuidado."],
+  act:["Experimento con registro: predigo, observo, concluyo.","Maqueta o modelo del proceso estudiado.","Mapa conceptual del tema."],
+  casa:[["Ciencia en la cocina","Observen cómo hierve el agua o se derrite el hielo y platiquen por qué."],["Preguntas curiosas","Investiguen juntos una pregunta que él tenga."]],
+  ev:"Explicar un fenómeno con sus palabras y un esquema; resolver una situación de la vida diaria."},
+ {k:"historia",c:"eti",ic:"🏛️",nom:"Historia y tiempo histórico",re:/histor|époc|siglo|pasado|independ|revoluc|antig|línea del tiempo|cronolog|mesoam|virrein/i,
+  def:"Ubicar hechos en el tiempo, comprender sus causas y consecuencias y relacionar el pasado con el presente.",
+  dif:"Memoriza fechas sin ordenarlas ni entender por qué ocurrieron los hechos.",
+  est:["Construir líneas del tiempo con imágenes.","Analizar causas y consecuencias con organizadores.","Usar fuentes: fotos, objetos, testimonios.","Relacionar hechos con su comunidad."],
+  act:["Línea del tiempo ilustrada.","Entrevista a un adulto mayor sobre cómo era antes.","Dramatización de un hecho histórico."],
+  casa:[["Historia familiar","Platiquen cómo era la vida de los abuelos."],["Fechas en casa","Ubiquen en una línea del tiempo hechos de la familia."]],
+  ev:"Ordenar hechos en una línea del tiempo y explicar causas y consecuencias."},
+ {k:"geografia",c:"eti",ic:"🗺️",nom:"Espacio geográfico y ambiente",re:/territor|mapa|regi|paisaje|país|continent|relieve|clima|recurso|poblaci|migra|ambient|sustentab/i,
+  def:"Ubicar lugares en mapas, reconocer características naturales y sociales de los territorios y valorar el cuidado del ambiente.",
+  dif:"No se orienta en un mapa, no relaciona clima, relieve y actividades, o confunde conceptos como región y país.",
+  est:["Usar mapas, croquis y planos de lugares conocidos.","Comparar paisajes con fotografías.","Relacionar recursos naturales con actividades económicas.","Proyectos de cuidado del ambiente en la escuela."],
+  act:["Croquis de la colonia.","Mapa con los estados y sus productos.","Campaña de cuidado del agua."],
+  casa:[["Mapa del camino","Dibujen el camino de casa a la escuela."],["Cuidado del ambiente","Separen la basura y ahorren agua juntos."]],
+  ev:"Ubicar lugares en un mapa y explicar la relación entre ambiente y sociedad."},
+ {k:"ciudadania",c:"eti",ic:"🤝",nom:"Formación ciudadana y convivencia",re:/derech|democra|norma|regla|convivenc|participa|paz|igualdad|equidad|discrimin|justicia|cultura/i,
+  def:"Conocer y ejercer derechos y responsabilidades, participar en la toma de decisiones y convivir con respeto a la diversidad.",
+  dif:"Conoce las normas pero no las relaciona con situaciones reales o le cuesta argumentar desde los derechos.",
+  est:["Analizar dilemas y situaciones reales del grupo.","Elaborar acuerdos de convivencia en conjunto.","Asambleas para tomar decisiones.","Proyectos de participación en la comunidad."],
+  act:["Asamblea de grupo con votación.","Análisis de casos de discriminación y propuestas.","Cartel de derechos y responsabilidades."],
+  casa:[["Acuerdos familiares","Hagan juntos los acuerdos de la casa."],["Platicar noticias","Comenten una noticia y si se respetaron los derechos."]],
+  ev:"Resolver un dilema argumentando con derechos y valores."},
+ {k:"emociones",c:"hum",ic:"💛",nom:"Bienestar socioemocional",re:/emoci|sentim|autoestim|identidad|proyecto de vida|bienestar|afect|cuidado de sí/i,
+  def:"Reconocer y regular las propias emociones, valorarse a sí mismo y relacionarse con empatía con los demás.",
+  dif:"Le cuesta nombrar lo que siente, reacciona impulsivamente o tiene baja confianza en sí mismo.",
+  est:["Nombrar emociones diariamente (termómetro o semáforo emocional).","Enseñar técnicas de calma: respiración, pausa, contar.","Reconocer logros y fortalezas.","Resolver conflictos con diálogo guiado."],
+  act:["Diario de emociones.","Rueda de fortalezas del grupo.","Role-play de resolución de conflictos."],
+  casa:[["¿Cómo te sentiste hoy?","Pregúntele cada día y escuche sin juzgar."],["Respirar juntos","Practiquen respiraciones lentas antes de dormir."]],
+  ev:"Observación y autoevaluación del manejo de emociones en situaciones del aula."},
+ {k:"vida",c:"hum",ic:"🏃",nom:"Vida saludable y comunidad",re:/salud|hábito|activ.*física|higiene|sexualidad|alimentaci|riesgo|comunidad|familia|cuidado|prevenci/i,
+  def:"Desarrollar hábitos de cuidado de la salud, prevenir riesgos y participar en la vida familiar y comunitaria.",
+  dif:"Conoce los hábitos saludables pero no los practica o no identifica situaciones de riesgo.",
+  est:["Registrar hábitos propios y proponer metas.","Analizar situaciones de riesgo y cómo prevenirlas.","Proyectos de salud para la comunidad escolar.","Vincular con la familia."],
+  act:["Registro semanal de hábitos.","Campaña de salud en la escuela.","Mapa de riesgos y lugares seguros."],
+  casa:[["Hábitos en familia","Pongan una meta familiar: caminar, tomar agua, dormir temprano."],["Platicar de riesgos","Hablen de qué hacer ante situaciones de peligro."]],
+  ev:"Cumplimiento de metas de hábitos y propuestas de prevención."}];
+const NEA_GEN={len:"comprension",sab:"problemas",eti:"ciudadania",hum:"emociones"};
+function neaDe(o){const t=String(o.pda||"")+" "+String((o.pd&&o.pd.pda)||"");const c=o.campo;let L=NEA.filter(n=>n.c===c&&n.re.test(t));if(!L.length)L=NEA.filter(n=>n.re.test(t));return (L[0]||NEA.find(n=>n.k===NEA_GEN[c])||NEA[0])}
+
+function neaGDe(f){if(!f)return [];if((f.neaG||[]).length)return f.neaG;const M={};(f.pda||[]).forEach(d=>{if(!(d.r+d.a))return;const n=neaDe({pda:d.p,campo:d.c});const o=M[n.k]||(M[n.k]={k:n.k,nom:n.nom,ic:n.ic,r:0,a:0,rn:[],def:n.def,est:n.est.slice(0,3),pd:[]});o.r=Math.max(o.r,d.r);o.a=Math.max(o.a,d.a);(d.rn||[]).forEach(x=>{if(!o.rn.includes(x))o.rn.push(x)});o.pd.push([d.p,d.pct])});
+  return Object.values(M).sort((p,q)=>q.r-p.r||q.a-p.a)}
+
 /* ===== Sistema de Dirección · encadenado a los grupos del Aula ===== */
 const R="https://script.google.com/macros/s/AKfycbwDGBmWCdzYogeOI-ttxiiLtVhzwp2Ai3QhEnfcRMPlM148eR_qckwbvQuTY00Uukk/exec";
 const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
@@ -547,7 +667,7 @@ function informeHTML(gs,titulo_){const A=analisis(gs),I=A.I,e=datosEsc(),hoy=hoy
   <h4>5. Asistencia, conducta y tareas</h4><p>Con 4 o más faltas en el mes: ${A.falt.length?esc(A.falt.map(a=>titulo(a.n)+" ("+a.f+")").join(", ")):"ninguno"}.<br>Conducta promedio: ${A.cond!=null?r1(A.cond):"—"} · Alumnos con reportes en el mes: ${A.inc.length?esc(A.inc.map(a=>titulo(a.n)+" ("+a.inc+")").join(", ")):"ninguno"}.<br>Cumplimiento de tareas: ${A.tar!=null?Math.round(A.tar)+"%":"—"}.</p>
   <h4>6. Alumnos que requieren atención</h4><p>En riesgo o en rojo: ${A.riesgo.length?esc(A.riesgo.map(a=>titulo(a.n)).join(", ")):"ninguno"}.<br>Bajaron o pueden bajar: ${A.baja.length?esc(A.baja.map(a=>titulo(a.n)).join(", ")):"ninguno"}.</p>
   ${A.nee.length?`<h4>7. Adecuaciones curriculares (USAER)</h4><table class="tf"><tr><th>Alumno</th><th>Necesidad</th><th>Ajustes razonables sugeridos</th></tr>${A.nee.map(a=>`<tr><td>${esc(titulo(a.n))}</td><td>${esc(a.nee.nec||"—")}${a.nee.serv?"<br><i>"+esc(a.nee.serv)+"</i>":""}</td><td>${(a.nee.aj||[]).length?"<ul>"+a.nee.aj.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>":"Acordar con USAER."}</td></tr>`).join("")}</table>`:""}
-  ${(()=>{const G={};I.infs.forEach(f=>(f.neaG||[]).forEach(n=>{const o=G[n.k]||(G[n.k]={nom:n.nom,r:0,a:0,est:n.est});o.r+=n.r;o.a+=n.a}));const L=Object.values(G).sort((p,q)=>q.r-p.r);return L.length?`<h4>Necesidades de aprendizaje (por PDA del examen)</h4><table class="tf"><tr><th>Necesidad</th><th>Prioridad alta</th><th>En proceso</th><th>Estrategia sugerida</th></tr>${L.map(n=>`<tr><td>${esc(n.nom)}</td><td>${n.r}</td><td>${n.a}</td><td>${esc((n.est||[])[0]||"")}</td></tr>`).join("")}</table>`:""})()}
+  ${(()=>{const G={};I.infs.forEach(f=>neaGDe(f).forEach(n=>{const o=G[n.k]||(G[n.k]={nom:n.nom,r:0,a:0,est:n.est});o.r+=n.r;o.a+=n.a}));const L=Object.values(G).sort((p,q)=>q.r-p.r);return L.length?`<h4>Necesidades de aprendizaje (por PDA del examen)</h4><table class="tf"><tr><th>Necesidad</th><th>Prioridad alta</th><th>En proceso</th><th>Estrategia sugerida</th></tr>${L.map(n=>`<tr><td>${esc(n.nom)}</td><td>${n.r}</td><td>${n.a}</td><td>${esc((n.est||[])[0]||"")}</td></tr>`).join("")}</table>`:""})()}
   <h4>${A.nee.length?8:7}. Fortalezas</h4>${li(A.fort)}<h4>Prioridades</h4>${li(A.prio)}<h4>Acciones pedagógicas sugeridas para el aula</h4>${li(A.acc)}<h4>Decisiones de Dirección</h4>${li(A.dirD)}<h4>Comunicación con las familias</h4>${li(A.pad)}
   <div class="firmas"><div><span></span>${esc(gs.length===1?maestroDe(gs[0])||"Maestro(a) de grupo":"Docentes del grado")}</div><div><span></span>${esc(e.director||"Director(a)")}<br>Director(a)</div></div></div>`}
 function vGrupo(){const g=V.g,a=asisGrupo(g),p=paquetes()[g]||{},pd=p.ped||{},s=p.semaforo||{},I=p.inf,al=lista().filter(x=>x.grupo===g).sort((x,y)=>sinAc(x.nombre).localeCompare(sinAc(y.nombre)));
@@ -573,8 +693,8 @@ function vGrupo(){const g=V.g,a=asisGrupo(g),p=paquetes()[g]||{},pd=p.ped||{},s=
    <section class="card"><h2>Conducta</h2><p>Promedio de conducta${I.condSem?` (semana del ${esc(fCorta(I.condSem))})`:""}: <span class="pill ${semCls(A.cond)}">${A.cond!=null?r1(A.cond):"—"}</span></p>${(I.incTipo&&I.incTipo.porTipo&&Object.keys(I.incTipo.porTipo).length)?`<p class="small">Registros del mes: ${esc(Object.entries(I.incTipo.porTipo).map(([k,v])=>k+" "+v).join(" · "))}</p>`:""}
    <h3>Alumnos con reportes este mes</h3>${A.inc.length?`<div class="list">${A.inc.map(x=>`<div class="item"><span>${esc(titulo(x.n))}</span><span class="pill warn">${x.inc} reporte(s)</span></div>`).join("")}</div>`:`<p class="muted">Ninguno.</p>`}
    <h3>Conducta baja (menos de 8)</h3>${ALN.filter(x=>x.cd!=null&&x.cd<8).length?`<div class="list">${ALN.filter(x=>x.cd!=null&&x.cd<8).map(x=>`<div class="item"><span>${esc(titulo(x.n))}</span><span class="pill ${semCls(x.cd)}">${x.cd}</span></div>`).join("")}</div>`:`<p class="muted">Ninguno.</p>`}</section>`;
-  if(T==="necesidades")return head+`<section class="card"><h2>Necesidades de aprendizaje del grupo</h2><p class="small muted">Según la revisión por PDA de los exámenes. Rojo: prioridad alta; amarillo: en proceso.</p>${(I.neaG||[]).length?`<div class="list">${I.neaG.map(n=>`<div class="item" style="display:block"><div class="row sb"><b>${esc(n.ic)} ${esc(n.nom)}</b><span><span class="pill bad">${n.r}</span> <span class="pill warn">${n.a}</span></span></div><p class="small muted" style="margin:4px 0">${esc(n.def)}</p>${n.rn.length?`<p class="small"><b>Grupo de trabajo:</b> ${esc(n.rn.map(titulo).join(", "))}</p>`:""}<p class="small"><b>Estrategias:</b> ${esc(n.est.join(" "))}</p></div>`).join("")}</div>`:`<p class="muted">El maestro aún no tiene exámenes calificados por PDA.</p>`}</section>
-   <section class="card"><h2>Por alumno</h2><div class="list">${ALN.filter(x=>(x.nea||[]).length).map(x=>`<div class="item" style="display:block"><b>${esc(titulo(x.n))}</b><div class="row wrap" style="gap:4px;margin-top:4px">${x.nea.map(n=>`<span class="pill ${n[2]<60?"bad":"warn"}">${esc(n[1])} · ${n[2]}%</span>`).join("")}</div></div>`).join("")||`<p class="muted">Sin datos.</p>`}</div></section>`;
+  if(T==="necesidades")return head+`<section class="card"><h2>Necesidades de aprendizaje del grupo</h2><p class="small muted">Según la revisión por PDA de los exámenes. Rojo: prioridad alta; amarillo: en proceso.</p>${neaGDe(I).length?`<div class="list">${neaGDe(I).map(n=>`<div class="item" style="display:block"><div class="row sb"><b>${esc(n.ic)} ${esc(n.nom)}</b><span><span class="pill bad">${n.r}</span> <span class="pill warn">${n.a}</span></span></div><p class="small muted" style="margin:4px 0">${esc(n.def)}</p>${n.rn.length?`<p class="small"><b>Grupo de trabajo:</b> ${esc(n.rn.map(titulo).join(", "))}</p>`:""}<p class="small"><b>Estrategias:</b> ${esc(n.est.join(" "))}</p>${(n.pd||[]).length?`<p class="small muted"><b>PDA:</b> ${esc(n.pd.map(z=>z[0]+" ("+z[1]+"%)").join(" · "))}</p>`:""}</div>`).join("")}</div>`:`<p class="muted">Todavía no llegan exámenes revisados por PDA de este grupo. Se llenan solos cuando el maestro califica un examen en su Aula (Evaluación › exámenes con respuestas por alumno).</p>`}</section>
+   <section class="card"><h2>Por alumno</h2><div class="list">${ALN.filter(x=>(x.nea||[]).length).map(x=>`<div class="item" style="display:block"><b>${esc(titulo(x.n))}</b><div class="row wrap" style="gap:4px;margin-top:4px">${x.nea.map(n=>`<span class="pill ${n[2]<60?"bad":"warn"}">${esc(n[1])} · ${n[2]}%</span>`).join("")}</div></div>`).join("")||`<p class="muted">El detalle por alumno aparece cuando el maestro abre su Aula actualizada (se manda sola).</p>`}</div></section>`;
   if(T==="usaer"&&neeAlumnosDir().some(x=>x.grupo===g))return head+`<section class="card"><h2>Alumnos atendidos por USAER</h2><div class="list">${neeAlumnosDir().filter(x=>x.grupo===g).map(usaerItemHTML).join("")}</div></section>`;
   if(T==="usaer")return head+`<section class="card"><h2>Adecuaciones curriculares</h2>${A.nee.length?A.nee.map(x=>`<div class="item" style="display:block;margin-bottom:8px"><b>${esc(titulo(x.n))}</b><p class="small">${esc(x.nee.nec||"")}${x.nee.serv?` · <i>${esc(x.nee.serv)}</i>`:""}</p>${x.nee.def?`<p class="small"><b>¿Qué es?</b> ${esc(x.nee.def)}</p>`:""}${(x.nee.aj||[]).length?`<p class="small"><b>Adecuaciones permanentes:</b></p><ul class="small">${x.nee.aj.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p class="small muted">Acordar los ajustes con USAER.</p>`}</div>`).join(""):`<p class="muted">Sin alumnos con apoyo registrado.</p>`}</section>`;
   return head}
