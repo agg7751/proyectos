@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dirección escolar</title><meta name="theme-color" content="#123c5a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dirección">
+<style>
+:root{--az:#123c5a;--az2:#1d5c86;--ok:#1E8E3E;--warn:#B8860B;--bad:#D93025;--bg:#f3f6f9;--tx:#1b2430;--mu:#5d6b7a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:var(--az);color:#fff;padding:12px 16px calc(12px) 16px;display:flex;align-items:center;gap:10px}
+header b{font-size:17px}header small{display:block;opacity:.8;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:920px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 3px #0001}
+h1{font-size:22px;margin:6px 0}h2{font-size:18px;margin:0 0 8px}h3{font-size:16px}
+.label{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.03em}.muted{color:var(--mu)}.small{font-size:13px}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}.sb{justify-content:space-between}
+.btn{border:1px solid #c9d4df;background:#fff;color:var(--tx);border-radius:10px;padding:9px 14px;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--az);color:#fff;border-color:var(--az)}.btn.yel{background:#F5B700;border-color:#F5B700;color:#1b1b1b;font-weight:800}.btn.ghost{background:transparent;border-color:transparent;color:var(--az2)}
+.btn.sm{padding:6px 10px;font-size:13px}.btn.big{width:100%;justify-content:center;padding:13px;font-size:16px;margin-top:8px}.btn:disabled{opacity:.6}
+.f{display:block;margin:8px 0;font-size:13px;color:var(--mu)}.f input,.f select,.f textarea,input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #c9d4df;border-radius:10px;font:15px system-ui;background:#fff;color:var(--tx)}
+.row input,.row select{margin-top:0}.chk{display:flex;gap:8px;align-items:center;margin:8px 0}.chk input{width:auto;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0}.kpis.sm{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.kpi{background:#f4f7fa;border-radius:12px;padding:10px}.kpi span{display:block;font-size:12px;color:var(--mu)}.kpi b{font-size:22px}.kpi[data-go]{cursor:pointer}
+.kpi.ok b{color:var(--ok)}.kpi.warn b{color:var(--warn)}.kpi.bad b{color:var(--bad)}
+.pill{display:inline-block;font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#eef2f6;color:#334}.pill.ok{background:#dff3e6;color:#13652c}.pill.warn{background:#fff2c6;color:#6b4e00}.pill.bad{background:#fde0dd;color:#a1170d}
+.list{display:flex;flex-direction:column;gap:6px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1px solid #e4eaf0;border-radius:12px;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.btnit{cursor:pointer}.btnit:hover{background:#f6f9fc}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gitem{display:flex;flex-direction:column;gap:2px;align-items:flex-start;border:1px solid #e4eaf0;border-radius:12px;padding:10px;background:#fff;cursor:pointer;font:inherit;text-align:left}.gitem b{font-size:18px}.pills{display:flex;gap:4px;flex-wrap:wrap}
+.gcard{cursor:pointer}.semb{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0 2px;background:#eee}.semb i{display:block}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.dot.rojo{background:var(--bad)}.dot.amarillo{background:#F9C80E}
+.alerta{background:#fff4d6;border-radius:10px;padding:8px 10px;margin:8px 0 0;font-size:14px}.note{background:#eaf4ff;border-radius:12px;padding:10px 12px}.txbad{color:var(--bad);font-weight:700}
+.ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.ficha div{background:#f4f7fa;border-radius:10px;padding:8px 10px}.ficha span{display:block;font-size:12px;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.chip{border:1px solid #c9d4df;background:#fff;border-radius:999px;padding:7px 12px;font:600 14px system-ui;cursor:pointer}.chip[aria-pressed="true"]{background:var(--az);color:#fff;border-color:var(--az)}
+.tabs2{display:flex;gap:6px;margin-bottom:10px}.tabs2 button{flex:1;border:1px solid #c9d4df;background:#fff;border-radius:10px;padding:10px;font:700 14px system-ui;cursor:pointer}.tabs2 .on{background:var(--az);color:#fff;border-color:var(--az)}
+.mas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.masit{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;border:1px solid #e4eaf0;border-radius:14px;padding:12px;background:#fff;cursor:pointer;font:inherit}.masit .ic{font-size:26px}
+nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid #dde4ea;display:flex;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav#nav button{flex:1;border:0;background:none;font:600 11px system-ui;color:var(--mu);padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}nav#nav button span{font-size:20px}nav#nav button.on{color:var(--az)}
+.login{max-width:420px;margin:30px auto;text-align:center}.login .logo{font-size:48px}.status{min-height:18px;color:var(--bad);font-size:14px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#1b2430;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:20;max-width:92vw;pointer-events:none}#toast.on{opacity:1;transform:translateX(-50%)}
+.prev{overflow:auto}.hoja{background:#fff;max-width:760px;margin:0 auto;padding:28px 34px;color:#111;font:15px/1.6 Arial,sans-serif;border:1px solid #e3e3e3}
+.hoja .enc{text-align:center;border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:16px;font-size:13px}.hoja .enc b{font-size:15px}.ta-c{text-align:center}.ta-j{text-align:justify}
+.firmas{margin-top:70px;display:flex;gap:30px;justify-content:space-around;text-align:center;flex-wrap:wrap;font-size:13px}.firmas span{display:block;border-top:1px solid #000;width:200px;margin:0 auto 4px}.sello{text-align:right;color:#999;margin-top:24px;font-size:12px}
+table.tf{border-collapse:collapse;width:100%;font-size:13px}table.tf td,table.tf th{border:1px solid #999;padding:5px;text-align:left;vertical-align:top}table.tf th{background:#eef2f6}
+#print{display:none}
+@media print{body.imprimiendo>*:not(#print){display:none!important}body.imprimiendo #print{display:block}body{background:#fff;padding:0}.hoja{border:0;padding:0;max-width:none}}
+</style></head><body>
+<header><span style="font-size:24px">🏫</span><div style="min-width:0"><b>Dirección escolar</b><small id="hdSub"></small></div></header>
+<main id="app"></main><nav id="nav"></nav><div id="toast"></div><div id="print"></div>
+<script>/* Asistente de instalación: detecta el equipo y muestra un solo camino. */
+(function(){
+var URLA="https://controlescolarmx.com/direccion/",QR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQAAAACh4MLwAAABjklEQVR4Xu1YMW7DMBCjIgMZlR/kKfIP+mX5KX1AAXk/4wreOenSLl3CIUIQKPBCkDwy5+L4/RyXPx4A7ycAfPK7uvPSBloS2U2Cne7u2Eu5O/b1B6cENpSyonmd8NltX7GXRctV23HD0gZR5dHgjWdfjfA2a0MGG3V09+rDYgoMPeZCYRYeczr78yMzp/DzDOOd7OURyBBqSsaIatSJOjsFbSrYrA2LlKP3AqeS3zoZ8+GBqs6u0QunpjmkVDb6S0XT4AoRHXXCwFY1iT5lhiRR4bf8KeK3C5rbvl4/SykFbSwkDcdNobOYaVkKzDQwQ6isTIbwTwjN1j38FhOh0VksU8+Kj3wjtqrSpz1lTTWztmR4i1JgjARjHFIhv0UXIFxHYIj+kuj6PJFytNnJocYsnHsWGYsYiQyRwHZJBYG+ND9u2zVjZGpkb5ZpcpWoeFHQ9LFNRVul3wzQ2gH31biWbrEsbDTh63dAMuTgZlodx4LlC3V+HPcp8K7muWfRb2efprKv562833H9y73fzldb565337QAAAAASUVORK5CYII=";
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/.test(ua),movil=ios||and;
+var inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)|WhatsApp|Messenger|TikTok|Snapchat/.test(ua);
+var safari=ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua)&&!inApp;
+var chromium=!!window.chrome||/Edg\//.test(ua);
+var inst=function(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone||!!window.Android}catch(e){return false}};
+var pi=window.__pi||null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();pi=window.__pi=e;pinta()});
+window.addEventListener("appinstalled",function(){cierra();try{localStorage.setItem("aulaInst","1")}catch(e){}});
+var css=".insov{position:fixed;inset:0;background:#0b2a24cc;z-index:99999;display:flex;align-items:flex-end;justify-content:center;font:16px/1.45 system-ui,sans-serif}"+
+".insbx{background:#fff;color:#16322c;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 22px 28px;box-shadow:0 -10px 40px #0005}"+
+"@media(min-width:700px){.insov{align-items:center}.insbx{border-radius:22px}}"+
+".insbx h2{margin:0 0 2px;font-size:21px}.insbx .eq{display:inline-block;background:#e8f3ef;color:#1d7a5f;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;margin:6px 0 12px}"+
+".insbig{display:block;width:100%;border:0;border-radius:14px;background:#1d7a5f;color:#fff;font:800 19px system-ui;padding:16px;margin:10px 0;cursor:pointer}"+
+".inssec{background:#fff;color:#1d7a5f;border:2px solid #1d7a5f;font-size:16px;padding:12px}"+
+".insst{display:flex;gap:12px;align-items:center;background:#f4f8f6;border-radius:14px;padding:12px;margin:8px 0}.insst>b{flex:none;width:34px;height:34px;border-radius:50%;background:#1d7a5f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}"+
+".insst span{font-size:16px}.insst span b{color:#1d7a5f}.insst i{font-style:normal;font-size:22px}.insx{float:right;border:0;background:#eef3f1;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}"+
+"body:has(.insflecha) .insbx{padding-bottom:72px}.insnote{font-size:13px;color:#56706a;margin-top:10px}.insqr{text-align:center;margin-top:14px;border-top:1px solid #e3ebe8;padding-top:12px}.insqr img{width:150px;height:150px}"+
+".insflecha{position:fixed;left:50%;bottom:6px;pointer-events:none;transform:translateX(-50%);font-size:44px;animation:insb 1s infinite alternate;z-index:100000}@keyframes insb{to{transform:translate(-50%,-10px)}}";
+var st=document.createElement("style");st.textContent=css;(document.head||document.documentElement).appendChild(st);
+function paso(n,ic,t){return '<div class="insst"><b>'+n+'</b><i>'+ic+'</i><span>'+t+'</span></div>'}
+function cuerpo(){
+  if(inst())return '<h2>✅ Ya está instalada</h2><p>Ábrela desde el ícono «Dirección» de tu '+(movil?"pantalla de inicio":"escritorio o menú de inicio")+'.</p>';
+  var eq=ios?"🍎 iPhone / iPad":and?"📱 Celular Android":"💻 Computadora",h='<h2>Instalar Dirección escolar</h2><div class="eq">Detectamos: '+eq+'</div>';
+  if(inApp||(ios&&!safari)||(!movil&&!chromium)){
+    var nav=ios?"Safari":and?"Chrome":"Chrome o Edge";
+    h+='<p><b>Este navegador no permite instalarla.</b> Ábrela en <b>'+nav+'</b>:</p>';
+    if(and)h+='<button class="insbig" data-ins="chrome">Abrir en Chrome</button>';
+    h+='<button class="insbig inssec" data-ins="copiar">📋 Copiar el enlace</button>'+paso(1,"🌐","Abre <b>"+nav+"</b>")+paso(2,"📋","Pega el enlace en la barra de direcciones")+paso(3,"📲","Vuelve a tocar «Instalar»");
+    return h}
+  if(pi)return h+'<button class="insbig" data-ins="prompt">📲 Instalar '+(movil?"en este celular":"en esta computadora")+'</button><p class="insnote">Toca el botón y luego «Instalar». Aparecerá el ícono «Dirección».</p>'+qr();
+  if(ios)return h+paso(1,"⬆️","Toca el botón <b>Compartir</b> (cuadro con flecha, abajo de la pantalla)")+paso(2,"➕","Desliza y toca <b>«Agregar a pantalla de inicio»</b>")+paso(3,"✅","Toca <b>«Agregar»</b> arriba a la derecha")+'<p class="insnote">Listo: aparece el ícono «Dirección» en tu pantalla.</p>';
+  if(and)return h+paso(1,"⋮","Toca los <b>tres puntos</b> arriba a la derecha de Chrome")+paso(2,"📲","Toca <b>«Instalar aplicación»</b> o «Agregar a la pantalla principal»")+paso(3,"✅","Confirma con <b>«Instalar»</b>");
+  return h+paso(1,"⊕","En la barra de direcciones, toca el ícono <b>Instalar</b> (pantalla con flecha), a la derecha")+paso(2,"✅","Confirma con <b>«Instalar»</b>")+'<p class="insnote">Si no ves el ícono: menú ⋮ → «Transmitir, guardar y compartir» → «Instalar página como aplicación».</p>'+qr();
+}
+function qr(){return movil||!QR||QR.indexOf("data:")!==0?"":'<div class="insqr"><b>¿La quieres en tu celular?</b><br><img src="'+QR+'" alt=""><br><span class="insnote">Apunta la cámara del celular a este código.</span></div>'}
+var ov=null;
+function pinta(){if(ov)ov.querySelector(".insbx").innerHTML='<button class="insx" data-ins="x">✕</button>'+cuerpo()}
+function cierra(){if(ov){ov.remove();ov=null}var f=document.querySelector(".insflecha");if(f)f.remove()}
+window.abrirInstalador=function(){cierra();ov=document.createElement("div");ov.className="insov";ov.innerHTML='<div class="insbx"></div>';document.body.appendChild(ov);pinta();
+  if(ios&&safari&&!inst()){var f=document.createElement("div");f.className="insflecha";f.textContent="⬇️";document.body.appendChild(f)}
+  ov.onclick=async function(e){var b=e.target.closest("[data-ins]");if(e.target===ov){cierra();return}if(!b)return;var a=b.dataset.ins;
+    if(a==="x")cierra();
+    else if(a==="prompt"&&pi){pi.prompt();try{await pi.userChoice}catch(_){}pi=window.__pi=null;pinta()}
+    else if(a==="chrome")location.href="intent://"+URLA.replace(/^https:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end";
+    else if(a==="copiar"){try{await navigator.clipboard.writeText(URLA);b.textContent="✓ Enlace copiado"}catch(_){prompt("Copia este enlace:",URLA)}}}};
+window.botonInstalar=function(){return !inst()};
+})();
+</script>
+<script>/* ===== Sistema de Dirección · encadenado a los grupos del Aula ===== */
+const R="https://script.google.com/macros/s/AKfycbwDGBmWCdzYogeOI-ttxiiLtVhzwp2Ai3QhEnfcRMPlM148eR_qckwbvQuTY00Uukk/exec";
+const LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const J=(k,d)=>{try{return JSON.parse(LS.g(k)||"null")??d}catch(e){return d}};
+let C=J("dirC",null);const D=J("dirD",{});const V={v:"inicio",q:"",fg:""};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sinAc=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const hoyISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const fLarga=i=>{if(!i)return"";const d=new Date(String(i).slice(0,10)+"T12:00:00");return isNaN(d)?String(i):`${DIA[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`};
+const fCorta=i=>{if(!i)return"";const d=new Date(String(i).slice(0,10)+"T12:00:00");return isNaN(d)?String(i):`${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`};
+const titulo=s=>String(s||"").toLowerCase().replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const normG=g=>{const m=String(g||"").toUpperCase().replace(/[^0-9A-F]/g,"").match(/^([1-6])([A-F])$/);return m?m[1]+"°"+m[2]:String(g||"").trim()};
+const GRADO=["","primer","segundo","tercer","cuarto","quinto","sexto"];
+const pct=v=>v===null||v===undefined||isNaN(v)?"—":Math.round(v)+"%";
+const cls=(v,a=90,b=80)=>v===null||v===undefined||isNaN(v)?"":v>=a?"ok":v>=b?"warn":"bad";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3200)}
+function guarda(){LS.s("dirD",JSON.stringify(D))}
+function devId(){let d=LS.g("dirDev");if(!d){d="DIR-"+uid().toUpperCase();LS.s("dirDev",d)}return d}
+
+/* ---------- conexión ---------- */
+async function getJ(params){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);try{const r=await fetch(R+"?"+new URLSearchParams(params),{cache:"no-store",signal:ctl.signal});return await r.json()}finally{clearTimeout(to)}}
+const get=(acc,extra)=>getJ(Object.assign({accion:acc,k:C.clave,dev:C.dev,tok:C.tok},extra||{}));
+async function post(body){const r=await fetch(R,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({clave:C.clave,dev:C.dev,tok:C.tok,k:C.clave},body))}).then(x=>x.json());if(!r.ok)throw new Error(r.error==="rol"?"Tu clave no tiene permiso para esto.":String(r.error||"No se pudo guardar"));return r}
+async function entrar(clave){const dev=devId();const r=await getJ({accion:"activar",cod:clave,dev,nom:"Sistema de Dirección"});
+  if(!r.ok)throw new Error(r.error==="codigo"?"Esa clave no existe o fue dada de baja.":"No se pudo entrar ("+r.error+").");
+  if(r.rol!=="direccion"&&r.rol!=="admin")throw new Error("Esa es una clave de docente. Aquí se entra con la clave de Dirección.");
+  C={clave,dev,tok:r.tok,rol:r.rol};LS.s("dirC",JSON.stringify(C));await cargarTodo(true)}
+async function cargarTodo(avisar){if(!C)return;const st=$("#sync");if(st)st.textContent="Actualizando…";
+  const tareas={tab:get("tablero"),lista:get("lista"),pers:get("personal"),nee:get("nee"),esc:get("escuela"),dd:get("dirDatos"),est:get("pEstado"),acts:get("actividades")};
+  const ks=Object.keys(tareas),rs=await Promise.allSettled(Object.values(tareas));let fallas=0;
+  rs.forEach((x,i)=>{const k=ks[i];if(x.status==="fulfilled"&&x.value&&x.value.ok){D[k]=x.value}else{fallas++;if(x.status==="fulfilled"&&x.value&&x.value.error==="dispositivo"){C=null;LS.d("dirC")}}});
+  D.t=new Date().toISOString();guarda();render();
+  if(avisar)toast(fallas?`Datos actualizados (${fallas} sección(es) sin respuesta).`:"Datos actualizados.")}
+
+/* ---------- datos ---------- */
+const lista=()=>((D.lista||{}).alumnos||[]).map(a=>Object.assign({},a,{grupo:normG(a.grupo)}));
+const pers=()=>(D.pers||{}).personal||[];
+const nee=()=>(D.nee||{}).lista||[];
+const esc_=()=>(D.esc||{}).datos||{};
+const dd=()=>D.dd||{};
+const acts=()=>((D.acts||{}).acts||[]).map(a=>({id:a.id,f:a.fecha,h:a.hora||"",t:a.titulo,d:a.nota||"",para:!a.para||/^todos$/i.test(a.para)?"todos":String(a.para).split(/,\s*/)}));
+const tab=()=>D.tab||{};
+function paquetes(){const m={};(tab().paquetes||[]).forEach(p=>{const g=normG(p.grupo);if(!m[g]||(p.fecha||"")>(m[g].fecha||""))m[g]=p});return m}
+function grupos(){const s=new Set();(tab().grupos||[]).forEach(g=>s.add(normG(g)));lista().forEach(a=>s.add(a.grupo));Object.keys(paquetes()).forEach(g=>s.add(g));
+  pers().forEach(p=>String(p.grupos||"").split(/[,;\/]+|\s+y\s+/).forEach(g=>{g=normG(g);if(/^[1-6]°[A-F]$/.test(g))s.add(g)}));return [...s].filter(g=>/^[1-6]°[A-F]$/.test(g)).sort()}
+function maestroDe(g){const p=paquetes()[g];if(p&&p.maestro)return titulo(p.maestro);const x=pers().find(q=>String(q.grupos||"").split(/[,;\/]+|\s+y\s+/).map(normG).includes(g)&&!/usaer|f[ií]sica|ingl|artes/i.test(q.funcion||""));return x?titulo(x.nombre):""}
+function telMaestro(g){const x=pers().find(q=>String(q.grupos||"").split(/[,;\/]+|\s+y\s+/).map(normG).includes(g)&&!/usaer|f[ií]sica|ingl|artes/i.test(q.funcion||""));return x?String(x.tel||"").replace(/\D/g,"").slice(-10):""}
+function neeDe(a){const n=sinAc(a.nombre);return nee().filter(r=>sinAc(r.n)===n||(r.curp&&a.curp&&r.curp===a.curp))}
+function asisGrupo(g){const T=tab(),gg=(T.grafGrupo||[]).find(r=>normG(r[0])===g),p=paquetes()[g]||{};const mes=gg?100-gg[2]*100:(p.asistenciaMes??null);
+  const u=T.ultimo,hoy=u&&u.pres&&T.ins&&(T.ins[g]||T.ins[g.replace("°","")])?(u.pres[g]||0)/(T.ins[g]||T.ins[g.replace("°","")])*100:null;return {mes,hoy}}
+function enRojo(){const out=[];Object.values(paquetes()).forEach(p=>{const pd=p.ped||{};(pd.rojo||[]).forEach(n=>out.push({n,g:normG(p.grupo),c:"rojo"}));(pd.amarillo||[]).forEach(n=>out.push({n,g:normG(p.grupo),c:"amarillo"}))});return out}
+function conApp(sid){return !!(((D.est||{}).conApp||{})[sid])}
+function datosEsc(){const e=esc_();return {escuela:e.escuela||"Escuela",cct:e.cct||"",zona:e.zona||"",director:e.director||"",ciclo:e.ciclo||"2026-2027",municipio:e.municipio||"",localidad:e.localidad||"",domicilio:e.domicilio||"",telefono:e.telefono||""}}
+
+/* ---------- interfaz ---------- */
+const NAV=[["inicio","🏠","Inicio"],["grupos","🏫","Grupos"],["alumnos","👧","Alumnos"],["comunica","📢","Avisos"],["agenda","📅","Agenda"],["mas","☰","Más"]];
+const MAS=[["semaforo","🚦","Semáforo de alumnos","Riesgo por faltas, desempeño y conducta"],["usaer","🧩","Atención USAER","Alumnos con apoyo por grupo"],["maestros","👩‍🏫","Directorio de maestros","Datos, grupo y contacto"],["supervision","📝","Supervisión","Visitas al aula, acuerdos y seguimiento"],["formatos","📄","Formatos","Constancias, citatorios y los que agregues"],["reporte","📊","Reporte mensual","Concentrado para supervisión"]];
+function irA(v,extra){Object.assign(V,{v},extra||{});render();window.scrollTo(0,0)}
+function render(){const app=$("#app");if(!C){app.innerHTML=vLogin();$("#nav").innerHTML="";bindLogin();return}
+  const f={inicio:vInicio,grupos:vGrupos,grupo:vGrupo,alumnos:vAlumnos,alumno:vAlumno,comunica:vComunica,agenda:vAgenda,mas:vMas,semaforo:vSemaforo,usaer:vUsaer,maestros:vMaestros,supervision:vSupervision,formatos:vFormatos,formato:vFormato,reporte:vReporte}[V.v]||vInicio;
+  app.innerHTML=f();const act={grupo:"grupos",alumno:"alumnos",formato:"mas",semaforo:"mas",usaer:"mas",maestros:"mas",supervision:"mas",formatos:"mas",reporte:"mas"}[V.v]||V.v;
+  $("#nav").innerHTML=NAV.map(([k,i,t])=>`<button data-go="${k}" class="${k===act?"on":""}"><span>${i}</span>${t}</button>`).join("");
+  $("#hdSub").textContent=datosEsc().escuela+(D.t?` · ${new Date(D.t).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}`:"");
+  (BIND[V.v]||(()=>{}))()}
+function vLogin(){return `<section class="card login"><div class="logo">🏫</div><h1>Sistema de Dirección</h1><p class="muted">Supervisa los grupos, comunica a maestros y padres y lleva la agenda escolar.</p>
+  <label class="f">Clave de Dirección<input id="lgK" type="password" autocomplete="current-password" placeholder="Escribe tu clave"></label>
+  <button class="btn pri big" id="lgGo">Entrar</button><p class="status" id="lgSt"></p>
+  <button class="btn yel big" id="lgIns" style="display:none">📲 Instalar en este equipo</button>
+  <p class="small muted">Solo para la dirección escolar. Cada entrada queda registrada.</p></section>`}
+function bindLogin(){const go=async()=>{const k=$("#lgK").value.trim();if(!k){$("#lgSt").textContent="Escribe tu clave.";return}$("#lgSt").textContent="Entrando…";$("#lgGo").disabled=true;
+    try{await entrar(k);irA("inicio")}catch(e){$("#lgSt").textContent=e.message||"Sin señal; inténtalo de nuevo.";$("#lgGo").disabled=false}};
+  $("#lgGo").onclick=go;$("#lgK").onkeydown=e=>{if(e.key==="Enter")go()};
+  const b=$("#lgIns");if(window.botonInstalar&&botonInstalar()){b.style.display="block";b.onclick=()=>abrirInstalador()}}
+const kpi=(t,v,c,go)=>`<div class="kpi ${c||""}" ${go?`data-go="${go}"`:""}><span>${t}</span><b>${v}</b></div>`;
+
+function vInicio(){const T=tab(),L=lista(),G=grupos(),u=T.ultimo,pHoy=u?(typeof u.pct==="number"?u.pct*(u.pct<=1?100:1):parseFloat(u.pct)):null;
+  const asM=G.map(g=>asisGrupo(g).mes).filter(x=>x!==null),mes=asM.length?asM.reduce((a,b)=>a+b,0)/asM.length:null;
+  const R_=enRojo(),rojo=R_.filter(x=>x.c==="rojo").length,neeN=new Set(nee().map(r=>sinAc(r.n))).size;
+  const sinLista=u&&u.pres?G.filter(g=>!(u.pres[g]>0)):[];
+  const hoy=hoyISO(),ag=(dd().agenda||[]).filter(e=>e.f>=hoy).sort((a,b)=>(a.f+a.h).localeCompare(b.f+b.h)).slice(0,5);
+  const av=(dd().avisos||[]).slice(-3).reverse();
+  let h=`<section class="card"><div class="row sb"><div><span class="label">${esc(fLarga(hoy))}</span><h2>Hoy en la escuela</h2></div><button class="btn sm" id="sync">↻ Actualizar</button></div>
+  <div class="kpis">${kpi("Alumnos",L.length||T.total||"—")}${kpi("Asistencia hoy"+(u?` (${fCorta(u.fecha)})`:""),pct(pHoy),cls(pHoy))}${kpi("Asistencia del mes",pct(mes),cls(mes))}${kpi("Alumnos en rojo",rojo,"bad","semaforo")}${kpi("Riesgo de abandono",(T.riesgo||[]).length,(T.riesgo||[]).length?"bad":"","semaforo")}${kpi("Con apoyo USAER",neeN,"","usaer")}</div>
+  ${sinLista.length?`<p class="alerta">⚠️ Sin lista hoy: ${sinLista.map(esc).join(", ")}</p>`:""}</section>`;
+  h+=`<section class="card"><h2>Grupos</h2><div class="glist">${G.map(g=>{const a=asisGrupo(g),p=paquetes()[g]||{},s=p.semaforo||{};return `<button class="gitem" data-gr="${g}"><b>${g}</b><span class="small">${esc(maestroDe(g)||"—")}</span><span class="pills"><i class="pill ${cls(a.mes)}">${pct(a.mes)}</i>${s.rojo?`<i class="pill bad">${s.rojo} 🔴</i>`:""}</span></button>`}).join("")||`<p class="muted">Aún no hay grupos. Toca «Actualizar».</p>`}</div></section>`;
+  h+=`<section class="card"><div class="row sb"><h2>Próximas actividades</h2><button class="btn sm" data-go="agenda">Agenda</button></div>${ag.length?`<div class="list">${ag.map(e=>`<div class="item"><span><b>${esc(e.t)}</b><br><span class="small muted">${esc(fLarga(e.f))}${e.h?" · "+esc(e.h):""} · ${esc(paraTxt(e.para))}</span></span></div>`).join("")}</div>`:`<p class="muted">Sin actividades próximas.</p>`}</section>`;
+  h+=`<section class="card"><div class="row sb"><h2>Últimos avisos a maestros</h2><button class="btn sm" data-go="comunica">Nuevo aviso</button></div>${av.length?`<div class="list">${av.map(a=>`<div class="item"><span><b>${esc(a.t)}</b><br><span class="small muted">${esc(fCorta(a.f))} · ${esc(paraTxt(a.para))} · leído por ${Object.keys(a.leidos||{}).length}</span></span></div>`).join("")}</div>`:`<p class="muted">Aún no envías avisos.</p>`}</section>`;
+  return h}
+const paraTxt=p=>!p||p==="todos"||(Array.isArray(p)&&!p.length)?"Todos":Array.isArray(p)?p.join(", "):String(p);
+
+function vGrupos(){const G=grupos();return `<section class="card"><h2>Grupos de la escuela</h2><p class="small muted">Lo pedagógico llega del Aula de cada maestro; la asistencia, de las listas del día.</p></section>`+
+  G.map(g=>{const a=asisGrupo(g),p=paquetes()[g]||{},s=p.semaforo||{},tot=(s.verde||0)+(s.amarillo||0)+(s.rojo||0),pd=p.ped||{},pr=(p.proyectos||[]).filter(x=>x.inicio<=hoyISO()&&x.fin>=hoyISO()),lo=p.lecops||{};
+    return `<section class="card gcard" data-gr="${g}"><div class="row sb"><div><h2>${g}</h2><span class="small muted">${esc(maestroDe(g)||"Sin maestro registrado")}</span></div><span class="pill ${cls(a.mes)}">Asistencia ${pct(a.mes)}</span></div>
+    <div class="kpis sm">${kpi("Alumnos",p.matricula??lista().filter(x=>x.grupo===g).length)}${kpi("Hoy",pct(a.hoy),cls(a.hoy))}${kpi("Promedio",p.promedio??"—")}${kpi("Lectura y op.",lo.g??"—")}${kpi("Tareas",lo.tarea!=null?lo.tarea+"%":(p.tarea&&p.tarea.pct!=null?p.tarea.pct+"%":"—"))}${kpi("USAER",p.usaer??"—")}</div>
+    ${tot?`<div class="semb"><i style="flex:${s.verde||0};background:#1E8E3E"></i><i style="flex:${s.amarillo||0};background:#F9C80E"></i><i style="flex:${s.rojo||0};background:#D93025"></i></div><p class="small muted">${s.verde||0} verde · ${s.amarillo||0} amarillo · ${s.rojo||0} rojo</p>`:""}
+    <p class="small"><b>Proyecto en curso:</b> ${pr.length?pr.map(x=>`${esc(x.proyecto)} · sesión ${x.sesionActual} de ${x.sesiones} · <span class="${/atraso|falta/.test(x.estado)?"txbad":""}">${esc(x.estado)}</span>`).join("<br>"):"—"}</p>
+    ${p.fecha?`<p class="small muted">Datos del maestro: ${esc(fCorta(p.fecha))}</p>`:`<p class="small muted">El maestro aún no envía datos de su Aula.</p>`}</section>`}).join("")}
+function vGrupo(){const g=V.g,a=asisGrupo(g),p=paquetes()[g]||{},pd=p.ped||{},s=p.semaforo||{},al=lista().filter(x=>x.grupo===g).sort((x,y)=>sinAc(x.nombre).localeCompare(sinAc(y.nombre)));
+  const rojo=new Set((pd.rojo||[]).map(sinAc)),amar=new Set((pd.amarillo||[]).map(sinAc));
+  return `<section class="card"><button class="btn sm ghost" data-go="grupos">← Grupos</button><h2 style="margin-top:6px">${g} · ${esc(maestroDe(g)||"—")}</h2>
+  <div class="kpis">${kpi("Asistencia hoy",pct(a.hoy),cls(a.hoy))}${kpi("Asistencia del mes",pct(a.mes),cls(a.mes))}${kpi("Promedio",p.promedio??"—")}${kpi("Semáforo V/A/R",`${s.verde||0}/${s.amarillo||0}/${s.rojo||0}`)}${kpi("Incidencias del mes",pd.incid?pd.incid.mes:"—")}${kpi("Avisos a padres hoy",pd.avisos?`${pd.avisos.enviados}/${pd.avisos.faltasRet}`:"—")}</div>
+  <div class="row wrap"><button class="btn pri" data-avm="${g}">📢 Aviso al maestro</button><button class="btn" data-avp="${g}">👪 Aviso a padres del grupo</button><button class="btn" data-vis="${g}">📝 Registrar visita</button>${telMaestro(g)?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/52${telMaestro(g)}">WhatsApp al maestro</a>`:""}</div></section>
+  <section class="card"><h2>Avance de proyectos</h2>${(p.proyectos||[]).length?`<div class="list">${p.proyectos.map(x=>`<div class="item"><span><b>${esc(x.proyecto)}</b><br><span class="small muted">${esc(fCorta(x.inicio))} a ${esc(fCorta(x.fin))} · sesión ${x.sesionActual} de ${x.sesiones}${x.noDadas?` · ${x.noDadas} sin dar`:""}</span></span><span class="pill ${/atraso|falta/.test(x.estado)?"bad":/termin|al d/.test(x.estado)?"ok":"warn"}">${esc(x.estado)}</span></div>`).join("")}</div>`:`<p class="muted">Sin datos del Aula del maestro.</p>`}
+  ${(p.pdaBajos||[]).length?`<p class="small"><b>PDA con logro bajo:</b> ${p.pdaBajos.map(x=>esc(x.pda)+" ("+x.logro+"%)").join("; ")}</p>`:""}
+  ${pd.lect?`<p class="small"><b>Lectura:</b> ${pd.lect.apoyo.length} requieren apoyo · ${pd.lect.desarrollo.length} en desarrollo. <b>Escritura:</b> ${pd.esc.apoyo.length} requieren apoyo · ${pd.esc.desarrollo.length} en desarrollo.</p>`:""}</section>
+  <section class="card"><h2>Alumnos (${al.length})</h2><div class="list">${al.map(x=>{const n=sinAc(x.nombre),c=rojo.has(n)?"rojo":amar.has(n)?"amarillo":"";return `<button class="item btnit" data-al="${esc(x.id)}"><span>${c?`<i class="dot ${c}"></i>`:""}${esc(titulo(x.nombre))}${neeDe(x).length?' <span class="pill">USAER</span>':""}</span><span class="small muted">${conApp(x.id)?"📲 app":x.tel?"📞":"sin tel."}</span></button>`}).join("")||`<p class="muted">Sin alumnos en la lista oficial.</p>`}</div></section>`}
+
+function vAlumnos(){const q=sinAc(V.q),L=lista().filter(a=>(!V.fg||a.grupo===V.fg)&&(!q||sinAc(a.nombre).includes(q))).sort((a,b)=>a.grupo.localeCompare(b.grupo)||sinAc(a.nombre).localeCompare(sinAc(b.nombre)));
+  return `<section class="card"><h2>Alumnos de la escuela</h2><div class="row wrap"><input id="alQ" placeholder="Buscar por nombre" value="${esc(V.q)}" style="flex:1;min-width:180px"><select id="alG"><option value="">Todos los grupos</option>${grupos().map(g=>`<option ${g===V.fg?"selected":""}>${g}</option>`).join("")}</select></div>
+  <p class="small muted">${L.length} alumno(s). Toca uno para ver su ficha, generar constancias o avisar al tutor.</p></section>
+  <section class="card"><div class="list" id="alList">${L.slice(0,400).map(a=>`<button class="item btnit" data-al="${esc(a.id)}"><span><b>${esc(titulo(a.nombre))}</b><br><span class="small muted">${a.grupo} · ${esc(titulo(a.tutor)||"Sin tutor registrado")}</span></span><span class="small muted">${conApp(a.id)?"📲":""}${neeDe(a).length?" 🧩":""}</span></button>`).join("")||`<p class="muted">Sin resultados.</p>`}</div></section>`}
+function vAlumno(){const a=lista().find(x=>String(x.id)===String(V.id));if(!a)return `<section class="card"><button class="btn sm ghost" data-go="alumnos">← Alumnos</button><p>No encontré al alumno.</p></section>`;
+  const T=tab(),n=sinAc(a.nombre),R_=enRojo().find(x=>sinAc(x.n)===n&&x.g===a.grupo),ri=(T.riesgo||[]).find(r=>sinAc(r[1]).includes(n)||sinAc(r[2]).includes(n)),fa=(T.alertas||[]).find(r=>sinAc(r[0]).includes(n)||sinAc(r[1]).includes(n)),N=neeDe(a),tel=String(a.tel||"").replace(/\D/g,"").slice(-10);
+  return `<section class="card"><button class="btn sm ghost" data-gr="${a.grupo}">← ${a.grupo}</button><h2 style="margin-top:6px">${esc(titulo(a.nombre))}</h2>
+  <div class="ficha"><div><span>Grupo</span><b>${a.grupo} · ${esc(maestroDe(a.grupo)||"—")}</b></div><div><span>Sexo</span><b>${esc(a.sexo||"—")}</b></div><div><span>Madre, padre o tutor</span><b>${esc(titulo(a.tutor)||"Sin registrar")}</b></div><div><span>Teléfono</span><b>${tel||"Sin registrar"}</b></div><div><span>App de padres</span><b>${conApp(a.id)?"✓ La tiene":"No la tiene"}</b></div><div><span>Folio</span><b>${esc(a.id)}</b></div></div>
+  <div class="row wrap" style="margin-top:8px">${tel?`<a class="btn" href="tel:${tel}">📞 Llamar</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/52${tel}?text=${encodeURIComponent(`Buen día, ${titulo(a.tutor)||"padre o madre de familia"}. Le saluda la Dirección de la ${datosEsc().escuela}. `)}">WhatsApp</a>`:""}${conApp(a.id)?`<button class="btn" data-avp1="${esc(a.id)}">📲 Aviso por la app</button>`:""}</div></section>
+  <section class="card"><h2>Situación</h2><div class="list">
+   <div class="item"><span>Semáforo del maestro</span><span class="pill ${R_?R_.c==="rojo"?"bad":"warn":"ok"}">${R_?R_.c:"Sin alerta"}</span></div>
+   <div class="item"><span>Faltas seguidas</span><span class="pill ${fa?"bad":"ok"}">${fa?esc(fa[2])+" faltas":"No"}</span></div>
+   <div class="item"><span>Riesgo de abandono</span><span class="pill ${ri?"bad":"ok"}">${ri?esc(String(ri[0]).replace(/^\S+\s/,"")):"No"}</span></div>
+   <div class="item"><span>Atención USAER</span><span>${N.length?N.map(r=>esc([r.nec||r.necesidad,r.serv||r.servicio].filter(Boolean).join(" · ")||"Sí")).join("<br>"):"No"}</span></div></div></section>
+  <section class="card"><h2>Documentos</h2><div class="row wrap">${FORMATOS.filter(f=>f.alumno).map(f=>`<button class="btn" data-fmt="${f.id}" data-fal="${esc(a.id)}">${f.i} ${esc(f.t)}</button>`).join("")}${(dd().formatos||[]).map(f=>`<button class="btn" data-fmt="${esc(f.id)}" data-fal="${esc(a.id)}">📄 ${esc(f.t)}</button>`).join("")}</div></section>`}
+
+function selGrupos(id,sel){sel=sel||[];return `<div class="chips" id="${id}"><button type="button" class="chip" data-chip="todos" aria-pressed="${!sel.length}">Todos</button>${grupos().map(g=>`<button type="button" class="chip" data-chip="${g}" aria-pressed="${sel.includes(g)}">${g}</button>`).join("")}</div>`}
+function leeChips(id){const p=[...document.querySelectorAll(`#${id} [data-chip][aria-pressed="true"]`)].map(b=>b.dataset.chip).filter(x=>x!=="todos");return p.length?p:"todos"}
+function vComunica(){const av=(dd().avisos||[]).slice().reverse(),pre=V.avg?[V.avg]:[];
+  return `<section class="card"><div class="tabs2"><button class="${V.ct!=="p"?"on":""}" data-ct="m">👩‍🏫 A maestros</button><button class="${V.ct==="p"?"on":""}" data-ct="p">👪 A padres de familia</button></div>
+  ${V.ct==="p"?`<p class="small muted">Les llega como notificación a quienes tienen la app de padres; a los demás, por WhatsApp desde la lista que aparece al enviar.</p>
+   <span class="small">Para</span>${selGrupos("cpG",pre)}
+   <label class="f">Título<input id="cpT" placeholder="Ej.: Suspensión de clases"></label><label class="f">Mensaje<textarea id="cpX" rows="4" placeholder="Escribe el aviso"></textarea></label>
+   <button class="btn pri big" id="cpGo">Enviar a padres</button><div id="cpRes"></div>`
+  :`<p class="small muted">El aviso aparece en el Aula de cada maestro al abrirla, y ves quién ya lo leyó.</p>
+   <span class="small">Para</span>${selGrupos("cmG",pre)}
+   <label class="f">Título<input id="cmT" placeholder="Ej.: Entrega de planeaciones"></label><label class="f">Mensaje<textarea id="cmX" rows="4"></textarea></label>
+   <label class="chk"><input type="checkbox" id="cmU"> Importante (se muestra resaltado)</label>
+   <button class="btn pri big" id="cmGo">Enviar a maestros</button>`}</section>
+  ${V.ct!=="p"?`<section class="card"><h2>Avisos enviados</h2>${av.length?`<div class="list">${av.map(a=>{const lei=Object.keys(a.leidos||{});return `<div class="item" style="display:block"><div class="row sb"><b>${a.u?"❗ ":""}${esc(a.t)}</b><button class="btn sm ghost" data-avdel="${esc(a.id)}">Quitar</button></div><p class="small">${esc(a.x)}</p><p class="small muted">${esc(fLarga(a.f))} · Para: ${esc(paraTxt(a.para))} · Leído por: ${lei.length?esc(lei.join(", ")):"nadie aún"}</p></div>`}).join("")}</div>`:`<p class="muted">Sin avisos.</p>`}</section>`:""}`}
+function vAgenda(){const hoy=hoyISO(),A=acts().slice().sort((a,b)=>(a.f+(a.h||"")).localeCompare(b.f+(b.h||""))),fut=A.filter(e=>e.f>=hoy),pas=A.filter(e=>e.f<hoy).reverse().slice(0,15);
+  const item=e=>`<div class="item"><span><b>${esc(e.t)}</b><br><span class="small muted">${esc(fLarga(e.f))}${e.h?" · "+esc(e.h):""} · ${esc(paraTxt(e.para))}${e.d?"<br>"+esc(e.d):""}</span></span><button class="btn sm ghost" data-agdel="${esc(e.id)}">Quitar</button></div>`;
+  return `<section class="card"><h2>Agendar actividad</h2><p class="small muted">Aparecen en el Aula de los maestros, en «Actividades de la Dirección».</p>
+  <div class="row wrap"><label class="f" style="flex:1">Fecha<input type="date" id="agF" value="${hoy}"></label><label class="f" style="flex:1">Hora<input type="time" id="agH"></label></div>
+  <label class="f">Actividad<input id="agT" placeholder="Ej.: Consejo Técnico, honores, junta con padres"></label><label class="f">Detalles<textarea id="agD" rows="2"></textarea></label>
+  <span class="small">Para</span>${selGrupos("agG")}<label class="chk"><input type="checkbox" id="agP"> Avisar también a los padres por la app</label>
+  <button class="btn pri big" id="agGo">Agendar</button></section>
+  <section class="card"><h2>Próximas</h2>${fut.length?`<div class="list">${fut.map(item).join("")}</div>`:`<p class="muted">Sin actividades.</p>`}</section>
+  ${pas.length?`<section class="card"><details><summary><b>Anteriores</b></summary><div class="list">${pas.map(item).join("")}</div></details></section>`:""}`}
+function vMas(){return `<section class="card"><h2>Más</h2><div class="mas">${MAS.map(([k,i,t,d])=>`<button class="masit" data-go="${k}"><span class="ic">${i}</span><b>${t}</b><span class="small muted">${d}</span></button>`).join("")}</div></section>
+  <section class="card"><div class="row wrap"><button class="btn" id="sync">↻ Actualizar datos</button>${window.botonInstalar&&botonInstalar()?`<button class="btn yel" id="insB">📲 Instalar en este equipo</button>`:""}<button class="btn ghost" id="salir">Cerrar sesión</button></div><p class="small muted">Datos del ${D.t?esc(new Date(D.t).toLocaleString("es-MX")):"—"} · ${esc(C.rol==="admin"?"Administración":"Dirección")}</p></section>`}
+function vSemaforo(){const T=tab(),R_=enRojo();const por=s=>R_.filter(x=>x.c===s);
+  const lst=arr=>arr.length?`<div class="list">${arr.map(x=>{const a=lista().find(y=>y.grupo===x.g&&sinAc(y.nombre)===sinAc(x.n));return `<button class="item btnit" ${a?`data-al="${esc(a.id)}"`:`data-gr="${x.g}"`}><span>${esc(titulo(x.n))}</span><span class="small muted">${x.g}</span></button>`}).join("")}</div>`:`<p class="muted">Ninguno.</p>`;
+  return `<section class="card"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Semáforo de alumnos</h2><p class="small muted">Rojo y amarillo según el Aula de cada maestro (asistencia, desempeño y conducta), más las alertas de faltas y abandono.</p></section>
+  <section class="card"><h2>🔴 En rojo (${por("rojo").length})</h2>${lst(por("rojo"))}</section>
+  <section class="card"><h2>🟡 En amarillo (${por("amarillo").length})</h2>${lst(por("amarillo"))}</section>
+  <section class="card"><h2>Riesgo de abandono</h2>${(T.riesgo||[]).length?`<div class="list">${T.riesgo.map(r=>`<div class="item"><span>${esc(r[1])} · <b>${esc(titulo(r[2]))}</b><br><span class="small muted">${esc(r[3])}</span></span><span class="pill ${/Alto/.test(r[0])?"bad":"warn"}">${esc(String(r[0]).replace(/^\S+\s/,""))}</span></div>`).join("")}</div>`:`<p class="muted">Ninguno.</p>`}</section>
+  <section class="card"><h2>3 o más faltas seguidas</h2>${(T.alertas||[]).length?`<div class="list">${T.alertas.map(r=>`<div class="item"><span>${esc(r[0])} · <b>${esc(titulo(r[1]))}</b></span><span class="pill bad">${esc(r[2])} faltas</span></div>`).join("")}</div>`:`<p class="muted">Ninguno.</p>`}</section>`}
+function vUsaer(){const M={};nee().forEach(r=>{const g=normG(r.g&&r.gr?r.g+r.gr:r.grupo||r.g);(M[g]=M[g]||{});const k=sinAc(r.n);(M[g][k]=M[g][k]||{n:r.n,x:[]}).x.push([r.nec||r.necesidad,r.serv||r.servicio].filter(Boolean).join(" · "))});
+  const G=Object.keys(M).sort();return `<section class="card"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Atención USAER</h2><p class="small muted">${G.reduce((s,g)=>s+Object.keys(M[g]).length,0)} alumno(s) con necesidad o apoyo registrado. Se carga desde Dirección › Mi escuela del Aula.</p></section>`+
+  (G.length?G.map(g=>`<section class="card"><h2>${esc(g)} · ${esc(maestroDe(g)||"")}</h2><div class="list">${Object.values(M[g]).map(x=>{const a=lista().find(y=>sinAc(y.nombre)===sinAc(x.n));return `<button class="item btnit" ${a?`data-al="${esc(a.id)}"`:""}><span><b>${esc(titulo(x.n))}</b><br><span class="small muted">${esc([...new Set(x.x)].join("; ")||"—")}</span></span></button>`}).join("")}</div></section>`).join(""):`<section class="card"><p class="muted">Sin registros de USAER todavía.</p></section>`)}
+function vMaestros(){const P=pers();return `<section class="card"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Directorio de maestros y personal</h2><p class="small muted">${P.length} persona(s). Se edita en el Aula › Dirección › Mi escuela.</p></section>
+  <section class="card"><div class="list">${P.map(p=>{const t=String(p.tel||"").replace(/\D/g,"").slice(-10),gs=String(p.grupos||"").split(/[,;\/]+|\s+y\s+/).map(normG).filter(g=>/^[1-6]°[A-F]$/.test(g)),pq=gs.map(g=>paquetes()[g]).filter(Boolean)[0];
+    return `<div class="item" style="display:block"><div class="row sb"><b>${esc(titulo(p.nombre))}</b><span class="pill">${esc(p.funcion||"")}</span></div><p class="small muted">${gs.length?"Grupo "+gs.join(", "):esc(p.grupos||"")}${t?" · "+t:""}${p.correo?" · "+esc(p.correo):""}${pq?` · Aula al día: ${esc(fCorta(pq.fecha))}`:""}</p>
+    <div class="row wrap">${t?`<a class="btn sm" href="tel:${t}">📞</a><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/52${t}">WhatsApp</a>`:""}${gs.length?`<button class="btn sm" data-avm="${gs[0]}">📢 Aviso</button><button class="btn sm" data-gr="${gs[0]}">Ver grupo</button>`:""}</div></div>`}).join("")||`<p class="muted">Sin personal registrado.</p>`}</div></section>`}
+function vSupervision(){const B=(dd().bitacora||[]).slice().sort((a,b)=>b.f.localeCompare(a.f)),g0=V.vg||"";
+  return `<section class="card"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Supervisión del aula</h2>
+  <div class="row wrap"><label class="f" style="flex:1">Fecha<input type="date" id="spF" value="${hoyISO()}"></label><label class="f" style="flex:1">Grupo<select id="spG">${grupos().map(g=>`<option ${g===g0?"selected":""}>${g}</option>`).join("")}</select></label></div>
+  <label class="f">Tipo<select id="spT"><option>Visita al aula</option><option>Revisión de planeación</option><option>Revisión de cuadernos y evidencias</option><option>Entrevista con el maestro</option><option>Seguimiento de acuerdos</option></select></label>
+  <label class="f">Lo que se observó<textarea id="spO" rows="3" placeholder="Fortalezas y áreas de mejora"></textarea></label><label class="f">Acuerdos<textarea id="spA" rows="2"></textarea></label>
+  <label class="f">Revisar de nuevo el<input type="date" id="spS"></label><button class="btn pri big" id="spGo">Guardar registro</button></section>
+  <section class="card"><div class="row sb"><h2>Registros (${B.length})</h2>${B.length?`<button class="btn sm" id="spPr">🖨 Imprimir</button>`:""}</div>${B.length?`<div class="list">${B.map(b=>`<div class="item" style="display:block"><div class="row sb"><b>${esc(b.g)} · ${esc(b.tipo)}</b><button class="btn sm ghost" data-spdel="${esc(b.id)}">Quitar</button></div><p class="small muted">${esc(fLarga(b.f))} · ${esc(b.m||maestroDe(b.g))}${b.s?` · revisar ${esc(fCorta(b.s))}`:""}</p><p class="small">${esc(b.o)}</p>${b.a?`<p class="small"><b>Acuerdos:</b> ${esc(b.a)}</p>`:""}</div>`).join("")}</div>`:`<p class="muted">Sin registros.</p>`}</section>`}
+
+/* ---------- formatos ---------- */
+const FORMATOS=[
+ {id:"constancia",i:"🎓",t:"Constancia de estudios",alumno:true,campos:[["motivo","Se expide a petición de","la madre, padre o tutor"]],cuerpo:d=>`<p class="ta-j">La Dirección de la escuela primaria <b>${esc(d.escuela)}</b>, con Clave de Centro de Trabajo <b>${esc(d.cct)}</b>${d.zona?`, perteneciente a la zona escolar ${esc(d.zona)}`:""}, ubicada en ${esc(d.lugar)},</p><p class="ta-c"><b>HACE CONSTAR</b></p>
+   <p class="ta-j">Que el (la) alumno(a) <b>${esc(d.alumno)}</b> se encuentra inscrito(a) en esta institución, cursando el <b>${esc(d.gradoTxt)} grado, grupo «${esc(d.grupoL)}»</b>, durante el ciclo escolar <b>${esc(d.ciclo)}</b>, con asistencia regular.</p>
+   <p class="ta-j">Se expide la presente a petición de ${esc(d.motivo)}, para los fines legales que al interesado convengan, en ${esc(d.lugar)}, a ${esc(d.fechaTxt)}.</p>`},
+ {id:"conducta",i:"⭐",t:"Constancia de buena conducta",alumno:true,campos:[],cuerpo:d=>`<p class="ta-j">La Dirección de la escuela primaria <b>${esc(d.escuela)}</b>, C.C.T. <b>${esc(d.cct)}</b>,</p><p class="ta-c"><b>HACE CONSTAR</b></p>
+   <p class="ta-j">Que el (la) alumno(a) <b>${esc(d.alumno)}</b>, del <b>${esc(d.gradoTxt)} grado, grupo «${esc(d.grupoL)}»</b>, ciclo escolar ${esc(d.ciclo)}, ha mostrado buena conducta, respeto a sus compañeros y maestros, y cumplimiento con el reglamento escolar.</p>
+   <p class="ta-j">Se extiende la presente para los fines que al interesado convengan, en ${esc(d.lugar)}, a ${esc(d.fechaTxt)}.</p>`},
+ {id:"citatorio",i:"📩",t:"Citatorio a padres",alumno:true,campos:[["dia","Fecha de la cita",""],["hora","Hora","8:00 a. m."],["asunto","Asunto","dar seguimiento al desempeño y asistencia de su hijo(a)"]],cuerpo:d=>`<p><b>C. ${esc(d.tutor||"Madre, padre o tutor")}</b><br>Presente.</p>
+   <p class="ta-j">Por medio del presente, le solicitamos de la manera más atenta presentarse en la Dirección de esta escuela el día <b>${esc(d.dia?fLarga(d.dia):"__________")}</b> a las <b>${esc(d.hora)}</b>, con el fin de ${esc(d.asunto)} del (de la) alumno(a) <b>${esc(d.alumno)}</b>, de ${esc(d.gradoTxt)} grado, grupo «${esc(d.grupoL)}».</p>
+   <p class="ta-j">Su presencia es muy importante para el bienestar y el aprendizaje de su hijo(a). Agradecemos de antemano su puntual asistencia.</p><p>${esc(d.lugar)}, a ${esc(d.fechaTxt)}.</p>`},
+ {id:"incidencia",i:"⚠️",t:"Reporte de incidencia",alumno:true,campos:[["dia","Fecha del hecho",""],["hecho","Descripción de lo ocurrido",""],["acciones","Acciones tomadas",""]],cuerpo:d=>`<table class="tf"><tr><td>Alumno(a)</td><td><b>${esc(d.alumno)}</b></td></tr><tr><td>Grado y grupo</td><td>${esc(d.grupo)}</td></tr><tr><td>Fecha del hecho</td><td>${esc(d.dia?fLarga(d.dia):d.fechaTxt)}</td></tr><tr><td>Descripción</td><td>${esc(d.hecho)}</td></tr><tr><td>Acciones tomadas</td><td>${esc(d.acciones)}</td></tr></table><p class="ta-j">Enterado(a): ________________________________ (madre, padre o tutor)</p>`},
+ {id:"acuerdos",i:"🤝",t:"Acta de acuerdos con padres",alumno:true,campos:[["acuerdos","Acuerdos",""],["revision","Fecha de revisión",""]],cuerpo:d=>`<p class="ta-j">En ${esc(d.lugar)}, siendo el ${esc(d.fechaTxt)}, se reunieron en la Dirección de la escuela ${esc(d.escuela)} el (la) C. ${esc(d.tutor||"__________")}, madre, padre o tutor del (de la) alumno(a) <b>${esc(d.alumno)}</b> de ${esc(d.grupo)}, y personal de la escuela, para establecer los siguientes acuerdos:</p><p class="ta-j" style="white-space:pre-wrap">${esc(d.acuerdos)}</p><p>Fecha de revisión: ${esc(d.revision?fLarga(d.revision):"__________")}</p>`,firmas:["Madre, padre o tutor","Maestro(a) de grupo"]},
+ {id:"permiso",i:"🚪",t:"Permiso de salida",alumno:true,campos:[["hora","Hora de salida",""],["motivo","Motivo",""],["recoge","Quién lo recoge",""]],cuerpo:d=>`<table class="tf"><tr><td>Alumno(a)</td><td><b>${esc(d.alumno)}</b></td></tr><tr><td>Grado y grupo</td><td>${esc(d.grupo)}</td></tr><tr><td>Fecha</td><td>${esc(d.fechaTxt)}</td></tr><tr><td>Hora de salida</td><td>${esc(d.hora)}</td></tr><tr><td>Motivo</td><td>${esc(d.motivo)}</td></tr><tr><td>Persona que lo recoge</td><td>${esc(d.recoge)}</td></tr></table>`,firmas:["Persona que recoge"]},
+ {id:"oficio",i:"✉️",t:"Oficio libre",alumno:false,campos:[["para","Dirigido a",""],["asunto","Asunto",""],["texto","Texto",""]],cuerpo:d=>`<p><b>Asunto:</b> ${esc(d.asunto)}</p><p><b>${esc(d.para)}</b><br>Presente.</p><p class="ta-j" style="white-space:pre-wrap">${esc(d.texto)}</p><p>${esc(d.lugar)}, a ${esc(d.fechaTxt)}.</p>`}];
+function datosFormato(a,extra){const e=datosEsc(),g=a?a.grupo:"",m=g.match(/^(\d)°([A-F])$/);
+  return Object.assign({escuela:String(e.escuela).replace(/^(esc\.?|escuela)\s+(primaria\s+)?/i,""),cct:e.cct,zona:e.zona,ciclo:e.ciclo,director:e.director,lugar:[e.localidad,e.municipio].filter(Boolean).join(", ")||"Hidalgo, N.L.",fechaTxt:fLarga(hoyISO()).replace(/^\S+\s/,""),
+    alumno:a?String(a.nombre).toUpperCase():"",tutor:a?titulo(a.tutor):"",grupo:g,gradoTxt:m?GRADO[+m[1]]:"",grupoL:m?m[2]:""},extra||{})}
+function hojaFormato(f,d){const e=datosEsc(),firmas=(f.firmas||[]);
+  return `<div class="hoja"><div class="enc"><b>${esc(e.escuela).toUpperCase()}</b><br><span>C.C.T. ${esc(e.cct)}${e.zona?` · Zona escolar ${esc(e.zona)}`:""} · Ciclo escolar ${esc(e.ciclo)}</span>${e.domicilio?`<br><span>${esc(e.domicilio)}${e.telefono?" · Tel. "+esc(e.telefono):""}</span>`:""}</div>
+  <h3 class="ta-c">${esc(f.t).toUpperCase()}</h3>${f.cuerpo(d)}
+  <div class="firmas">${firmas.map(x=>`<div><span></span>${esc(x)}</div>`).join("")}<div><span></span>${esc(e.director||"Director(a) de la escuela")}<br>Director(a)</div></div><div class="sello">Sello de la escuela</div></div>`}
+function formatoCustom(f){return {id:f.id,i:"📄",t:f.t,alumno:/\{alumno\}|\{grupo\}|\{tutor\}/.test(f.c),campos:[],cuerpo:d=>`<p class="ta-j" style="white-space:pre-wrap">${esc(f.c).replace(/\{(\w+)\}/g,(m,k)=>d[k]!==undefined?`<b>${esc(d[k])}</b>`:m)}</p>`}}
+function todosFormatos(){return FORMATOS.concat((dd().formatos||[]).map(formatoCustom))}
+function vFormatos(){const P=dd().formatos||[];return `<section class="card"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Formatos</h2><p class="small muted">Elige un formato, escoge al alumno y se llena solo con los datos de la escuela. Imprímelo o descárgalo en Word.</p>
+  <div class="mas">${todosFormatos().map(f=>`<button class="masit" data-fmt="${esc(f.id)}"><span class="ic">${f.i}</span><b>${esc(f.t)}</b></button>`).join("")}</div></section>
+  <section class="card"><details ${V.fnew?"open":""}><summary><b>➕ Agregar un formato nuevo</b></summary><p class="small muted">Escribe el texto. Puedes usar {alumno}, {grupo}, {tutor}, {fechaTxt}, {escuela}, {cct}, {ciclo} y se llenan solos.</p>
+   <label class="f">Nombre del formato<input id="fnT" placeholder="Ej.: Constancia de participación"></label><label class="f">Texto<textarea id="fnC" rows="6"></textarea></label><button class="btn pri" id="fnGo">Guardar formato</button></details>
+   ${P.length?`<div class="list" style="margin-top:8px">${P.map(f=>`<div class="item"><span>📄 ${esc(f.t)}</span><button class="btn sm ghost" data-fdel="${esc(f.id)}">Quitar</button></div>`).join("")}</div>`:""}</section>`}
+function vFormato(){const f=todosFormatos().find(x=>x.id===V.fid);if(!f)return vFormatos();const a=lista().find(x=>String(x.id)===String(V.fal)),vals=V.fv||{};
+  const d=datosFormato(a,Object.fromEntries((f.campos||[]).map(([k,,def])=>[k,vals[k]??def])));
+  return `<section class="card noprint"><button class="btn sm ghost" data-go="formatos">← Formatos</button><h2 style="margin-top:6px">${f.i} ${esc(f.t)}</h2>
+  ${f.alumno?`<label class="f">Alumno(a)<input id="foA" list="foAL" placeholder="Escribe el nombre" value="${a?esc(titulo(a.nombre)+" · "+a.grupo):""}"><datalist id="foAL">${lista().map(x=>`<option value="${esc(titulo(x.nombre)+" · "+x.grupo)}">`).join("")}</datalist></label>`:""}
+  ${(f.campos||[]).map(([k,t,def])=>`<label class="f">${esc(t)}${/fecha/i.test(t)?`<input type="date" data-fv="${k}" value="${esc(vals[k]??def)}">`:/descrip|acuerdo|texto|acciones/i.test(t)?`<textarea data-fv="${k}" rows="3">${esc(vals[k]??def)}</textarea>`:`<input data-fv="${k}" value="${esc(vals[k]??def)}">`}</label>`).join("")}
+  <div class="row wrap"><button class="btn pri" id="foPr">🖨 Imprimir</button><button class="btn" id="foW">⬇️ Descargar Word</button></div></section>
+  <section class="card prev">${hojaFormato(f,d)}</section>`}
+function imprimir(html){const w=$("#print");w.innerHTML=html;document.body.classList.add("imprimiendo");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("imprimiendo"),500)},60)}
+function word(nombre,html){const css=`body{font-family:Arial;font-size:12pt}.enc{text-align:center;border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:16px}.ta-c{text-align:center}.ta-j{text-align:justify;line-height:1.6}.firmas{margin-top:70px;display:flex;gap:30px;justify-content:space-around;text-align:center}.firmas span{display:block;border-top:1px solid #000;width:200px;margin:0 auto 4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:5px}.sello{text-align:right;color:#888;margin-top:20px}`;
+  const b=new Blob(["﻿<html><head><meta charset='utf-8'><style>"+css+"</style></head><body>"+html+"</body></html>"],{type:"application/msword"});const u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download=nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ .-]/g,"")+".doc";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},500)}
+function vReporte(){const G=grupos(),T=tab(),e=datosEsc(),hoy=hoyISO();return `<section class="card noprint"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Reporte mensual</h2><div class="row wrap"><button class="btn pri" id="rpPr">🖨 Imprimir</button><button class="btn" id="rpW">⬇️ Word</button></div></section><section class="card prev" id="rpH">${reporteHTML()}</section>`}
+function reporteHTML(){const G=grupos(),T=tab(),e=datosEsc(),hoy=hoyISO(),R_=enRojo(),B=(dd().bitacora||[]).filter(b=>b.f.slice(0,7)===hoy.slice(0,7));
+  return `<div class="hoja"><div class="enc"><b>${esc(e.escuela).toUpperCase()}</b><br><span>C.C.T. ${esc(e.cct)} · Zona ${esc(e.zona)} · Ciclo ${esc(e.ciclo)}</span></div><h3 class="ta-c">REPORTE MENSUAL DE DIRECCIÓN · ${MES[+hoy.slice(5,7)-1].toUpperCase()} ${hoy.slice(0,4)}</h3>
+  <table class="tf"><tr><th>Grupo</th><th>Maestro(a)</th><th>Alumnos</th><th>Asistencia del mes</th><th>Promedio</th><th>Semáforo V/A/R</th><th>USAER</th><th>Proyecto en curso</th></tr>
+  ${G.map(g=>{const p=paquetes()[g]||{},s=p.semaforo||{},a=asisGrupo(g),pr=(p.proyectos||[]).filter(x=>x.inicio<=hoy&&x.fin>=hoy);return `<tr><td>${g}</td><td>${esc(maestroDe(g))}</td><td>${p.matricula??lista().filter(x=>x.grupo===g).length}</td><td>${pct(a.mes)}</td><td>${p.promedio??"—"}</td><td>${s.verde||0}/${s.amarillo||0}/${s.rojo||0}</td><td>${p.usaer??"—"}</td><td>${pr.map(x=>esc(x.proyecto)+" ("+esc(x.estado)+")").join("; ")||"—"}</td></tr>`}).join("")}</table>
+  <p><b>Alumnos en rojo:</b> ${R_.filter(x=>x.c==="rojo").length} · <b>Riesgo de abandono:</b> ${(T.riesgo||[]).length} · <b>Con 3 o más faltas seguidas:</b> ${(T.alertas||[]).length}</p>
+  <p><b>Visitas y acompañamiento en el mes:</b> ${B.length?B.map(b=>`${esc(fCorta(b.f))} ${esc(b.g)} (${esc(b.tipo)})`).join("; "):"Sin registros."}</p>
+  <div class="firmas"><div><span></span>${esc(e.director||"Director(a)")}<br>Director(a)</div></div></div>`}
+
+/* ---------- acciones ---------- */
+async function guardaDato(dato,valor){const r=await post({accion:"dirGuardar",dato,valor});D.dd=Object.assign({},D.dd||{},{[dato]:valor});guarda();return r}
+async function editaLista(dato,fn){let L=((D.dd||{})[dato]||[]).slice();try{const r=await get("dirDatos");if(r.ok){D.dd=r;L=(r[dato]||[]).slice()}}catch(e){}L=fn(L);await guardaDato(dato,L.slice(-300));return L}
+async function avisoPadres(grs,t,x){const L=lista().filter(a=>grs==="todos"||grs.includes(a.grupo));if(!L.length)throw new Error("No hay alumnos en esos grupos.");
+  const items=L.map(a=>({sid:a.id,nombre:titulo(a.nombre),grupo:a.grupo,tipo:"aviso",titulo:t,texto:x}));const r=await post({accion:"msgPadres",quien:"Dirección",items});return {r,L}}
+const BIND={
+ login:bindLogin,
+ alumnos(){const q=$("#alQ"),g=$("#alG");if(q)q.oninput=()=>{V.q=q.value;const p=q.selectionStart;render();const n=$("#alQ");n.focus();n.setSelectionRange(p,p)};if(g)g.onchange=()=>{V.fg=g.value;render()}},
+ comunica(){
+  const cm=$("#cmGo");if(cm)cm.onclick=async()=>{const t=$("#cmT").value.trim(),x=$("#cmX").value.trim();if(!t||!x){toast("Escribe el título y el mensaje.");return}cm.disabled=true;cm.textContent="Enviando…";
+    try{const para=leeChips("cmG");await editaLista("avisos",L=>L.concat([{id:uid(),f:new Date().toISOString(),para,t,x,u:$("#cmU").checked,leidos:{}}]));
+      const tels=(para==="todos"?grupos():para).map(telMaestro).filter(Boolean);toast("Aviso enviado a los maestros.");V.avg="";render();
+      if(tels.length){const r=$("#app").insertAdjacentHTML("afterbegin",`<section class="card note"><b>¿También por WhatsApp?</b><div class="row wrap">${(para==="todos"?grupos():para).filter(telMaestro).map(g=>`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/52${telMaestro(g)}?text=${encodeURIComponent("Aviso de Dirección: "+t+"\n"+x)}">${g}</a>`).join("")}</div></section>`)}}
+    catch(e){toast(e.message);cm.disabled=false;cm.textContent="Enviar a maestros"}};
+  const cp=$("#cpGo");if(cp)cp.onclick=async()=>{const t=$("#cpT").value.trim(),x=$("#cpX").value.trim();if(!t||!x){toast("Escribe el título y el mensaje.");return}cp.disabled=true;cp.textContent="Enviando…";
+    try{const {r,L}=await avisoPadres(leeChips("cpG"),t,x),ok=r.avisados||{},sin=L.filter(a=>!ok[a.id]),n=Object.keys(ok).length;
+      $("#cpRes").innerHTML=`<p class="note">✓ Llegó por la app a <b>${n}</b> familia(s). ${sin.length?`Faltan ${sin.length} sin app:`:""}</p>${sin.length?`<div class="list">${sin.slice(0,200).map(a=>{const tel=String(a.tel||"").replace(/\D/g,"").slice(-10);return `<div class="item"><span>${esc(titulo(a.nombre))} <span class="small muted">${a.grupo}</span></span>${tel?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/52${tel}?text=${encodeURIComponent(t+"\n"+x+"\n— Dirección")}">WhatsApp</a>`:`<span class="small muted">sin tel.</span>`}</div>`}).join("")}</div>`:""}`;cp.textContent="Enviado ✓"}
+    catch(e){toast(e.message);cp.disabled=false;cp.textContent="Enviar a padres"}}},
+ agenda(){const b=$("#agGo");if(b)b.onclick=async()=>{const t=$("#agT").value.trim(),f=$("#agF").value;if(!t||!f){toast("Escribe la actividad y la fecha.");return}b.disabled=true;b.textContent="Guardando…";
+   try{const para=leeChips("agG"),ev={id:uid(),f,h:$("#agH").value,t,d:$("#agD").value.trim(),para};
+     const r=await post({accion:"actividad",op:"add",quien:"Dirección",act:{id:ev.id,fecha:f,hora:ev.h,titulo:t,nota:ev.d,para:para==="todos"?"Todos":para.join(", ")}});if(Array.isArray(r.acts)){D.acts={ok:true,acts:r.acts};guarda()}
+     if($("#agP").checked){try{await avisoPadres(para,"📅 "+t,`${fLarga(f)}${ev.h?" a las "+ev.h:""}. ${ev.d}`)}catch(e){toast("Agendado; el aviso a padres no salió: "+e.message)}}
+     toast("Actividad agendada.");render()}catch(e){toast(e.message);b.disabled=false;b.textContent="Agendar"}}},
+ supervision(){const b=$("#spGo");if(b)b.onclick=async()=>{const o=$("#spO").value.trim();if(!o){toast("Escribe lo observado.");return}b.disabled=true;
+   const g=$("#spG").value;try{await editaLista("bitacora",L=>L.concat([{id:uid(),f:$("#spF").value,g,m:maestroDe(g),tipo:$("#spT").value,o,a:$("#spA").value.trim(),s:$("#spS").value}]));toast("Registro guardado.");V.vg="";render()}catch(e){toast(e.message);b.disabled=false}};
+   const p=$("#spPr");if(p)p.onclick=()=>{const e=datosEsc(),B=(dd().bitacora||[]).slice().sort((a,b)=>b.f.localeCompare(a.f));imprimir(`<div class="hoja"><div class="enc"><b>${esc(e.escuela).toUpperCase()}</b><br><span>C.C.T. ${esc(e.cct)}</span></div><h3 class="ta-c">BITÁCORA DE SUPERVISIÓN Y ACOMPAÑAMIENTO</h3><table class="tf"><tr><th>Fecha</th><th>Grupo</th><th>Tipo</th><th>Observaciones</th><th>Acuerdos</th><th>Revisión</th></tr>${B.map(b=>`<tr><td>${esc(fCorta(b.f))}</td><td>${esc(b.g)}<br>${esc(b.m||"")}</td><td>${esc(b.tipo)}</td><td>${esc(b.o)}</td><td>${esc(b.a)}</td><td>${esc(fCorta(b.s))}</td></tr>`).join("")}</table></div>`)}},
+ formatos(){const b=$("#fnGo");if(b)b.onclick=async()=>{const t=$("#fnT").value.trim(),c=$("#fnC").value.trim();if(!t||!c){toast("Escribe el nombre y el texto.");return}b.disabled=true;try{await editaLista("formatos",L=>L.concat([{id:"f"+uid(),t,c}]));V.fnew=0;toast("Formato agregado.");render()}catch(e){toast(e.message);b.disabled=false}}},
+ formato(){const f=todosFormatos().find(x=>x.id===V.fid);if(!f)return;const a=$("#foA");
+  if(a)a.onchange=()=>{const v=a.value,al=lista().find(x=>titulo(x.nombre)+" · "+x.grupo===v);if(al){V.fal=al.id;render()}};
+  document.querySelectorAll("[data-fv]").forEach(i=>i.onchange=()=>{V.fv=Object.assign({},V.fv,{[i.dataset.fv]:i.value});render()});
+  const pr=$("#foPr"),w=$("#foW"),html=()=>document.querySelector(".prev .hoja").outerHTML,al=lista().find(x=>String(x.id)===String(V.fal));
+  if(pr)pr.onclick=()=>{if(f.alumno&&!al){toast("Elige al alumno.");return}imprimir(html())};if(w)w.onclick=()=>{if(f.alumno&&!al){toast("Elige al alumno.");return}word(f.t+(al?" - "+titulo(al.nombre):""),html())}},
+ reporte(){$("#rpPr").onclick=()=>imprimir(reporteHTML());$("#rpW").onclick=()=>word("Reporte mensual de Dirección",reporteHTML())},
+ mas(){const s=$("#salir");if(s)s.onclick=()=>{if(confirm("¿Cerrar sesión en este equipo?")){C=null;LS.d("dirC");render()}};const i=$("#insB");if(i)i.onclick=()=>abrirInstalador()}
+};
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-go],[data-gr],[data-al],[data-fmt],[data-avm],[data-avp],[data-vis],[data-ct],[data-chip],[data-avdel],[data-agdel],[data-spdel],[data-fdel],[data-avp1],#sync");if(!t)return;
+  const d=t.dataset;
+  if(t.id==="sync"){t.disabled=true;await cargarTodo(true);return}
+  if(d.chip){const box=t.parentElement;if(d.chip==="todos"){box.querySelectorAll("[data-chip]").forEach(b=>b.setAttribute("aria-pressed",b===t))}else{t.setAttribute("aria-pressed",t.getAttribute("aria-pressed")!=="true");const any=box.querySelector('[data-chip]:not([data-chip="todos"])[aria-pressed="true"]');box.querySelector('[data-chip="todos"]').setAttribute("aria-pressed",!any)}return}
+  if(d.go)return irA(d.go);
+  if(d.fmt)return irA("formato",{fid:d.fmt,fal:d.fal||"",fv:{}});
+  if(d.al)return irA("alumno",{id:d.al});
+  if(d.avm)return irA("comunica",{ct:"m",avg:d.avm});
+  if(d.avp)return irA("comunica",{ct:"p",avg:d.avp});
+  if(d.vis)return irA("supervision",{vg:d.vis});
+  if(d.ct){V.ct=d.ct;V.avg="";return render()}
+  if(d.gr)return irA("grupo",{g:d.gr});
+  if(d.avp1){const a=lista().find(x=>String(x.id)===d.avp1);const t1=prompt("Título del aviso");if(!t1)return;const x=prompt("Mensaje para "+titulo(a.tutor||"el tutor"));if(!x)return;
+    try{const r=await post({accion:"msgPadres",quien:"Dirección",items:[{sid:a.id,nombre:titulo(a.nombre),grupo:a.grupo,tipo:"aviso",titulo:t1,texto:x}]});toast(Object.keys(r.avisados||{}).length?"Aviso enviado por la app.":"No se pudo entregar por la app.")}catch(err){toast(err.message)}return}
+  const del=(dato,id,msg)=>{if(!confirm(msg))return;editaLista(dato,L=>L.filter(x=>x.id!==id)).then(()=>{toast("Listo.");render()}).catch(err=>toast(err.message))};
+  if(d.avdel)return del("avisos",d.avdel,"¿Quitar este aviso? Ya no lo verán los maestros.");
+  if(d.agdel){if(!confirm("¿Quitar esta actividad de la agenda?"))return;const a=((D.acts||{}).acts||[]).find(x=>x.id===d.agdel);post({accion:"actividad",op:"del",quien:"Dirección",act:a||{id:d.agdel}}).then(r=>{if(Array.isArray(r.acts)){D.acts={ok:true,acts:r.acts};guarda()}toast("Listo.");render()}).catch(err=>toast(err.message));return}
+  if(d.spdel)return del("bitacora",d.spdel,"¿Quitar este registro de supervisión?");
+  if(d.fdel)return del("formatos",d.fdel,"¿Quitar este formato?");
+});
+render();if(C){cargarTodo(false);setInterval(()=>{if(navigator.onLine&&document.visibilityState==="visible")cargarTodo(false)},10*60*1000)}
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body></html>
