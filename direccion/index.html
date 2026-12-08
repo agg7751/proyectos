@@ -1043,7 +1043,8 @@ async function textoDePDF(file){const buf=new Uint8Array(await file.arrayBuffer(
 /* ===== Administrativo: cargar calificaciones descargadas de Control Escolar y mandarlas al Aula de cada grupo ===== */
 const CE_COLS=[["len",/lenguaje|espanol|lengua/],["sab",/saberes|matemat|pensamiento|cientif/],["eti",/etica|naturaleza|sociedad/],["hum",/humano|comunitario/],["prom",/promedio|final|general/]];
 const ceKey=s=>sinAc(s).split(/[^a-zñ]+/).filter(w=>w.length>1).sort().join(" ");
-const ceCal=()=>Object.assign({},D.ceCal||{},dd().calif||{});
+const CE_EVS=["trim1","eval-t2","eval-t3"];
+const ceCal=()=>{const o=JSON.parse(JSON.stringify(D.ceCal||{}));CE_EVS.forEach(ev=>{const L=dd()["calif_"+ev];if(Array.isArray(L)&&L.length){o[ev]=o[ev]||{};L.forEach(x=>{if(x&&x.g)o[ev][x.g]={f:x.f,al:x.al,g:x.g}})}});return o};
 const ceN=v=>{const m=String(v??"").replace(",",".").match(/-?\d+(\.\d+)?/);if(!m)return null;let n=+m[0];if(n>10)n=n/10;if(n<0||n>10)return null;return Math.round(n*10)/10};
 function ceGrupoTxt(t){const s=sinAc(t).toUpperCase();let m=s.match(/\b([1-6])\s*[°º\-\s]?\s*(?:GRADO)?\s*["']?([A-F])\b/);if(m&&!/\b[1-6]\s*(DE|DEL)\b/.test(m[0]))return m[1]+"°"+m[2];
   const gd=s.match(/GRADO\W{0,3}([1-6])|\b(PRIMER|SEGUNDO|TERCER|CUARTO|QUINTO|SEXTO)O?\b/),gr=s.match(/GRUPO\W{0,3}([A-F])\b/);
@@ -1080,7 +1081,7 @@ function vCargaCE(){const P=V.ceP,ev=V.admE||"trim1",C=ceCal()[ev]||{};const evn
   return h}
 async function ceGuardar(){const P=V.ceP,ev=V.admE||"trim1";if(P.G["?"]){toast("Elige el grupo del archivo sin identificar");return}
   const all=JSON.parse(JSON.stringify(ceCal()));all[ev]=all[ev]||{};const f=hoyISO();Object.entries(P.G).forEach(([g,L])=>{all[ev][g]={f,al:L}});
-  D.ceCal=all;guarda();let ok=false;try{const r=await guardaDato("calif",all);ok=r&&r.ok}catch(e){}
+  D.ceCal=all;guarda();let ok=false;try{const arr=Object.entries(all[ev]||{}).map(([g,x])=>({g,f:x.f,al:x.al}));const r=await guardaDato("calif_"+ev,arr);ok=r&&r.ok}catch(e){}
   V.ceP=null;toast(ok?`Listo: ${Object.keys(P.G).length} grupo(s) enviados a su Aula`:`Guardado en Dirección. Se mandará al Aula en cuanto se actualice la conexión.`);render()}
 /* calificaciones de Control Escolar como respaldo en las descargas */
 {const _ac=admCalif;admCalif=function(g,ev){const r=_ac(g,ev);if(r.hay)return r;const x=(ceCal()[ev]||{})[g];if(!x)return r;const M={};x.al.forEach(z=>{M[ceKey(z[0])]=z.slice(1)});const L=admAlumnosG(g);
