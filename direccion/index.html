@@ -564,11 +564,11 @@ function datosEsc(){const e=Object.assign({},esc_());const p=Object.values(paque
 
 /* ---------- interfaz ---------- */
 const NAV=[["inicio","🏠","Inicio"],["grupos","🏫","Grupos"],["alumnos","👧","Alumnos"],["comunica","📢","Avisos"],["agenda","📅","Agenda"],["mas","☰","Más"]];
-const MAS=[["semaforo","🚦","Semáforo de alumnos","Riesgo por faltas, desempeño y conducta"],["usaer","🧩","Atención USAER","Alumnos con apoyo por grupo"],["repositorio","📚","Repositorio USAER","Definiciones, recomendaciones y actividades por necesidad"],["maestros","👩‍🏫","Directorio de maestros","Datos, grupo y contacto"],["supervision","📝","Supervisión","Visitas al aula, acuerdos y seguimiento"],["formatos","📄","Formatos","Constancias, citatorios y los que agregues"],["reporte","📊","Reporte mensual","Concentrado para supervisión"]];
+const MAS=[["admin","🗂️","Administrativo","Listas y calificaciones por grupo (Excel y Word)"],["semaforo","🚦","Semáforo de alumnos","Riesgo por faltas, desempeño y conducta"],["usaer","🧩","Atención USAER","Alumnos con apoyo por grupo"],["repositorio","📚","Repositorio USAER","Definiciones, recomendaciones y actividades por necesidad"],["maestros","👩‍🏫","Directorio de maestros","Datos, grupo y contacto"],["supervision","📝","Supervisión","Visitas al aula, acuerdos y seguimiento"],["formatos","📄","Formatos","Constancias, citatorios y los que agregues"],["reporte","📊","Reporte mensual","Concentrado para supervisión"]];
 function irA(v,extra){Object.assign(V,{v},extra||{});render();window.scrollTo(0,0)}
 function render(){const app=$("#app");if(!C){app.innerHTML=vLogin();$("#nav").innerHTML="";bindLogin();return}
-  const f={inicio:vInicio,grupos:vGrupos,grupo:vGrupo,grado:vGrado,repositorio:vRepo,alumnos:vAlumnos,alumno:vAlumno,comunica:vComunica,agenda:vAgenda,mas:vMas,semaforo:vSemaforo,usaer:vUsaer,maestros:vMaestros,supervision:vSupervision,formatos:vFormatos,formato:vFormato,reporte:vReporte}[V.v]||vInicio;
-  app.innerHTML=f();const act={grupo:"grupos",grado:"grupos",repositorio:"mas",alumno:"alumnos",formato:"mas",semaforo:"mas",usaer:"mas",maestros:"mas",supervision:"mas",formatos:"mas",reporte:"mas"}[V.v]||V.v;
+  const f={inicio:vInicio,grupos:vGrupos,grupo:vGrupo,grado:vGrado,repositorio:vRepo,alumnos:vAlumnos,alumno:vAlumno,comunica:vComunica,agenda:vAgenda,mas:vMas,semaforo:vSemaforo,usaer:vUsaer,maestros:vMaestros,supervision:vSupervision,formatos:vFormatos,formato:vFormato,reporte:vReporte,admin:vAdmin}[V.v]||vInicio;
+  app.innerHTML=f();const act={grupo:"grupos",grado:"grupos",repositorio:"mas",alumno:"alumnos",formato:"mas",semaforo:"mas",usaer:"mas",maestros:"mas",supervision:"mas",formatos:"mas",reporte:"mas",admin:"mas"}[V.v]||V.v;
   $("#nav").innerHTML=NAV.map(([k,i,t])=>`<button data-go="${k}" class="${k===act?"on":""}"><span>${i}</span>${t}</button>`).join("");
   $("#hdSub").textContent=datosEsc().escuela+(D.t?` · ${new Date(D.t).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})}`:"");
   (BIND[V.v]||(()=>{}))()}
@@ -915,5 +915,69 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-red]
 });
 try{repoAplicar((D.dd||{}).repo)}catch(e){}render();if(C){cargarTodo(false);setInterval(()=>{if(navigator.onLine&&document.visibilityState==="visible")cargarTodo(false)},10*60*1000)}
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+/* ===== Administrativo: listas y calificaciones por grupo ===== */
+const ADM_EV=[["trim1","1.er trimestre"],["eval-t2","2.º trimestre"],["eval-t3","3.er trimestre"]];
+const ADM_CN=["Lenguajes","Saberes y P. C.","Ética, N. y S.","De lo Humano y lo C.","Promedio"];
+function admAlumnosG(g){return lista().filter(x=>x.grupo===g).sort((x,y)=>sinAc(x.nombre).localeCompare(sinAc(y.nombre)))}
+function admEvs(){const s=new Map();grupos().forEach(g=>{const c=(paquetes()[g]||{}).calif;((c&&c.ev)||[]).forEach(e=>{if(!s.has(e.id))s.set(e.id,e.n)})});ADM_EV.forEach(([k,n])=>{if(!s.has(k))s.set(k,n)});return [...s.entries()]}
+function admCalif(g,ev){const c=(paquetes()[g]||{}).calif;const L=admAlumnosG(g);if(!c||!c.ev){return {rows:L.map(a=>({n:a.nombre,a,v:null})),hay:false,ev:null}}
+  const e=c.ev.find(x=>x.id===ev);const M={};if(e)(c.al||[]).forEach((n,i)=>{M[sinAc(n)]=e.c[i]});
+  const rows=L.map(a=>({n:a.nombre,a,v:M[sinAc(a.nombre)]||null}));const ya=new Set(L.map(a=>sinAc(a.nombre)));
+  (c.al||[]).forEach((n,i)=>{if(!ya.has(sinAc(n)))rows.push({n,a:null,v:e?e.c[i]:null})});
+  return {rows,hay:!!e,ev:e}}
+const admF=v=>v==null?"":(Math.round(v*10)/10).toFixed(1);
+function admProm(rows,i){const v=rows.map(r=>r.v&&r.v[i]).filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null}
+function admGrupos(){return V.admG&&V.admG!=="todos"?[V.admG]:grupos()}
+function admEnc(t,g){const e=datosEsc();return `<div class="enc"><b>${esc(e.escuela).toUpperCase()}</b><br><span>C.C.T. ${esc(e.cct)} · Zona ${esc(e.zona)} · Ciclo ${esc(e.ciclo)}</span></div><h3 class="ta-c">${esc(t)}${g?" · GRUPO "+esc(g):""}</h3><p>Maestro(a): ${esc(maestroDe(g)||"")}</p>`}
+function admListaHTML(){return admGrupos().map((g,k)=>{const L=admAlumnosG(g);return `<div class="hoja" ${k?'style="page-break-before:always"':""}>${admEnc("LISTA DE ALUMNOS",g)}
+  <table class="tf" border="1" style="border-collapse:collapse;width:100%"><tr><th>No.</th><th>Nombre del alumno</th><th>Sexo</th><th>CURP</th><th>Tutor</th><th>Teléfono</th></tr>${L.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.nombre)}</td><td>${esc(a.sexo||"")}</td><td>${esc(a.curp||"")}</td><td>${esc(a.tutor||"")}</td><td>${esc(a.tel||"")}</td></tr>`).join("")}</table>
+  <p>Hombres: ${L.filter(a=>/^h/i.test(a.sexo||"")).length} · Mujeres: ${L.filter(a=>/^m/i.test(a.sexo||"")).length} · Total: ${L.length}</p></div>`}).join("")}
+function admCalHTML(){const evn=(admEvs().find(x=>x[0]===V.admE)||[])[1]||"";return admGrupos().map((g,k)=>{const C=admCalif(g,V.admE);return `<div class="hoja" ${k?'style="page-break-before:always"':""}>${admEnc("CALIFICACIONES · "+evn.toUpperCase(),g)}
+  ${C.hay?"":`<p><i>El Aula de este grupo aún no ha enviado calificaciones de esta evaluación.</i></p>`}
+  <table class="tf" border="1" style="border-collapse:collapse;width:100%"><tr><th>No.</th><th>Nombre del alumno</th>${ADM_CN.map(c=>`<th>${c}</th>`).join("")}</tr>${C.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td>${[0,1,2,3,4].map(j=>`<td class="c" style="text-align:center${j===4?";font-weight:bold":""}">${admF(r.v&&r.v[j])}</td>`).join("")}</tr>`).join("")}
+  <tr><td></td><td><b>Promedio del grupo</b></td>${[0,1,2,3,4].map(j=>`<td class="c" style="text-align:center"><b>${admF(admProm(C.rows,j))}</b></td>`).join("")}</tr></table>
+  <div class="firmas"><div>_______________________<br>Maestro(a) de grupo</div><div>_______________________<br>Director(a)</div></div></div>`}).join("")}
+/* --- xlsx mínimo --- */
+const ADM_CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function admCrc(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=ADM_CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function admZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+  files.forEach(([name,txt])=>{const nb=enc.encode(name),d=enc.encode(txt),crc=admCrc(d);
+    const h=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0)]);
+    parts.push(h,nb,d);cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);off+=h.length+nb.length+d.length});
+  const cs=cen.reduce((s,x)=>s+x.length,0);const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]);
+  return new Blob([...parts,...cen,end],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+function admXlsx(nombre,hojas){const x=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const col=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const cel=(v,r,c,st)=>v===null||v===undefined||v===""?"":typeof v==="number"?`<c r="${col(c)}${r}"${st?` s="${st}"`:""}><v>${v}</v></c>`:`<c r="${col(c)}${r}" t="inlineStr"${st?` s="${st}"`:""}><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  const nom=new Set();const sh=hojas.map(([n,rows,anchos,hdr])=>{let s=String(n).replace(/[\\\/\?\*\[\]:]/g,"").slice(0,31)||"Hoja";while(nom.has(s))s=s.slice(0,28)+"_"+nom.size;nom.add(s);
+    const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${(anchos||[]).map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>cel(v,i+1,j,(hdr||[]).includes(i)?1:0)).join("")}</row>`).join("")}</sheetData></worksheet>`;return [s,xml]});
+  const files=[["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sh.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+   ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+   ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sh.map((s,i)=>`<sheet name="${x(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+   ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sh.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sh.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+   ["xl/styles.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+   ...sh.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,s[1]])];
+  const b=admZip(files),u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download=nombre.replace(/[^\wáéíóúñÁÉÍÓÚÑ° .-]/g,"")+".xlsx";document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove()},1500)}
+function admXlsLista(){const e=datosEsc();admXlsx("Listas "+(V.admG==="todos"||!V.admG?"todos los grupos":V.admG),admGrupos().map(g=>{const L=admAlumnosG(g);return [g,[[e.escuela+" · CCT "+e.cct],["Lista de alumnos · Grupo "+g+" · "+(maestroDe(g)||"")],[],["No.","Nombre","Sexo","CURP","Tutor","Teléfono"],...L.map((a,i)=>[i+1,a.nombre,a.sexo||"",a.curp||"",a.tutor||"",a.tel||""]),[],["Total",L.length]],[6,40,7,22,30,14],[0,1,3]]}))}
+function admXlsCal(){const e=datosEsc(),evn=(admEvs().find(x=>x[0]===V.admE)||[])[1]||"";const r1=v=>v==null?null:Math.round(v*10)/10;
+  const H=admGrupos().map(g=>{const C=admCalif(g,V.admE);return [g,[[e.escuela+" · CCT "+e.cct],["Calificaciones "+evn+" · Grupo "+g+" · "+(maestroDe(g)||"")],[],["No.","Nombre",...ADM_CN],...C.rows.map((r,i)=>[i+1,r.n,...[0,1,2,3,4].map(j=>r.v?r1(r.v[j]):null)]),[],["","Promedio del grupo",...[0,1,2,3,4].map(j=>r1(admProm(C.rows,j)))]],[6,40,12,14,14,16,11],[0,1,3]]});
+  if(admGrupos().length>1)H.unshift(["Concentrado",[[e.escuela+" · CCT "+e.cct],["Concentrado de calificaciones · "+evn],[],["Grupo","Maestro(a)","Alumnos",...ADM_CN],...admGrupos().map(g=>{const C=admCalif(g,V.admE);return [g,maestroDe(g)||"",C.rows.length,...[0,1,2,3,4].map(j=>r1(admProm(C.rows,j)))]})],[8,32,9,12,14,14,16,11],[0,1,3]]);
+  admXlsx("Calificaciones "+evn+" "+(V.admG==="todos"||!V.admG?"todos los grupos":V.admG),H)}
+function vAdmin(){if(!V.admG)V.admG="todos";if(!V.admE)V.admE="trim1";if(!V.admT)V.admT="cal";const G=grupos(),E=admEvs();
+  const est=G.map(g=>{const C=admCalif(g,V.admE);return [g,C.hay,C.rows.length]});
+  return `<section class="card noprint"><button class="btn sm ghost" data-go="mas">← Más</button><h2 style="margin-top:6px">Administrativo</h2><p class="small muted">Listas de alumnos y calificaciones de cada grupo para imprimir o descargar en Excel y Word. Las calificaciones llegan del Aula de cada maestro (Evaluar › Evaluaciones del año).</p>
+  <div class="row wrap" style="gap:6px;margin:8px 0"><button class="btn ${V.admT==="cal"?"pri":""}" data-admt="cal">📊 Calificaciones</button><button class="btn ${V.admT==="lista"?"pri":""}" data-admt="lista">📋 Listas</button></div>
+  <label class="f">Grupo<select id="admG"><option value="todos">Todos los grupos</option>${G.map(g=>`<option ${V.admG===g?"selected":""}>${g}</option>`).join("")}</select></label>
+  ${V.admT==="cal"?`<label class="f">Evaluación<select id="admE">${E.map(([k,n])=>`<option value="${k}" ${V.admE===k?"selected":""}>${esc(n)}</option>`).join("")}</select></label>
+  <div class="row wrap" style="gap:4px;margin:6px 0">${est.map(([g,h,n])=>`<span class="pill ${h?"ok":"warn"}">${g} ${h?"✓":"sin calificaciones"}</span>`).join("")}</div>`:""}
+  <div class="row wrap" style="gap:6px"><button class="btn pri" id="admX">⬇️ Excel</button><button class="btn" id="admW">⬇️ Word</button><button class="btn" id="admP">🖨 Imprimir</button></div></section>
+  <section class="card prev" style="overflow:auto">${V.admT==="cal"?admCalHTML():admListaHTML()}</section>`}
+BIND.admin=function(){const app=$("#app");app.querySelectorAll("[data-admt]").forEach(b=>b.onclick=()=>{V.admT=b.dataset.admt;render()});
+  const g=$("#admG");if(g)g.onchange=()=>{V.admG=g.value;render()};const e=$("#admE");if(e)e.onchange=()=>{V.admE=e.value;render()};
+  const evn=()=>((admEvs().find(x=>x[0]===V.admE)||[])[1]||"");const gn=()=>V.admG==="todos"?"todos los grupos":V.admG;
+  $("#admX").onclick=()=>V.admT==="cal"?admXlsCal():admXlsLista();
+  $("#admW").onclick=()=>V.admT==="cal"?word("Calificaciones "+evn()+" "+gn(),admCalHTML()):word("Listas "+gn(),admListaHTML());
+  $("#admP").onclick=()=>imprimir(V.admT==="cal"?admCalHTML():admListaHTML())};
 </script>
 </body></html>
