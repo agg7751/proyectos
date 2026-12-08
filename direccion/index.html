@@ -979,5 +979,124 @@ BIND.admin=function(){const app=$("#app");app.querySelectorAll("[data-admt]").fo
   $("#admX").onclick=()=>V.admT==="cal"?admXlsCal():admXlsLista();
   $("#admW").onclick=()=>V.admT==="cal"?word("Calificaciones "+evn()+" "+gn(),admCalHTML()):word("Listas "+gn(),admListaHTML());
   $("#admP").onclick=()=>imprimir(V.admT==="cal"?admCalHTML():admListaHTML())};
+
+async function leerZip(buf){const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);let e=buf.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw {code:"zip"};
+  const n=dv.getUint16(e+10,true);let o=dv.getUint32(e+16,true);const F={};
+  for(let i=0;i<n;i++){const comp=dv.getUint16(o+10,true),csz=dv.getUint32(o+20,true),nl=dv.getUint16(o+28,true),xl=dv.getUint16(o+30,true),cl=dv.getUint16(o+32,true),lo=dv.getUint32(o+42,true);
+    F[new TextDecoder().decode(buf.slice(o+46,o+46+nl))]={comp,csz,lo};o+=46+nl+xl+cl}
+  return {names:Object.keys(F),get:async nm=>{const f=F[nm];if(!f)return null;const st=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true),d=buf.slice(st,st+f.csz);
+    return f.comp===0?d:new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}}}
+const colIdx=r=>{const m=(r||"").match(/^[A-Z]+/);if(!m)return 0;let n=0;for(const ch of m[0])n=n*26+ch.charCodeAt(0)-64;return n-1};
+async function filasXLSX(file){const z=await leerZip(new Uint8Array(await file.arrayBuffer())),td=new TextDecoder(),dp=new DOMParser(),ss=[];
+  const sx=await z.get("xl/sharedStrings.xml");if(sx)dp.parseFromString(td.decode(sx),"application/xml").querySelectorAll("si").forEach(si=>ss.push([...si.childNodes].flatMap(n=>n.localName==="t"?[n]:n.localName==="r"?[...n.childNodes].filter(x=>x.localName==="t"):[]).map(t=>t.textContent).join("")));
+  const out=[];for(const sn of z.names.filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/\d+/))-parseInt(b.match(/\d+/)))){
+    const doc=dp.parseFromString(td.decode(await z.get(sn)),"application/xml");
+    doc.querySelectorAll("row").forEach(r=>{const row=[];r.querySelectorAll("c").forEach((c,k)=>{const t=c.getAttribute("t");let v=c.querySelector("v")?.textContent??"";if(t==="s")v=ss[+v]??"";else if(t==="inlineStr")v=c.querySelector("is")?.textContent??"";row[c.getAttribute("r")?colIdx(c.getAttribute("r")):k]=v});out.push(Array.from(row,x=>x??""))});out.push([])}
+  return out}
+function filasTexto(txt){const L=String(txt).replace(/\r/g,"").split("\n");const d=["\t",";","|"].find(x=>L.filter(l=>l.includes(x)).length>=Math.max(2,L.length*0.3));
+  return L.map(l=>{if(d)return l.split(d).map(c=>c.replace(/^"|"$/g,"").trim());if(/,/.test(l)&&L.filter(x=>x.includes(",")).length>=L.length*0.5)return l.split(",").map(c=>c.replace(/^"|"$/g,"").trim());return l.split(/\s{2,}/).map(c=>c.trim())})}
+async function inflarPDF(b){return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer())}
+const L1=b=>new TextDecoder("latin1").decode(b);
+async function objetosPDF(buf){const txt=L1(buf),objs={},re=/(\d+)\s+\d+\s+obj\b/g,pos=[];let m;while((m=re.exec(txt)))pos.push([+m[1],m.index+m[0].length]);
+  for(const [n,st] of pos){const en=txt.indexOf("endobj",st),body=txt.slice(st,en<0?undefined:en),si=body.search(/stream\r?\n/);let dict=body,stream=null;
+    if(si>=0){dict=body.slice(0,si);let p=st+si+6;if(txt[p]==="\r")p++;if(txt[p]==="\n")p++;const e2=finStream(txt,dict,p);let raw=buf.slice(p,e2);
+      if(/FlateDecode/.test(dict)&&!/DCTDecode|JPX/.test(dict)){try{raw=await inflarPDF(raw)}catch(e){raw=null}}stream=raw}
+    objs[n]={dict,stream}}
+  for(const o of Object.values(objs))if(/\/Type\s*\/ObjStm/.test(o.dict)&&o.stream){const s=L1(o.stream),N=+(o.dict.match(/\/N\s+(\d+)/)||[])[1],F=+(o.dict.match(/\/First\s+(\d+)/)||[])[1],h=s.slice(0,F).trim().split(/\s+/).map(Number);
+    for(let i=0;i<N;i++){const on=h[2*i],of=h[2*i+1],nx=i+1<N?h[2*i+3]:s.length-F;if(!objs[on])objs[on]={dict:s.slice(F+of,F+nx),stream:null}}}
+  return objs}
+const hexU=h=>{let s="";if(h.length<=2)return String.fromCharCode(parseInt(h,16));for(let i=0;i<h.length;i+=4)s+=String.fromCharCode(parseInt(h.slice(i,i+4),16));return s};
+function parseCMap(s){const m={};let len=1;
+  s.replace(/beginbfchar([\s\S]*?)endbfchar/g,(_,b)=>b.replace(/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>/g,(_,a,u)=>{len=a.length/2;m[parseInt(a,16)]=hexU(u)}));
+  s.replace(/beginbfrange([\s\S]*?)endbfrange/g,(_,b)=>b.replace(/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*(?:<([0-9a-fA-F]+)>|\[([^\]]*)\])/g,(_,a,z,u,arr)=>{len=a.length/2;const A=parseInt(a,16),Z=parseInt(z,16);
+    if(u!==undefined){const b0=parseInt(u,16);for(let c=A;c<=Z;c++)m[c]=String.fromCodePoint(b0+c-A)}else{const L=arr.match(/<([0-9a-fA-F]+)>/g)||[];for(let c=A;c<=Z;c++)if(L[c-A])m[c]=hexU(L[c-A].slice(1,-1))}}));
+  return {m,len}}
+async function textoDePDF(file){const buf=new Uint8Array(await file.arrayBuffer()),O=await objetosPDF(buf);
+  const ref=(d,k)=>{const r=d.match(new RegExp("\\/"+k+"\\s+(\\d+)\\s+\\d+\\s+R"));return r?+r[1]:null};
+  const cm={};for(const [n,o] of Object.entries(O)){if(!/\/Type\s*\/Font/.test(o.dict))continue;const t=ref(o.dict,"ToUnicode");if(t&&O[t]&&O[t].stream)cm[n]=parseCMap(L1(O[t].stream))}
+  const fuentes=d=>{const out={};let fd=(d.match(/\/Font\s*<<([\s\S]*?)>>/)||[])[1];if(!fd){const r=ref(d,"Font");if(r&&O[r])fd=O[r].dict}if(fd)fd.replace(/\/([^\s\/<>\[\]]+)\s+(\d+)\s+\d+\s+R/g,(_,nm,on)=>{out[nm]=+on});return out};
+  const paginas=[];const visita=n=>{const o=O[n];if(!o)return;if(/\/Type\s*\/Pages/.test(o.dict)){const k=(o.dict.match(/\/Kids\s*\[([^\]]*)\]/)||[])[1]||"";k.replace(/(\d+)\s+\d+\s+R/g,(_,x)=>visita(+x))}else if(/\/Type\s*\/Page\b/.test(o.dict))paginas.push(n)};
+  const cat=Object.entries(O).find(([n,o])=>/\/Type\s*\/Catalog/.test(o.dict));if(cat)visita(ref(cat[1].dict,"Pages"));
+  if(!paginas.length)Object.entries(O).forEach(([n,o])=>{if(/\/Type\s*\/Page\b/.test(o.dict))paginas.push(+n)});
+  const lines=[];
+  for(const pn of paginas){const pd=O[pn].dict;let res=pd;const rr=ref(pd,"Resources");if(rr&&O[rr])res=O[rr].dict;const F=fuentes(res);
+    let cs=[];const ca=pd.match(/\/Contents\s*\[([^\]]*)\]/);if(ca)ca[1].replace(/(\d+)\s+\d+\s+R/g,(_,x)=>cs.push(+x));else{const c1=ref(pd,"Contents");if(c1)cs.push(c1)}
+    const s=cs.map(c=>O[c]&&O[c].stream?L1(O[c].stream):"").join("\n");let cmap=null,x=0,y=0,lx=0,ly=0;const frags=[];let fr=null;
+    const put=t=>{if(!t)return;if(!fr){fr={x,y,t:""};frags.push(fr)}fr.t+=t};
+    const dec=bytes=>{if(!cmap)return bytes;let o="";for(let i=0;i<bytes.length;i+=cmap.len){let c=0;for(let j=0;j<cmap.len;j++)c=c*256+(bytes.charCodeAt(i+j)||0);o+=cmap.m[c]??(cmap.len===1?bytes[i]:"")}return o};
+    const lit=t=>t.replace(/\\([nrtbf()\\]|[0-7]{1,3}|\r?\n)/g,(m,c)=>({n:"\n",r:"\r",t:"\t",b:"\b",f:"\f",["("]:"(",[")"]:")","\\":"\\"}[c]??(/^[0-7]/.test(c)?String.fromCharCode(parseInt(c,8)):"")));
+    const hx=t=>{t=t.replace(/\s/g,"");if(t.length%2)t+="0";let b="";for(let i=0;i<t.length;i+=2)b+=String.fromCharCode(parseInt(t.slice(i,i+2),16));return b};
+    const tok=/\/([^\s\/<>\[\]()]+)\s+[-\d.]+\s+Tf|\((?:\\[\s\S]|[^\\)])*\)|<[0-9a-fA-F\s]*>|\[(?:\((?:\\[\s\S]|[^\\)])*\)|<[0-9a-fA-F\s]*>|[^\]])*\]\s*TJ|(-?[\d.]+)\s+(-?[\d.]+)\s+T[dD]|T\*|BT|-?[\d.]+\s+-?[\d.]+\s+-?[\d.]+\s+-?[\d.]+\s+(-?[\d.]+)\s+(-?[\d.]+)\s+Tm/g;let m;
+    while((m=tok.exec(s))){const t=m[0];
+      if(m[1]!==undefined&&/Tf$/.test(t)){cmap=cm[F[m[1]]]||null;continue}
+      if(t[0]==="("){put(dec(lit(t.slice(1,-1))));continue}
+      if(t[0]==="<"){put(dec(hx(t.slice(1,-1))));continue}
+      if(t[0]==="["){(t.match(/\((?:\\[\s\S]|[^\\)])*\)|<[0-9a-fA-F\s]*>|-?[\d.]+/g)||[]).forEach(z=>{if(z[0]==="(")put(dec(lit(z.slice(1,-1))));else if(z[0]==="<")put(dec(hx(z.slice(1,-1))));else if(+z<-180&&fr)fr.t+=" "});continue}
+      if(t==="BT"){x=lx=0;y=ly=0;fr=null;continue}
+      if(/Tm$/.test(t)){x=lx=+m[4];y=ly=+m[5];fr=null;continue}
+      if(/T[dD]$/.test(t)){lx+=+m[2];ly+=+m[3];x=lx;y=ly;fr=null;continue}
+      if(t==="T*"){ly-=12;x=lx;y=ly;fr=null}}
+    const grupos=[];frags.filter(f=>f.t.trim()).sort((a,b)=>b.y-a.y||a.x-b.x).forEach(f=>{const g=grupos.find(g=>Math.abs(g.y-f.y)<=2.5);if(g)g.f.push(f);else grupos.push({y:f.y,f:[f]})});
+    grupos.sort((a,b)=>b.y-a.y).forEach(g=>lines.push(g.f.sort((a,b)=>a.x-b.x).map(f=>f.t.trim()).join("  ")))}
+  return lines.map(l=>l.replace(/\s+$/,"")).filter(l=>/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(l)).join("\n")}
+
+/* ===== Administrativo: cargar calificaciones descargadas de Control Escolar y mandarlas al Aula de cada grupo ===== */
+const CE_COLS=[["len",/lenguaje|espanol|lengua/],["sab",/saberes|matemat|pensamiento|cientif/],["eti",/etica|naturaleza|sociedad/],["hum",/humano|comunitario/],["prom",/promedio|final|general/]];
+const ceKey=s=>sinAc(s).split(/[^a-zñ]+/).filter(w=>w.length>1).sort().join(" ");
+const ceCal=()=>Object.assign({},D.ceCal||{},dd().calif||{});
+const ceN=v=>{const m=String(v??"").replace(",",".").match(/-?\d+(\.\d+)?/);if(!m)return null;let n=+m[0];if(n>10)n=n/10;if(n<0||n>10)return null;return Math.round(n*10)/10};
+function ceGrupoTxt(t){const s=sinAc(t).toUpperCase();let m=s.match(/\b([1-6])\s*[°º\-\s]?\s*(?:GRADO)?\s*["']?([A-F])\b/);if(m&&!/\b[1-6]\s*(DE|DEL)\b/.test(m[0]))return m[1]+"°"+m[2];
+  const gd=s.match(/GRADO\W{0,3}([1-6])|\b(PRIMER|SEGUNDO|TERCER|CUARTO|QUINTO|SEXTO)O?\b/),gr=s.match(/GRUPO\W{0,3}([A-F])\b/);
+  if(gd&&gr){const W={PRIMER:1,SEGUNDO:2,TERCER:3,CUARTO:4,QUINTO:5,SEXTO:6};return (gd[1]||W[gd[2]])+"°"+gr[1]}return ""}
+function ceParse(rows,nombreArch){let hi=-1,best=0;for(let i=0;i<Math.min(rows.length,40);i++){const r=rows[i].map(c=>sinAc(c));const sc=r.filter(c=>c.length<45&&CE_COLS.some(([,rx])=>rx.test(c))).length+(r.some(c=>/nombre|alumn|apellido/.test(c))?1:0);if(sc>best){best=sc;hi=i}}
+  if(hi<0||best<2)return {G:{},aviso:"No encontré encabezados de calificaciones (Lenguajes, Saberes, Ética, De lo humano)."};
+  const map={};rows[hi].map(c=>sinAc(c)).forEach((c,k)=>{if(!c)return;if(/paterno/.test(c))map.ap=k;else if(/materno/.test(c))map.am=k;else if(/^grado/.test(c))map.gd=k;else if(/^grupo/.test(c))map.gr=k;else if(/curp/.test(c))map.curp=k;else if(/nombre|alumn/.test(c)&&map.nom===undefined)map.nom=k;else{const col=CE_COLS.find(([key,rx])=>rx.test(c)&&map[key]===undefined);if(col)map[col[0]]=k}});
+  const gArch=ceGrupoTxt(nombreArch||"")||ceGrupoTxt(rows.slice(0,hi).map(r=>r.join(" ")).join(" "));const G={};let actual=gArch;
+  rows.slice(hi+1).forEach(r=>{const c=r.map(x=>String(x??"").trim());if(!c.some(Boolean))return;
+    const linea=c.join(" ");if(map.gd===undefined&&map.gr===undefined){const gt=ceGrupoTxt(linea);if(gt&&!CE_COLS.some(([k])=>map[k]!==undefined&&ceN(c[map[k]])!==null)){actual=gt;return}}
+    let n=map.ap!==undefined?[c[map.ap],c[map.am],c[map.nom]].filter(Boolean).join(" "):(c[map.nom]||"");n=n.replace(/[A-Z][AEIOUX][A-Z]{2}\d{6}[HM][A-Z]{5}[A-Z0-9]\d/,"").replace(/[\d()+.]/g," ").replace(/\s+/g," ").trim();
+    if(n.split(" ").length<2||/total|promedio|grupo|maestr|director/i.test(n))return;
+    const v=["len","sab","eti","hum","prom"].map(k=>map[k]!==undefined?ceN(c[map[k]]):null);if(v.slice(0,4).every(x=>x==null)&&v[4]==null)return;
+    if(v[4]==null){const p=v.slice(0,4).filter(x=>x!=null);v[4]=p.length?Math.round(p.reduce((s,x)=>s+x,0)/p.length*10)/10:null}
+    let g=actual;if(map.gd!==undefined||map.gr!==undefined)g=normG(String(c[map.gd]||"").replace(/\D/g,"")+String(c[map.gr]||"").replace(/[^A-Fa-f]/g,"").toUpperCase())||actual;
+    (G[g||"?"]=G[g||"?"]||[]).push([n.toUpperCase(),...v])});
+  return {G}}
+async function ceLeer(files){V.ceP={G:{},av:[]};for(const f of [...files]){const n=(f.name||"").toLowerCase();let rows=[];
+  try{if(/\.xlsx$/.test(n))rows=await filasXLSX(f);else if(/\.(csv|txt|tsv)$/.test(n))rows=filasTexto(await f.text());else if(/\.pdf$/.test(n)){const tx=await textoDePDF(f);if(!tx){V.ceP.av.push(`«${f.name}» es un PDF escaneado; descárgalo en Excel desde Control Escolar.`);continue}rows=filasTexto(tx)}
+    else if(/\.xls$/.test(n)){V.ceP.av.push(`«${f.name}» es Excel antiguo (.xls): ábrelo y guárdalo como .xlsx.`);continue}else{V.ceP.av.push(`«${f.name}»: usa Excel, CSV o PDF.`);continue}
+    const r=ceParse(rows,f.name);if(r.aviso)V.ceP.av.push(`«${f.name}»: ${r.aviso}`);Object.entries(r.G).forEach(([g,L])=>{const M=new Map((V.ceP.G[g]||[]).map(x=>[ceKey(x[0]),x]));L.forEach(x=>M.set(ceKey(x[0]),x));V.ceP.G[g]=[...M.values()]})}catch(e){V.ceP.av.push(`No se pudo leer «${f.name}».`)}}
+  if(V.ceP.G["?"]&&V.admG&&V.admG!=="todos"){V.ceP.G[V.admG]=(V.ceP.G[V.admG]||[]).concat(V.ceP.G["?"]);delete V.ceP.G["?"]}render()}
+function ceCoinc(g,L){const al=lista().filter(x=>x.grupo===g).map(x=>ceKey(x.nombre));return L.filter(r=>al.includes(ceKey(r[0]))).length}
+function vCargaCE(){const P=V.ceP,ev=V.admE||"trim1",C=ceCal()[ev]||{};const evn=(admEvs().find(x=>x[0]===ev)||[])[1]||"";
+  let h=`<p class="small">Descarga de <b>Control Escolar</b> las calificaciones de cada grupo (en Excel de preferencia; también sirve PDF con texto o CSV) y súbelas aquí. Se reconocen el grupo, los alumnos y los cuatro campos formativos. Al guardar, cada maestro las recibe solas en su Aula (Evaluaciones del año) y en Dirección quedan para descargar.</p>
+  <div class="row wrap" style="gap:6px"><label class="btn pri">📎 Subir archivo(s) de Control Escolar<input type="file" id="ceF" accept=".xlsx,.csv,.txt,.pdf,.xls" multiple hidden></label></div>
+  <p class="small muted">Si el archivo no dice el grupo, elige primero el grupo arriba.</p>`;
+  if(P){h+=P.av.map(a=>`<p class="small">⚠️ ${esc(a)}</p>`).join("");const gs=Object.keys(P.G);
+    if(gs.length){h+=`<h3>Revisión antes de guardar · ${esc(evn)}</h3>`+gs.map(g=>`<div class="item" style="display:block"><div class="row sb"><b>${g==="?"?"Grupo sin identificar":g}</b><span class="small">${P.G[g].length} alumnos${g!=="?"?` · ${ceCoinc(g,P.G[g])} coinciden con la lista`:""}</span></div>
+      ${g==="?"?`<label class="f">¿De qué grupo es?<select data-cefix="1"><option value="">Elegir…</option>${grupos().map(x=>`<option>${x}</option>`).join("")}</select></label>`:""}
+      <div style="overflow:auto;max-height:220px"><table class="tf"><tr><th>Alumno</th><th>Len.</th><th>Sab.</th><th>Ét.</th><th>Hum.</th><th>Prom.</th></tr>${P.G[g].map(r=>`<tr><td class="small">${esc(titulo(r[0]))}</td>${r.slice(1).map(v=>`<td class="c">${admF(v)}</td>`).join("")}</tr>`).join("")}</table></div></div>`).join("")+
+      `<div class="row wrap" style="gap:6px;margin-top:8px"><button class="btn pri" id="ceOk">✅ Guardar y mandar al Aula</button><button class="btn ghost" id="ceX">Cancelar</button></div>`}}
+  const ya=Object.keys(C);if(ya.length)h+=`<h3>Ya cargadas de Control Escolar · ${esc(evn)}</h3><div class="row wrap" style="gap:4px">${ya.sort().map(g=>`<span class="pill ok">${g} · ${C[g].al.length} alumnos · ${esc(fCorta(C[g].f||""))}</span>`).join("")}</div>`;
+  return h}
+async function ceGuardar(){const P=V.ceP,ev=V.admE||"trim1";if(P.G["?"]){toast("Elige el grupo del archivo sin identificar");return}
+  const all=JSON.parse(JSON.stringify(ceCal()));all[ev]=all[ev]||{};const f=hoyISO();Object.entries(P.G).forEach(([g,L])=>{all[ev][g]={f,al:L}});
+  D.ceCal=all;guarda();let ok=false;try{const r=await guardaDato("calif",all);ok=r&&r.ok}catch(e){}
+  V.ceP=null;toast(ok?`Listo: ${Object.keys(P.G).length} grupo(s) enviados a su Aula`:`Guardado en Dirección. Se mandará al Aula en cuanto se actualice la conexión.`);render()}
+/* calificaciones de Control Escolar como respaldo en las descargas */
+{const _ac=admCalif;admCalif=function(g,ev){const r=_ac(g,ev);if(r.hay)return r;const x=(ceCal()[ev]||{})[g];if(!x)return r;const M={};x.al.forEach(z=>{M[ceKey(z[0])]=z.slice(1)});const L=admAlumnosG(g);
+  const rows=L.map(a=>({n:a.nombre,a,v:M[ceKey(a.nombre)]||null}));const ya=new Set(L.map(a=>ceKey(a.nombre)));x.al.forEach(z=>{if(!ya.has(ceKey(z[0])))rows.push({n:z[0],a:null,v:z.slice(1)})});return {rows,hay:true,ev:{id:ev},ce:true}}}
+{const _va=vAdmin;vAdmin=function(){let h=_va();h=h.replace('<button class="btn ${V.admT==="lista"?"pri":""}" data-admt="lista">📋 Listas</button>','');
+  const tabs=`<button class="btn ${V.admT==="cal"?"pri":""}" data-admt="cal">📊 Calificaciones</button><button class="btn ${V.admT==="lista"?"pri":""}" data-admt="lista">📋 Listas</button><button class="btn ${V.admT==="ce"?"pri":""}" data-admt="ce">⬆️ Cargar de Control Escolar</button>`;
+  h=h.replace(/<div class="row wrap" style="gap:6px;margin:8px 0">[\s\S]*?<\/div>/,`<div class="row wrap" style="gap:6px;margin:8px 0">${tabs}</div>`);
+  if(V.admT!=="ce")return h;
+  const ini=h.indexOf('<label class="f">Grupo'),fin=h.indexOf('</section>');const sel=h.slice(ini,h.indexOf('</label>',ini)+8);
+  const evs=`<label class="f">Evaluación<select id="admE">${admEvs().map(([k,n])=>`<option value="${k}" ${(V.admE||"trim1")===k?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`;
+  return h.slice(0,ini)+sel+evs+vCargaCE()+"</section>"}}
+{const _ba=BIND.admin;BIND.admin=function(){const app=$("#app");app.querySelectorAll("[data-admt]").forEach(b=>b.onclick=()=>{V.admT=b.dataset.admt;render()});
+  if(V.admT!=="ce"){_ba();return}
+  const g=$("#admG");if(g)g.onchange=()=>{V.admG=g.value;render()};const e=$("#admE");if(e)e.onchange=()=>{V.admE=e.value;render()};
+  const f=$("#ceF");if(f)f.onchange=()=>{if(f.files.length)ceLeer(f.files)};
+  app.querySelectorAll("[data-cefix]").forEach(s=>s.onchange=()=>{if(!s.value)return;V.ceP.G[s.value]=(V.ceP.G[s.value]||[]).concat(V.ceP.G["?"]);delete V.ceP.G["?"];render()});
+  const ok=$("#ceOk");if(ok)ok.onclick=()=>{ok.disabled=true;ceGuardar()};const x=$("#ceX");if(x)x.onclick=()=>{V.ceP=null;render()}}}
 </script>
 </body></html>
