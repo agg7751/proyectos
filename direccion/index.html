@@ -926,30 +926,31 @@ function dgrHTML(I){const D=(I&&I.dgr)||[];if(!D.length)return "";return D.map(x
 /* ===== Diagnóstico inicial y avance: diagnóstico → 1.er trimestre → 2.º → 3.º ===== */
 const AV_EV=[["trim1","1.er trim."],["eval-t2","2.º trim."],["eval-t3","3.er trim."]];
 function avKey(n){return typeof ceKey==="function"?ceKey(n):sinAc(n)}
-function avDatos(g,I){const D=(I&&I.dgr)||[],dL=D.find(x=>x.c==="len"),dM=D.find(x=>x.c==="sab"||x.c==="mat");const M={};
-  const put=(n,k,v)=>{if(v==null)return;const key=avKey(n);const o=M[key]||(M[key]={n,v:{}});o.v[k]=v};
-  (dL&&dL.al||[]).forEach(a=>put(a.n,"dL",a.cal));(dM&&dM.al||[]).forEach(a=>put(a.n,"dM",a.cal));
+const AV_MN={diag:"Diagnóstico",t1:"Examen 1.er trim.",t2:"Examen 2.º trim.",t3:"Examen 3.er trim."};
+function avDatos(g,I){const D=(I&&I.dgr)||[],M={};const put=(n,k,v)=>{if(v==null)return;const key=avKey(n);const o=M[key]||(M[key]={n,v:{}});o.v[k]=v};
+  const moms=[];D.forEach(x=>{const m=x.m||"diag";if(!moms.includes(m))moms.push(m);(x.al||[]).forEach(a=>put(a.n,"e_"+m+(x.c==="len"?"L":"M"),a.cal))});
+  moms.sort((a,b)=>["diag","t1","t2","t3"].indexOf(a)-["diag","t1","t2","t3"].indexOf(b));
   const evs=[];AV_EV.forEach(([ev,t])=>{let C=null;try{C=admCalif(g,ev)}catch(e){}if(C&&C.hay){evs.push([ev,t]);C.rows.forEach(r=>{if(!r.v)return;put(r.n,ev+"L",r.v[0]);put(r.n,ev+"S",r.v[1]);put(r.n,ev+"P",r.v[4])})}});
-  return {al:Object.values(M).sort((a,b)=>sinAc(a.n).localeCompare(sinAc(b.n))),evs,hayD:!!(dL||dM),D}}
+  return {al:Object.values(M).sort((a,b)=>sinAc(a.n).localeCompare(sinAc(b.n))),evs,moms,hayD:moms.length>0,D}}
 function avProm(al,k){const v=al.map(a=>a.v[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length*10)/10:null}
 function avHTML(g,I){return avanceHTML(g,I)}
 function avanceHTML(g,I){const X=avDatos(g,I),al=X.al;
-  if(!X.hayD&&!X.evs.length)return `<section class="card"><h2>Diagnóstico inicial y avance</h2><p class="muted">Todavía no llegan resultados. El maestro los sube en su Aula en <b>Planear y evaluar › Concentrados de evaluaciones</b> (diagnóstico y trimestres) y se mandan solos. Los trimestres también se pueden subir desde Dirección en Más › Administrativo › Cargar de Control Escolar.</p></section>`;
-  const cols=[];if(X.hayD)cols.push(["dL","Diagnóstico · Lenguajes"],["dM","Diagnóstico · Matemáticas"]);X.evs.forEach(([ev,t])=>cols.push([ev+"L",t+" · Lenguajes"],[ev+"S",t+" · Saberes"]));
-  const cls=v=>v==null?"":v<6?"bad":v<8?"warn":"ok";
-  const lin=(k1,k2)=>{const a=avProm(al,k1),b=avProm(al,k2);if(a==null||b==null)return "";const d=Math.round((b-a)*10)/10;return `<span class="pill ${d>0?"ok":d<0?"bad":""}">${d>0?"▲ +":d<0?"▼ ":"= "}${d}</span>`};
-  const serie=(lab,kD,kT)=>{const pts=[[X.hayD?"Diagnóstico":null,kD]].concat(X.evs.map(([ev,t])=>[t,ev+kT])).filter(x=>x[0]);
-    return `<div class="item" style="display:block"><b>${lab}</b><div class="row wrap" style="gap:6px;margin-top:6px;align-items:center">${pts.map(([t,k],i)=>{const v=avProm(al,k);return `${i?`<span>→</span>`:""}<span class="pill ${cls(v)}" title="${esc(t)}">${esc(t)}: <b>${v??"—"}</b></span>`}).join("")}${pts.length>1?lin(pts[0][1],pts[pts.length-1][1]):""}</div></div>`};
-  const mov=a=>{const ini=a.v.dL!=null||a.v.dM!=null?avg([a.v.dL,a.v.dM]):null,ult=X.evs.length?a.v[X.evs[X.evs.length-1][0]+"P"]:null;if(ini==null||ult==null)return "";const d=Math.round((ult-ini)*10)/10;return `<span class="pill ${d>0?"ok":d<0?"bad":""}">${d>0?"+":""}${d}</span>`};
-  const avg=L=>{const v=L.filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
-  const bajan=al.filter(a=>{const m=mov(a);return /bad/.test(m)}).map(a=>a.n),suben=al.filter(a=>/ok/.test(mov(a))).map(a=>a.n);
-  return `<section class="card"><h2>Diagnóstico inicial y avance del grupo</h2><p class="small muted">Del examen diagnóstico a cada evaluación trimestral. Diagnóstico: aciertos en escala de 10; trimestres: calificación oficial.</p>
-   <div class="list">${serie("📘 Lenguajes","dL","L")}${serie("🔬 Matemáticas / Saberes y P. C.","dM","S")}</div>
-   ${X.evs.length&&X.hayD?`<p class="small" style="margin-top:8px">${suben.length?`<b>Mejoraron:</b> ${esc(suben.map(titulo).join(", "))}. `:""}${bajan.length?`<b>Bajaron (atender):</b> ${esc(bajan.map(titulo).join(", "))}.`:""}</p>`:""}
-   ${!X.evs.length?`<p class="small muted" style="margin-top:8px">Cuando se cargue el 1.er trimestre aparecerá aquí la comparación con el diagnóstico.</p>`:""}</section>
-  <section class="card"><h2>Por alumno</h2><div style="overflow:auto"><table class="tf"><tr><th>Alumno</th>${cols.map(([,t])=>`<th>${esc(t)}</th>`).join("")}${X.evs.length&&X.hayD?"<th>Cambio</th>":""}</tr>
-   ${al.map(a=>`<tr><td>${esc(titulo(a.n))}</td>${cols.map(([k])=>`<td class="c ${cls(a.v[k])}"><b>${a.v[k]??"—"}</b></td>`).join("")}${X.evs.length&&X.hayD?`<td class="c">${mov(a)}</td>`:""}</tr>`).join("")}
-   <tr><td><b>Promedio del grupo</b></td>${cols.map(([k])=>`<td class="c"><b>${avProm(al,k)??"—"}</b></td>`).join("")}${X.evs.length&&X.hayD?"<td></td>":""}</tr></table></div></section>
+  if(!X.hayD&&!X.evs.length)return `<section class="card"><h2>Diagnóstico inicial y avance</h2><p class="muted">Todavía no llegan resultados. El maestro los sube en su Aula en <b>Planear y evaluar › Concentrados de evaluaciones</b> (diagnóstico y exámenes trimestrales de la zona) y se mandan solos. Las calificaciones oficiales también se pueden subir en Más › Administrativo › Cargar de Control Escolar.</p></section>`;
+  const cls=v=>v==null?"":v<6?"bad":v<8?"warn":"ok",avg=L=>{const v=L.filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
+  const cols=[];X.moms.forEach(m=>cols.push(["e_"+m+"L",AV_MN[m]+" · Leng."],["e_"+m+"M",AV_MN[m]+" · Mat."]));X.evs.forEach(([ev,t])=>cols.push([ev+"P",t+" · Prom. oficial"]));
+  const dif=(k1,k2)=>{const a=avProm(al,k1),b=avProm(al,k2);if(a==null||b==null)return "";const d=Math.round((b-a)*10)/10;return `<span class="pill ${d>0?"ok":d<0?"bad":""}">${d>0?"▲ +":d<0?"▼ ":"= "}${d}</span>`};
+  const serie=(lab,suf)=>{const pts=X.moms.map(m=>[AV_MN[m],"e_"+m+suf]).filter(([,k])=>avProm(al,k)!=null);if(!pts.length)return "";
+    return `<div class="item" style="display:block"><b>${lab}</b><div class="row wrap" style="gap:6px;margin-top:6px;align-items:center">${pts.map(([t,k],i)=>{const v=avProm(al,k);return `${i?"<span>→</span>":""}<span class="pill ${cls(v)}">${esc(t)}: <b>${v}</b></span>`}).join("")}${pts.length>1?dif(pts[0][1],pts[pts.length-1][1]):""}</div></div>`};
+  const ofi=X.evs.length?`<div class="item" style="display:block"><b>📋 Calificación oficial (promedio)</b><div class="row wrap" style="gap:6px;margin-top:6px">${X.evs.map(([ev,t],i)=>{const v=avProm(al,ev+"P");return `${i?"<span>→</span>":""}<span class="pill ${cls(v)}">${esc(t)}: <b>${v??"—"}</b></span>`}).join("")}</div></div>`:"";
+  const ini=a=>avg([a.v.e_diagL,a.v.e_diagM]),ultM=X.moms.filter(m=>m!=="diag").pop(),fin=a=>ultM?avg([a.v["e_"+ultM+"L"],a.v["e_"+ultM+"M"]]):null;
+  const mov=a=>{const i=ini(a),f=fin(a);if(i==null||f==null)return null;return Math.round((f-i)*10)/10};
+  const hayMov=X.moms.includes("diag")&&!!ultM,suben=hayMov?al.filter(a=>mov(a)>0).map(a=>a.n):[],bajan=hayMov?al.filter(a=>mov(a)<0).map(a=>a.n):[];
+  return `<section class="card"><h2>Diagnóstico inicial y avance del grupo</h2><p class="small muted">Exámenes de la zona por reactivo (aciertos en escala de 10): del diagnóstico a cada trimestre.${X.evs.length?" Abajo, la calificación oficial.":""}</p>
+   <div class="list">${serie("📘 Lenguajes","L")}${serie("🔬 Matemáticas / Saberes y P. C.","M")}${ofi}</div>
+   ${hayMov?`<p class="small" style="margin-top:8px">${suben.length?`<b>Mejoraron (${suben.length}):</b> ${esc(suben.map(titulo).join(", "))}. `:""}${bajan.length?`<b>Bajaron, atender (${bajan.length}):</b> ${esc(bajan.map(titulo).join(", "))}.`:""}</p>`:`<p class="small muted" style="margin-top:8px">Cuando estén el diagnóstico y el examen del trimestre aparecerá la comparación por alumno.</p>`}</section>
+  <section class="card"><h2>Por alumno</h2><div style="overflow:auto"><table class="tf"><tr><th>Alumno</th>${cols.map(([,t])=>`<th>${esc(t)}</th>`).join("")}${hayMov?"<th>Cambio</th>":""}</tr>
+   ${al.map(a=>{const m=mov(a);return `<tr><td>${esc(titulo(a.n))}</td>${cols.map(([k])=>`<td class="c ${cls(a.v[k])}"><b>${a.v[k]??"—"}</b></td>`).join("")}${hayMov?`<td class="c">${m==null?"—":`<span class="pill ${m>0?"ok":m<0?"bad":""}">${m>0?"+":""}${m}</span>`}</td>`:""}</tr>`}).join("")}
+   <tr><td><b>Promedio del grupo</b></td>${cols.map(([k])=>`<td class="c"><b>${avProm(al,k)??"—"}</b></td>`).join("")}${hayMov?"<td></td>":""}</tr></table></div></section>
   ${dgrHTML(I)}`}
 
 /* ===== Administrativo: listas y calificaciones por grupo ===== */
