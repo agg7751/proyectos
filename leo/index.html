@@ -213,6 +213,7 @@ body.ap-vis .texto.regla .ren.act{background:#3a3300}
   <a class="marca" href="#/">📖 Leo y escribo <small>· Método Doble Vía</small></a>
   <span class="reloj" id="reloj" hidden></span>
   <a class="tb" id="bModo" href="#/quien" title="Cambiar a quién vas a enseñar"></a>
+  <button class="tb" id="bInst" title="Instalar el curso en este equipo" style="background:#D35400">📲 Instalar</button>
   <button class="tb" id="bNotas" title="Mostrar u ocultar las notas para el maestro">👩‍🏫 Notas</button>
   <button class="tb" id="bMenos" title="Letra más chica">A−</button>
   <button class="tb" id="bMas" title="Letra más grande">A+</button>
@@ -383,9 +384,11 @@ function inicio(){
       .map(([h,i,t,p])=>`<a class="card" href="#/${h}"><span class="ic">${i}</span><h3>${t}</h3><p>${p}</p></a>`).join("")}
     <a class="card" href="#/imprimir"><span class="ic">🖨️</span><h3>Fichas para imprimir</h3><p>El cuadernillo completo y las fichas de cada versión: regular, jóvenes y adultos, y cada necesidad.</p></a>
     <a class="card" href="#/reiniciar"><span class="ic">🔄</span><h3>Reiniciar</h3><p>Empezar el curso desde la lección 1, borrar el registro o volver a elegir a quién enseñas.</p></a>
+    <a class="card" href="#" id="bInst2"><span class="ic">📲</span><h3>Instalar el curso</h3><p>Queda como app en tu celular, tablet o computadora y funciona sin internet.</p></a>
     <a class="card" href="#" id="bDesc"><span class="ic">⬇️</span><h3>Descargar el curso</h3><p>Guárdalo en tu computadora para usarlo sin internet con el proyector.</p></a>
   </div>`;
   $("#bDesc").onclick=e=>{e.preventDefault();descarga()};
+  $("#bInst2").onclick=e=>{e.preventDefault();instala()};
 }
 async function descarga(){try{const r=await fetch(location.pathname,{cache:"no-store"});const b=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Leo y escribo - Metodo Doble Via.html";document.body.appendChild(a);a.click();a.remove()}catch(e){alert("Para descargarlo necesitas internet la primera vez. También puedes instalarlo: en Chrome, menú ⋮ › Instalar app.")}}
 /* ---------- guía ---------- */
@@ -893,6 +896,24 @@ function vApoyos(){
   <ul><li>Si después de dos evaluaciones sigue en rojo, platícalo con la familia y con USAER.</li>
   <li>Registra lo que funcionó con cada alumno para compartirlo en la reunión con USAER.</li></ul>
   <p><a class="bt na" href="#/quien">Elegir a quién voy a enseñar</a></p></div>`}
+/* ---------- instalar ---------- */
+let PROMPT=null;
+const instalada=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();PROMPT=e});
+addEventListener("appinstalled",()=>{PROMPT=null;$("#bInst").hidden=true;alert("✓ Listo: el curso quedó instalado. Ábrelo desde el ícono «Leo y escribo».")});
+async function instala(){
+  if(instalada())return alert("El curso ya está instalado en este equipo.");
+  if(PROMPT){PROMPT.prompt();const r=await PROMPT.userChoice;PROMPT=null;return}
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&"ontouchend" in document),and=/Android/i.test(ua);
+  const d=document.createElement("div");d.id="aviso";
+  d.innerHTML=`<div style="font-size:1.05rem;font-weight:400;max-width:520px;text-align:left"><h2 style="margin-bottom:10px">📲 Instalar el curso</h2>
+   ${ios?`<ol><li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón <b>Compartir</b> (cuadro con flecha ⬆️).</li><li>Elige <b>«Agregar a pantalla de inicio»</b> y toca <b>Agregar</b>.</li></ol>`
+   :and?`<ol><li>Abre esta página en <b>Chrome</b>.</li><li>Toca el menú <b>⋮</b> (arriba a la derecha).</li><li>Elige <b>«Instalar app»</b> o <b>«Agregar a la pantalla principal»</b>.</li></ol>`
+   :`<ol><li>Abre esta página en <b>Chrome</b> o <b>Edge</b>.</li><li>En la barra de dirección toca el ícono de <b>instalar</b> (una pantalla con flecha), o abre el menú <b>⋮</b> y elige <b>«Instalar Leo y escribo»</b>.</li></ol>
+   <p class="mu">Si tu computadora es muy vieja y no aparece la opción, usa «Descargar el curso» en el inicio.</p>`}
+   <p>Después ábrelo desde el ícono <b>«Leo y escribo»</b>. Funciona sin internet.</p><p style="text-align:right"><button class="bt" id="bCiA">Entendido</button></p></div>`;
+  document.body.appendChild(d);d.onclick=e=>{if(e.target==d||e.target.id=="bCiA")d.remove()}}
+$("#bInst").onclick=instala;if(instalada())$("#bInst").hidden=true;
 if(S.sinAyuda)$("#ayuda").hidden=true;$("#bAyX").onclick=()=>{$("#ayuda").hidden=true;S.sinAyuda=true;guarda()};
 aplica();
 ruta();
