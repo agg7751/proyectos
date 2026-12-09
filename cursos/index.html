@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cursos para tablets</title>
 <meta name="theme-color" content="#14213D">
-<link rel="icon" href="../icono-192.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#F4F1EA;--fg:#14213D;--muted:#55607A;--card:#FFFFFF;--line:#DCD6C8;--gold:#C69A4A;--ink:#0B1A2E;--conv:#2E7D6B;--apr:#1F4E8C;
 --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -36,6 +37,12 @@ summary{cursor:pointer;font-weight:700;padding:14px 0}
 details ol{margin:0 0 16px;padding-left:1.2em;color:var(--muted)}
 details li{margin-bottom:6px}
 footer{color:var(--muted);font-size:.85rem;padding:0 0 32px}
+.todo{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:18px 20px;margin-bottom:20px;display:flex;flex-direction:column;gap:10px}
+.todo h2{margin:0;font-size:1.15rem}.todo p{margin:0;color:var(--muted)}
+.inst{border:0;border-radius:12px;background:var(--gold);color:#14213D;font:inherit;font-weight:800;font-size:1.1rem;padding:16px;cursor:pointer}
+.inst[disabled]{opacity:.6;cursor:default}
+.estado{font-weight:700}.ok{color:#17845A}
+@media (prefers-color-scheme:dark){.ok{color:#6FCFB4}}
 </style>
 </head>
 <body>
@@ -46,6 +53,12 @@ footer{color:var(--muted);font-size:.85rem;padding:0 0 32px}
   <div class="raya"></div>
 </div></header>
 <main class="wrap">
+  <section class="todo" id="todo">
+    <h2>📲 Los 6 cursos en esta tablet, con un toque</h2>
+    <p>Instala una sola app con <b>Convivir</b> y <b>Aprende</b> de 1°, 2° y 3°. Quedan guardados y funcionan sin internet.</p>
+    <button class="inst" id="bInst" type="button">Instalar los 6 cursos</button>
+    <p class="estado" id="est">Preparando los cursos…</p>
+  </section>
   <div class="grid">
     <article class="card conv">
       <span class="para">Tutoría · una sesión por semana</span>
@@ -72,5 +85,28 @@ footer{color:var(--muted);font-size:.85rem;padding:0 0 32px}
   </details>
 </main>
 <footer class="wrap">Uso educativo. Los equipos se identifican por número; no se guardan nombres de alumnos.</footer>
+<script>
+let pedido = null;
+const b = document.getElementById("bInst"), est = document.getElementById("est");
+const instalada = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function pinta(n){
+  if (instalada()) { document.getElementById("todo").querySelector("h2").textContent = "Cursos SN1"; b.hidden = true; }
+  if (n != null) est.innerHTML = n >= 6 ? '<span class="ok">✓ Los 6 cursos ya están guardados en este equipo: funcionan sin internet.</span>' : "Guardando cursos para usarlos sin internet… (" + n + " de 6)";
+}
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido = e; b.disabled = false; });
+window.addEventListener("appinstalled", () => { pedido = null; b.textContent = "✓ Instalado: búscalo como «Cursos SN1»"; b.disabled = true; });
+b.addEventListener("click", async () => {
+  if (pedido) { pedido.prompt(); try { await pedido.userChoice; } catch (e) {} pedido = null; return; }
+  alert(ios ? "En el iPad: toca Compartir y luego «Agregar a pantalla de inicio»." : "Abre esta página en Chrome. Si no aparece la ventana de instalar, toca ⋮ y elige «Instalar app» o «Agregar a la pantalla principal».");
+});
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.listos != null) pinta(e.data.listos); });
+  const pregunta = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage("listos?"));
+  pregunta(); setTimeout(pregunta, 4000); setTimeout(pregunta, 12000);
+} else est.textContent = "";
+pinta(null);
+</script>
 </body>
 </html>
