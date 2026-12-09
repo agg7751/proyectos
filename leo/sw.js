@@ -1,5 +1,5 @@
 // Sin conexión: con internet baja la versión más nueva; sin internet usa la guardada.
-const CACHE = "leo-v2";
+const CACHE = "leo-v3";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icono-192.png", "icono-512.png", "apple-touch-icon.png", "Leo-y-escribo-Metodo-Doble-Via.pdf"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf("leo-") === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
