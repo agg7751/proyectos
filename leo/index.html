@@ -165,6 +165,9 @@ body.ap-vis .texto.regla .ren.act{background:#3a3300}
 .letras{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.letras button{width:calc(64px*var(--esc));height:calc(80px*var(--esc));border:3px dashed var(--az2);border-radius:12px;background:var(--sf);font-family:var(--fl);font-size:calc(2.4rem*var(--esc));font-weight:700}
 .letras button.si{border-style:solid;border-color:var(--ok);background:var(--ok-t)}
 .reto{font-weight:700;color:var(--na)}
+.senas{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;align-items:flex-end}.senas figure{margin:0;text-align:center}.senas img{width:calc(78px*var(--esc));height:auto;border-radius:10px;background:#fff;border:1px solid var(--li)}
+.senas figcaption{font-family:var(--fl);font-weight:700;font-size:1rem}.senas.chica img{width:56px}
+.cred{font-size:.75rem;color:var(--mu)}
 @media (max-width:640px){.cab{grid-template-columns:1fr}.letra{justify-self:start}.marca small{display:none}}
 @media print{
   body>*:not(#imp){display:none!important}
@@ -272,7 +275,7 @@ const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const NEC={
  dis:{t:"Dislexia o dificultad de aprendizaje",i:"🔤",aj:["Letra más grande y más espacio entre letras","Palabras y modelo en sílabas a color","Trazo multisensorial: dice el sonido mientras traza","Repetir cada ficha 2 veces antes de avanzar","La velocidad se compara con su propio avance"]},
  int:{t:"Discapacidad intelectual",i:"🧩",aj:["Fichas cortas: 5 palabras, 2 de dictado y texto breve","Repaso que incluye la lección del día","Avanza solo cuando domina (semáforo verde)","Palabras útiles para su vida diaria","Preguntas con opciones de respuesta para tocar o encerrar"]},
- aud:{t:"Discapacidad auditiva",i:"🧏",aj:["«Veo y descubro» con dibujos en lugar de «Escucho»","Dictado visual: ve la palabra 3 segundos y la escribe","Seña dactilológica (LSM) y lectura de labios","Todas las instrucciones por escrito o con señas"]},
+ aud:{t:"Discapacidad auditiva",i:"🧏",aj:["«Veo y descubro» con dibujos en lugar de «Escucho»","Dictado visual: ve la palabra 3 segundos y la escribe","Seña de cada letra en Lengua de Señas Mexicana en pantalla y en las fichas","Deletreo en señas de las palabras del dictado","Todas las instrucciones por escrito o con señas"]},
  vis:{t:"Baja visión",i:"👁️",aj:["Letra muy grande y alto contraste (amarillo sobre negro)","Todo lo que toca se lee en voz alta","Trazo con letras en relieve además de la pantalla","Sentarlo cerca de la pantalla"]},
  tea:{t:"Autismo (TEA)",i:"🧠",aj:["Agenda visual: muestra qué toca ahora y qué sigue","Pantalla tranquila, sin animaciones","Instrucciones cortas y concretas","Preguntas literales y temas de su interés"]},
  tdah:{t:"TDAH",i:"⚡",aj:["Trabajo en bloques de 5 con logros inmediatos (⭐)","Reloj visible en cada paso","Pausas activas con movimiento","Agenda visual de qué sigue"]}};
@@ -300,11 +303,17 @@ function ev(n){const V0=ev0(n);if(!V0)return V0;const V=JSON.parse(JSON.stringif
   if(nec()=="int"){V.secs.forEach(s=>{if(s.items)s.items=s.items.slice(0,5)});V.dicte=V.dicte.slice(0,3);const t=V.secs.find(s=>s.texto);if(t)t.texto=corta(t.texto)}
   return V}
 const ICO={r:"⚡",1:"👂",2:"✏️",3:"🔤",4:"📖",5:"✍️",6:"📚"};
+const LETL={16:"c",17:"bv",24:"g",25:"r",27:"h",28:"c",29:"q",30:"g",31:"g",32:"kwx",33:"l",34:"r",20:"ñ",21:"ll",23:"ch",25:"rr"};
+function letrasLec(L){if(LETL[L.n])return [...LETL[L.n]];const m=(L.titulo||"").match(/^La ([a-zñ])$/i);return m?[m[1].toLowerCase()]:[]}
+const limpia=w=>w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"");
+function senas(w,chica){const t=w.toLowerCase().includes("ñ");const ls=limpia(w.replace(/ñ/gi,"n")).split("");if(!ls.length)return "";
+  return `<div class="senas${chica?" chica":""}">${ls.map(c=>`<figure><img src="lsm/${c}.png" alt="Seña ${c}"><figcaption>${c}</figcaption></figure>`).join("")}</div>${/ch|ll|rr/.test(w.toLowerCase())||t?'<div class="cred" style="text-align:center">En LSM, CH, LL, RR y Ñ llevan movimiento: muéstrelo con la mano.</div>':""}`}
+const CRED='<div class="cred">Señas: «Abecedario en Lengua de Señas Mexicana», SEP · @prende.mx</div>';
 function opciones(C,L,cb){if(!L.opc)return;const o=L.opc.map((x,j)=>({x,ok:j==0})).sort(()=>Math.random()-.5);
   C.insertAdjacentHTML("beforeend",`<div class="opcs">${o.map((z,j)=>`<button data-o="${j}">${esc(z.x)}</button>`).join("")}</div>`);
   C.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const z=o[+b.dataset.o];b.classList.add(z.ok?"bien":"mal");if(z.ok){di("¡Muy bien!");cb&&cb(true)}else di("Inténtalo otra vez")})}
 function aviso(t,fn){if(nec()!="tea")return fn();const d=document.createElement("div");d.id="aviso";d.innerHTML=`<div>Ahora vamos a:<br>${t}</div>`;document.body.appendChild(d);setTimeout(()=>{d.remove();fn()},1800)}
-function flash(w){const d=document.createElement("div");d.id="flash";const em=D.emo[w.toLowerCase()]||"";d.innerHTML=`<div style="text-align:center">${em?`<div>${em}</div>`:""}${silHTML(w)}</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
+function flash(w){const d=document.createElement("div");d.id="flash";const em=D.emo[w.toLowerCase()]||"";d.innerHTML=`<div style="text-align:center">${em?`<div>${em}</div>`:""}${silHTML(w)}${nec()=="aud"?`<div style="font-size:1rem">${senas(w)}</div>`:""}</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}
 /* notas extra según a quién se enseña */
 const EXTRA={
  dis:{t:"Repita la ficha 2 veces antes de avanzar.",r:"Repaso más largo: hasta 5 minutos.",1:"Exagere el movimiento de la boca al decir el sonido.",2:"Que trace diciendo el sonido en voz alta. También puede trazar en arena o sobre la mesa con el dedo.",3:"Que señale con el dedo cada sílaba antes de leerla.",4:"Primero en sílabas («Ver en sílabas») y después la palabra completa.",5:"Que cuente las sílabas con los dedos antes de escribir. Si todos los sonidos están, la ortografía se corrige después, sin castigar.",6:"La velocidad es solo referencia: compárela con su propio avance."},
@@ -448,6 +457,7 @@ function vLeccion(n,p){
    <div><span class="mu">Lección ${n} · Bloque ${BLOQ.find(b=>n>=b.a&&n<=b.b).n}</span><h1>${esc(L.titulo)}</h1>
    <div class="datos"><span>Palabra clave: <b>${esc(L.clave)}</b> ${bv(L.clave.replace("·",","))}</span><span>${L.tipo}: <b>${esc(L.sil)}</b></span></div></div>
    <div class="fila"><a class="bt mini cl" href="#/lecciones">☰ Lecciones</a><button class="bt mini cl" id="bImp">🖨️ Ficha</button></div></div>
+   ${nec()=="aud"&&letrasLec(L).length?`<div class="card" style="margin-bottom:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b>🧏 Seña de la letra:</b>${senas(letrasLec(L).join(""))}<span style="flex:1"></span>${CRED}</div>`:""}
    ${M().tipo!="regular"?`<div class="banner"><span>Adaptado para: <b>${modoTxt()}</b></span>${nec()=="tea"||nec()=="tdah"?'<span class="agenda" id="agenda"></span>':""}${nec()=="tea"?`<span class="pictos" id="pictos">${P.map(x=>`<span>${x.id==1&&nec()=="aud"?"👀":ICO[x.id]} ${esc(x.nom.replace(/^\d\. /,"").split(" ").slice(0,2).join(" "))}</span>`).join("")}</span>`:""}<span id="vuelta" class="agenda" hidden>🔁 Segunda vuelta</span>${nec()=="tdah"?'<span id="estr" class="agenda">⭐ 0</span>':""}<a href="#/quien">Cambiar</a></div>`:""}
    <nav class="pasos">${P.map((x,k)=>`<button class="paso${k==i?" on":""}" data-i="${k}">${x.nom} ${x.niv?NIV(x.niv):""}</button>`).join("")}</nav>
    <section class="esc" id="esc"></section>
@@ -482,9 +492,9 @@ function nota(t){return `<div class="nota"><b>Maestro:</b> ${t}</div>`}
 function pasoRepaso(E,L){
   const s3=L.secs.find(z=>z.k==3);const fuente=(L.repaso&&L.repaso.length?L.repaso:[]).concat(previas(L.n)).concat(nec()=="int"&&s3&&s3.items?s3.items:[]);const lista=[...new Set(fuente)].sort(()=>Math.random()-.5).slice(0,12);let k=0;
   E.innerHTML=`<h2>Repaso relámpago</h2>${nota("Muestra cada tarjeta rápido y en desorden: «¿Cómo suena?». Primero en coro; después, 3 o 4 niños solos. Toca la tarjeta para pasar a la siguiente.")}
-   <div class="foco"><div class="grande" id="g"></div><div class="mu" id="c"></div>
+   <div class="foco"><div class="grande" id="g"></div>${nec()=="aud"?'<div id="gsn"></div>':""}<div class="mu" id="c"></div>
    <div class="fila"><button class="bt cl" id="b1">← Anterior</button><button class="bt" id="b2">Siguiente →</button><button class="bt cl" id="b3">🔀 Revolver</button></div></div>`;
-  const m=()=>{$("#g").textContent=lista[k];$("#c").textContent=`${k+1} de ${lista.length}`;voz2(lista[k])};
+  const m=()=>{$("#g").textContent=lista[k];$("#c").textContent=`${k+1} de ${lista.length}`;voz2(lista[k]);const s=$("#gsn");if(s)s.innerHTML=senas(lista[k])};
   $("#g").onclick=$("#b2").onclick=()=>{k=(k+1)%lista.length;m()};$("#b1").onclick=()=>{k=(k-1+lista.length)%lista.length;m()};
   $("#b3").onclick=()=>{lista.sort(()=>Math.random()-.5);k=0;m()};m()}
 const voz2=t=>{if(nec()=="vis")di(t)};
@@ -513,13 +523,13 @@ function pasoVeo(E,L,W,sil,obj){
   E.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{const d=b.parentNode.querySelector(".pal"),w=d.dataset.w;
     if(sil){const s=silabas(w);d.innerHTML=`${silHTML(w)}<div class="dots" style="justify-content:center;margin-top:6px">${s.map(()=>"<i></i>").join("")}</div><div class="mu" style="font-size:1rem">${s.length} sílabas</div>`}
     else{const o=obj.length,ok=nz(w).startsWith(nz(obj));d.innerHTML=ok?`<mark>${esc(w.slice(0,o))}</mark>${esc(w.slice(o))}`:esc(w);d.insertAdjacentHTML("beforeend",`<div style="font-size:1rem;font-family:var(--fu)" class="${ok?"":"mu"}">${ok?"✓ Sí empieza":"No empieza así"}</div>`)}
-    b.remove()})}
+    d.insertAdjacentHTML("beforeend",senas(w,true));b.remove()})}
 /* 2. Trazo */
 function pasoTrazo(E,L,s){
   const g=[...new Set((s.trazo||"").split(/\s+/).filter(Boolean))];let k=0;
   E.innerHTML=`<h2>2. Trazo ${NIV(1)}</h2>${nota(`Presente la letra y diga su sonido, no su nombre. Trace grande diciendo el sonido; los alumnos trazan en el aire y luego un niño pasa a trazar aquí con el dedo o el ratón.`)}
    <div class="fila" id="gs">${g.map((x,j)=>`<button class="bt mini ${j?"cl":""}" data-g="${j}" style="font-family:var(--fl);font-size:1.3rem">${esc(x)}</button>`).join("")}<span style="flex:1"></span>${bv(g[0],"Sonido")}<button class="bt mini cl" id="bBorra">🧽 Borrar</button></div>
-   <div class="lienzo" id="lz"><canvas id="cg"></canvas><canvas id="cp"></canvas></div>`;
+   <div class="lienzo" id="lz"><canvas id="cg"></canvas><canvas id="cp"></canvas></div>${nec()=="aud"?`<div><b>🧏 En señas:</b> <span id="sg">${senas(g[0]||"")}</span></div>`:""}`;
   const lz=$("#lz"),cg=$("#cg"),cp=$("#cp");let strokes=[],cur=null;
   const tam=()=>{const r=lz.getBoundingClientRect(),d=devicePixelRatio||1;[cg,cp].forEach(c=>{c.width=r.width*d;c.height=r.height*d;c.getContext("2d").setTransform(d,0,0,d,0,0)});guia();dib()};
   const guia=()=>{const r=lz.getBoundingClientRect(),c=cg.getContext("2d");c.clearRect(0,0,r.width,r.height);const t=g[k]||"";let f=r.height*.62;c.font=`700 ${f}px Andika, "Century Gothic", sans-serif`;
@@ -531,7 +541,7 @@ function pasoTrazo(E,L,s){
   cp.onpointerdown=e=>{cp.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur);dib()};
   cp.onpointermove=e=>{if(cur){cur.push(pt(e));dib()}};cp.onpointerup=cp.onpointercancel=()=>cur=null;
   $("#bBorra").onclick=()=>{strokes=[];dib()};
-  E.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{k=+b.dataset.g;E.querySelectorAll("[data-g]").forEach(x=>x.classList.toggle("cl",x!=b));const v=E.querySelector("#gs [data-di]");if(v)v.dataset.di=g[k];strokes=[];guia();dib()});
+  E.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{k=+b.dataset.g;E.querySelectorAll("[data-g]").forEach(x=>x.classList.toggle("cl",x!=b));const v=E.querySelector("#gs [data-di]");if(v)v.dataset.di=g[k];const sg=$("#sg");if(sg)sg.innerHTML=senas(g[k]);strokes=[];guia();dib()});
   (document.fonts?document.fonts.ready:Promise.resolve()).then(tam);new ResizeObserver(()=>tam()).observe(lz)}
 /* 3 y 4. Leo sílabas / palabras */
 function pasoLeo(E,L,s){
@@ -587,6 +597,7 @@ function pasoDictado(E,L){
    <div id="fb" class="cont"></div>
    <div class="fila"><button class="bt cl" id="bA" ${k?"":"disabled"}>← Anterior</button><button class="bt" id="bS" ${k<W.length-1?"":"disabled"}>Siguiente palabra →</button></div>`;
    if($("#bDi"))$("#bDi").onclick=()=>{di(w,.7);setTimeout(()=>di(w,.7),1600)};
+   if(nec()=="aud"){$("#bVe").insertAdjacentHTML("afterend",`<button class="bt cl" id="bSe">✋ Deletrear en señas</button>`);$("#bSe").onclick=()=>{$("#cj").innerHTML=`<div style="flex-basis:100%">${senas(w)}</div>`}}
    if($("#bVe"))$("#bVe").onclick=()=>{const em=D.emo[w.toLowerCase()]||"";$("#cj").innerHTML=(em?`<span style="border:0">${em}</span>`:"")+s.map((x,j)=>`<span class="s${j%2}">${esc(x)}</span>`).join("");setTimeout(()=>{$("#cj").innerHTML=s.map(()=>"<span></span>").join("")},3000)};
    $("#bDed").onclick=()=>{$("#cj").innerHTML=s.map(()=>"<span></span>").join("")};
    $("#bMod").onclick=()=>{$("#cj").innerHTML=s.map((x,j)=>`<span class="s${j%2}">${esc(x)}</span>`).join("");app.querySelectorAll(".letras button").forEach(b=>{b.textContent=b.dataset.l;b.classList.add("si")})};
@@ -647,6 +658,7 @@ function fichaHTML(L){
   let h=`<div class="hoja"><h1>Lección ${L.n} · ${esc(L.titulo)}</h1>
   <div class="cab2"><span>Nombre: ______________________________</span><span>Fecha: ____________</span><span>Palabra clave: <b>${esc(L.clave)}</b></span></div>`;
   if(m=="tea")h+=`<div class="pic" style="margin-top:6px"><b>Hoy hago:</b>${["👂 Escucho","✏️ Trazo","🔤 Sílabas","📖 Palabras","✍️ Escribo","📚 Leo"].map(x=>`<span>☐ ${x}</span>`).join("")}</div>`;
+  if(m=="aud"&&letrasLec(L).length)h+=`<div style="display:flex;gap:10px;align-items:center;margin-top:4px"><b style="font-family:var(--fu);font-size:10pt">Seña de la letra:</b>${letrasLec(L).map(c=>`<img src="lsm/${c=="ñ"?"n":c}.png" style="height:22mm">`).join("")}<b style="font-family:var(--fu);font-size:10pt;margin-left:10px">Palabra clave en señas:</b>${limpia((L.clave||"").replace(/ñ/g,"n")).split("").slice(0,8).map(c=>`<img src="lsm/${c}.png" style="height:13mm">`).join("")}</div>`;
   if(m=="aud")h+=`<h3>1. Veo y descubro ★☆☆</h3><div>${(L.escucho||[]).map((w,k)=>`<span class="cel" style="font-size:10pt;min-width:14%"><span class="em">${D.emo[w.toLowerCase()]||"🖼️"}</span>${L.escModo=="sil"?"Sílabas: ___":"¿Empieza con «"+esc(L.escObj)+"»? ◯"}</span>`).join("")}</div>`;
   else h+=`<h3>1. Escucho ${L.escModo=="sil"?"y aplaudo":"y coloreo"} ★☆☆</h3><div>${(L.escucho||[]).map((w,k)=>`<span class="cel" style="font-size:${nec()=="vis"?20:13}pt;min-width:${nec()=="vis"?30:14}%">${k+1} ◯</span>`).join("")}</div>
     <p class="nm">Maestro: ${L.escModo=="sil"?"los alumnos aplauden las sílabas y escriben cuántas tiene":"si empieza con «"+esc(L.escObj)+"», colorean"}. Palabras: ${esc((L.escucho||[]).join(", "))}.</p>`;
@@ -662,7 +674,7 @@ function fichaHTML(L){
   h+=`<h3>6. Leo y comprendo ★★★</h3><div class="tx">${txtP(t,m=="dis")}</div><p style="font-size:11pt;margin:3px 0">Lo leí: 1.ª vez ☐ &nbsp; 2.ª vez ☐ &nbsp; 3.ª vez ☐</p>`;
   if(L.pregunta)h+=`<p class="op"><b>${esc(L.pregunta)}</b>${L.opc?`<br>Encierra la respuesta: ${L.opc.slice().sort().map(x=>`&nbsp; ◯ ${esc(x)}`).join(" ")}`:""}</p>`;
   if(L.para)h+=`<p style="font-size:12pt">✉️ <b>Escribo para alguien:</b> ${esc(L.para)}</p><div class="rl"></div>`;
-  if(ex)h+=`<p class="nm">Ajuste: ${esc(ex)}</p>`;
+  if(ex)h+=`<p class="nm">Ajuste: ${esc(ex)}${m=="aud"?" · Señas: «Abecedario en Lengua de Señas Mexicana», SEP · @prende.mx":""}</p>`;
   return h+`</div>`}
 function evalHTML(V){
   const lv=V.secs.filter(s=>s.items),tx=V.secs.find(s=>s.texto);
@@ -753,8 +765,8 @@ function vTarjetas(){
   <div class="fila" style="margin:12px 0"><label>Hasta la lección <select id="h">${LEC.map(l=>`<option value="${l.n}"${l.n==hasta?" selected":""}>${l.n} · ${esc(l.titulo)}</option>`).join("")}</select></label>
   <button class="bt mini cl" id="bR">🔀 Revolver</button><label>Pasar solas cada <select id="au"><option value="0">no</option><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option></select></label>
   <button class="bt mini cl" id="bP">🖨️ Imprimir tarjetas</button></div>
-  <div class="tarj"><div class="grande" id="g"></div><div class="fila"><button class="bt cl" id="b1">←</button><span class="mu" id="c"></span><button class="bt" id="b2">Siguiente →</button></div></div>`;
-  const m=()=>{$("#g").textContent=lista[k]||"";$("#c").textContent=`${k+1} de ${lista.length}`;voz2(lista[k])};
+  <div class="tarj"><div class="grande" id="g"></div>${nec()=="aud"?'<div id="tsn"></div>':""}<div class="fila"><button class="bt cl" id="b1">←</button><span class="mu" id="c"></span><button class="bt" id="b2">Siguiente →</button></div></div>`;
+  const m=()=>{$("#g").textContent=lista[k]||"";$("#c").textContent=`${k+1} de ${lista.length}`;voz2(lista[k]);const s=$("#tsn");if(s)s.innerHTML=senas(lista[k]||"")};
   const sig=()=>{k=(k+1)%lista.length;m()};
   $("#g").onclick=$("#b2").onclick=sig;$("#b1").onclick=()=>{k=(k-1+lista.length)%lista.length;m()};
   $("#h").onchange=()=>{hasta=+$("#h").value;arma();m()};$("#bR").onclick=()=>{lista.sort(()=>Math.random()-.5);k=0;m()};
