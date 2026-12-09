@@ -358,7 +358,7 @@ function relojPaso(min){RT0=Date.now();RTmin=min;const r=$("#reloj");r.hidden=!m
 /* ---------- rutas ---------- */
 function ruta(){hayVoz&&speechSynthesis.cancel();clearInterval(TI);relojPaso(0);
   const h=location.hash.replace(/^#\/?/,"").split("/");window.scrollTo(0,0);
-  if(!S.modo&&!h[0])return vQuien();
+  if(!ABRIO||(!S.modo&&!h[0])){ABRIO=true;if(h[0]!="quien")history.replaceState(null,"","#/quien");return vQuien()}
   const v={"":inicio,quien:vQuien,apoyos:vApoyos,imprimir:vImprimir,reiniciar:vReiniciar,guia:guia,lecciones:lecciones,l:vLeccion,e:vEval,diag:vDiag,tarjetas:vTarjetas,registro:vRegistro,casa:vCasa,porque:vPorque}[h[0]]||inicio;
   v(h[1],h[2])}
 addEventListener("hashchange",ruta);
@@ -839,6 +839,7 @@ function vPorque(){
   <li>SEP. Estándares nacionales de habilidad lectora.</li>
   <li>Seymour, P., Aro, M. y Erskine, J. (2003). Foundation literacy acquisition in European orthographies. British Journal of Psychology, 94.</li>
   <li>Therrien, W. (2004). Fluency and comprehension gains as a result of repeated reading. Remedial and Special Education, 25(4).</li></ul></div>`}
+let ABRIO=false;
 /* ---------- reiniciar ---------- */
 function vReiniciar(){
   app.innerHTML=`<div class="prosa"><h1>Reiniciar</h1><p class="mu">Elige qué quieres empezar de nuevo. Solo afecta a este equipo.</p></div>
@@ -871,7 +872,7 @@ function vQuien(){
    <button class="card op${m.tipo=="regular"&&S.modo?" on":""}" data-t="regular"><span class="ic">👥</span><h3>Alumnos regulares</h3><p>El método tal como está, para 1.° y 2.° de primaria.</p></button>
    <button class="card op${m.tipo=="apoyo"?" on":""}" data-t="apoyo"><span class="ic">🤝</span><h3>Alumnos con discapacidad o problemáticas (USAER)</h3><p>Eliges la necesidad y el curso hace los ajustes.</p></button>
    <button class="card op${m.tipo=="rezago"?" on":""}" data-t="rezago"><span class="ic">⏩</span><h3>Alumnos con rezago (extraedad)</h3><p>Eliges la edad y el curso cambia las lecturas y el ritmo.</p></button>
-  </div><div id="sub"></div>`;
+  </div>${S.modo?`<p><a class="bt na" href="#/" id="bSigue">▶ Seguir con: ${modoTxt()}</a></p>`:""}<div id="sub"></div>`;
   const sub=t=>{app.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t==t));const S2=$("#sub");
     if(t=="regular"){S.modo={tipo:"regular"};guarda();aplica();location.hash="#/";return}
     if(t=="apoyo")S2.innerHTML=`<h2 style="margin-top:10px">¿Qué necesidad tiene?</h2><p class="mu">Elige la principal. El maestro y USAER deciden qué apoyos necesita cada alumno; el curso solo los aplica.</p>
@@ -882,7 +883,7 @@ function vQuien(){
     S2.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{S.modo={tipo:"rezago",edad:b.dataset.e};guarda();aplica();location.hash="#/"});
     S2.scrollIntoView({behavior:"smooth",block:"start"})};
   app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>sub(b.dataset.t));
-  if(m.tipo!="regular")sub(m.tipo)}
+  }
 function vApoyos(){
   app.innerHTML=`<div class="prosa"><h1>Discapacidad y rezago</h1>
   <p>El método es el mismo para todos: letra y sonido en orden fijo, sin adivinar, leer y escribir el mismo día. Lo que cambia es el contenido, el ritmo y la forma de presentarlo. Elige el grupo en <a href="#/quien">«¿A quién vas a enseñar?»</a> y el curso aplica los ajustes solo.</p>
