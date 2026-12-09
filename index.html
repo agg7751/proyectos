@@ -16,6 +16,7 @@ function equipo(){let d="";try{d=((JSON.parse(LS.g("pd6-docs")||"{}").conexion)|
   const ua=navigator.userAgent,t=/iPhone|iPad/.test(ua)?"iPhone":/Android/.test(ua)?"Android":/Windows/.test(ua)?"PC Windows":/Mac/.test(ua)?"Mac":"Equipo";return [d,t]}
 const CURP=/^[A-Z][AEIOUX][A-Z]{2}\d{6}[HMX][A-Z]{5}[A-Z0-9]\d$/;
 document.getElementById("f").onsubmit=async e=>{e.preventDefault();const raw=document.getElementById("k").value.trim(),cl=raw.toUpperCase().replace(/[^A-Z0-9]/g,"");if(!cl)return;
+  if(/^CURSOS?$/.test(cl)){location.href="cursos/";return}
   if(CURP.test(cl)){location.href="padres/";return}
   if(/^\d{10}$/.test(cl)){location.href="padresbj/";return}
   E().textContent="Revisando tu clave…";const [dev,eq]=equipo();let r=null;
