@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leo y escribo · Método Doble Vía</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B4F72">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#F5F2EA;--sf:#FFFFFF;--sk:#EEE9DD;--ink:#1D2A36;--mu:#5B6773;--li:#DDD5C4;
+--az:#1B4F72;--az2:#2E86C1;--na:#D35400;--na-t:#FBE6D6;--ok:#1E8449;--ok-t:#DFF3E6;--am:#B7950B;--am-t:#FBF1CC;--ro:#C0392B;--ro-t:#F8DEDB;
+--fu:"Lexend","Segoe UI",system-ui,sans-serif;--fl:"Andika","Century Gothic","Segoe UI",sans-serif;--r:16px;--esc:1}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fu);font-size:17px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--az2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left))}
+.top{background:var(--az);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px #0002}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px;flex-wrap:wrap}
+.marca{font-weight:700;font-size:1.05rem;text-decoration:none;color:#fff;display:flex;gap:8px;align-items:center;margin-right:auto}
+.marca small{font-weight:400;opacity:.8}
+.tb{background:#ffffff1f;border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:.92rem;text-decoration:none;white-space:nowrap}
+.tb:hover{background:#ffffff33}
+main.wrap{padding-top:22px;padding-bottom:60px}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:clamp(1.6rem,4vw,2.4rem)}
+.mu{color:var(--mu)}
+.card{background:var(--sf);border:1px solid var(--li);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.hero{background:linear-gradient(135deg,var(--az),#154360);color:#fff;border-radius:22px;padding:28px;display:grid;gap:14px;margin-bottom:20px}
+.hero p{margin:0;color:#D6E4F0;max-width:65ch}
+.hero .doble{color:#F5B041}
+.bt{border:0;border-radius:12px;padding:12px 18px;font-weight:700;background:var(--az2);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.bt.na{background:var(--na)}.bt.cl{background:var(--sk);color:var(--ink)}.bt.ok{background:var(--ok)}.bt.bl{background:#fff;color:var(--az)}
+.bt.mini{padding:7px 12px;font-size:.9rem;border-radius:10px}
+.bt:disabled{opacity:.5;cursor:default}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.menu a{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:transform .12s}
+.menu a:hover{transform:translateY(-2px);border-color:var(--az2)}
+.menu .ic{font-size:2rem}.menu h3{font-size:1.1rem}.menu p{margin:0;font-size:.92rem;color:var(--mu)}
+.bloque{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bloque h2{font-size:1.2rem}
+.lecs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.lec{background:var(--sf);border:1px solid var(--li);border-radius:14px;padding:12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px;position:relative}
+.lec .le{font-family:var(--fl);font-size:2rem;font-weight:700;color:var(--az)}
+.lec .n{font-size:.8rem;color:var(--mu)}.lec .t{font-size:.9rem}
+.lec.ev{background:var(--na-t);border-color:#F0B27A}.lec.ev .le{color:var(--na);font-family:var(--fu);font-size:1.3rem}
+.lec.hecha::after{content:"✓";position:absolute;top:8px;right:10px;background:var(--ok);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:.8rem}
+.lec.act{outline:3px solid var(--na)}
+/* lección */
+.cab{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin-bottom:14px}
+.letra{background:var(--az);color:#fff;font-family:var(--fl);font-weight:700;border-radius:18px;padding:10px 22px;font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.1;text-align:center;min-width:120px}
+.cab h1{font-size:clamp(1.3rem,3.4vw,2rem)}
+.cab .datos{display:flex;gap:16px;flex-wrap:wrap;color:var(--mu);margin-top:4px}
+.cab .datos b{color:var(--ink);font-family:var(--fl);font-size:1.15em}
+.pasos{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
+.paso{border:1px solid var(--li);background:var(--sf);border-radius:999px;padding:8px 14px;white-space:nowrap;font-size:.92rem}
+.paso.on{background:var(--az);border-color:var(--az);color:#fff}
+.paso .es{color:#E67E22;letter-spacing:-1px}.paso.on .es{color:#F5B041}
+.esc{background:var(--sf);border:1px solid var(--li);border-radius:22px;padding:clamp(16px,3vw,30px);min-height:52vh;display:flex;flex-direction:column;gap:18px}
+.esc h2{font-size:clamp(1.3rem,3vw,1.9rem);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.esc h2 .es{color:#E67E22;font-size:.8em}
+.nota{background:#F4F6F7;border-left:5px solid var(--mu);border-radius:10px;padding:10px 14px;color:#34495E;font-size:.95rem}
+.sin-notas .nota{display:none}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.reloj{font-variant-numeric:tabular-nums;background:#ffffff26;padding:6px 10px;border-radius:10px;font-size:.92rem}
+.reloj.tarde{background:#F5B041;color:#1D2A36}
+/* fichas de lectura */
+.lect{font-family:var(--fl)}
+.tiles{display:flex;flex-wrap:wrap;gap:clamp(8px,1.4vw,16px);justify-content:center}
+.tile{font-family:var(--fl);background:var(--sf);border:3px solid var(--li);border-radius:18px;min-width:calc(110px*var(--esc));padding:12px 22px;font-size:calc(clamp(2rem,5.4vw,3.6rem)*var(--esc));font-weight:700;line-height:1.15;transition:all .15s}
+.tile.pal{font-size:calc(clamp(1.6rem,4.2vw,2.8rem)*var(--esc))}
+.tile.on{background:var(--az);border-color:var(--az);color:#fff;transform:scale(1.06)}
+.tile.leido{border-color:var(--ok);background:var(--ok-t)}
+.tile.circ{border-color:var(--na);border-radius:999px;background:var(--na-t)}
+.tile.bien{border-color:var(--ok);background:var(--ok-t);border-radius:999px}
+.tile.mal{border-color:var(--ro);background:var(--ro-t)}
+.tile.falta{border-style:dashed;border-color:var(--ok)}
+.tile.sm{font-size:calc(1.7rem*var(--esc));min-width:70px;padding:8px 14px}
+.s0{color:var(--az2)}.s1{color:var(--na)}
+.tile.on .s0,.tile.on .s1{color:#fff}
+.foco{display:grid;place-items:center;gap:14px;padding:10px}
+.foco .grande{font-family:var(--fl);font-weight:700;font-size:calc(clamp(5rem,20vw,13rem)*var(--esc));line-height:1;color:var(--az);cursor:pointer;user-select:none}
+.oyes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.oye{border:2px solid var(--li);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--sf)}
+.oye .num{font-size:1.5rem;font-weight:700;color:var(--mu)}
+.circulo{width:64px;height:64px;border-radius:50%;border:4px solid var(--az2);background:transparent}
+.circulo.on{background:var(--az2)}
+.oye .pal{font-family:var(--fl);font-size:1.7rem;font-weight:700;min-height:2.2rem}
+.oye .pal mark{background:var(--na-t);color:var(--na);border-radius:6px;padding:0 2px}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--na);display:block}
+.lienzo{position:relative;width:100%;height:min(52vh,430px);border:2px dashed var(--li);border-radius:18px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 24%,#E5E8E8 24%,#E5E8E8 calc(24% + 2px));touch-action:none;overflow:hidden}
+.lienzo canvas{position:absolute;inset:0;width:100%;height:100%}
+.texto{font-family:var(--fl);font-size:calc(clamp(1.7rem,4.4vw,3.1rem)*var(--esc));line-height:1.7;background:#FFFDF6;border:2px solid #F2E6C9;border-radius:18px;padding:clamp(14px,3vw,28px)}
+.texto span{border-radius:8px;padding:0 3px;transition:background .15s}
+.texto span.on{background:#F9E79F}
+.texto span.ya{color:var(--mu)}
+.chk{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chk label{display:flex;gap:8px;align-items:center;background:var(--sk);border-radius:12px;padding:8px 14px;cursor:pointer}
+.chk input{width:22px;height:22px}
+.dict{display:grid;gap:16px;justify-items:center;text-align:center}
+.cajas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cajas span{min-width:90px;height:80px;border:3px dashed var(--az2);border-radius:14px;display:grid;place-items:center;font-family:var(--fl);font-size:2.4rem;font-weight:700}
+input.escribe{font-family:var(--fl);font-size:2rem;padding:10px 16px;border-radius:14px;border:2px solid var(--li);width:min(420px,90%);text-align:center}
+.compl{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.palc{display:flex;gap:4px;align-items:center;background:var(--sk);border-radius:14px;padding:8px 12px;font-family:var(--fl);font-size:2rem;font-weight:700}
+.hueco{min-width:76px;height:56px;border:3px dashed var(--az2);border-radius:10px;display:grid;place-items:center;background:#fff;cursor:pointer}
+.hueco.lleno{border-style:solid}
+.palc.ok{background:var(--ok-t);outline:3px solid var(--ok)}.palc.no{background:var(--ro-t)}
+.opc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sel{outline:4px solid var(--na)}
+.tabla{width:100%;border-collapse:collapse;font-size:.95rem}
+.tabla th,.tabla td{border:1px solid var(--li);padding:8px 10px;text-align:left;vertical-align:top}
+.tabla th{background:var(--sk)}
+.sem{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.85rem}
+.sem.Verde{background:var(--ok-t);color:var(--ok)}.sem.Amarillo{background:var(--am-t);color:#7D6608}.sem.Rojo{background:var(--ro-t);color:var(--ro)}
+.cont{font-size:1.4rem;font-weight:700;color:var(--az)}
+.res{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.res .card{text-align:center;padding:14px}
+.res .card b{display:block;font-size:1.8rem}
+select,input[type=text],input[type=number],textarea{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--li);background:#fff;color:var(--ink)}
+.prosa{max-width:80ch}.prosa p{margin:0 0 12px}.prosa li{margin-bottom:8px}
+.prosa h2{margin:22px 0 10px;font-size:1.3rem;color:var(--az)}
+.aviso{background:var(--am-t);border-radius:12px;padding:10px 14px;font-size:.95rem}
+footer{color:var(--mu);font-size:.85rem;padding:24px 0 40px;text-align:center}
+.tarj{display:grid;place-items:center;min-height:56vh;gap:16px}
+.tarj .grande{font-family:var(--fl);font-weight:700;font-size:calc(clamp(6rem,26vw,17rem)*var(--esc));line-height:1;color:var(--az);background:var(--sf);border:4px solid var(--li);border-radius:30px;padding:20px 60px;cursor:pointer;user-select:none}
+.full .top{display:none}
+#imp{display:none}
+@media (max-width:640px){.cab{grid-template-columns:1fr}.letra{justify-self:start}.marca small{display:none}}
+@media print{
+  body>*:not(#imp){display:none!important}
+  #imp{display:block;font-family:var(--fl);color:#000}
+  @page{size:letter;margin:12mm}
+  .hoja{page-break-after:always}
+  .hoja h1{font-family:var(--fu);font-size:20pt;background:var(--az);color:#fff;padding:6px 12px;border-radius:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hoja h3{font-family:var(--fu);font-size:13pt;margin:12px 0 6px}
+  .hoja .cel{display:inline-block;border:1px solid #999;min-width:18%;padding:6px;margin:2px;font-size:22pt;text-align:center}
+  .hoja .ren{border-bottom:1px solid #999;height:34px;margin:6px 0}
+  .hoja .gris{color:#bbb;font-size:30pt;letter-spacing:10px}
+  .hoja .nm{font-family:var(--fu);font-size:9pt;color:#555;font-style:italic}
+  .hoja .tx{font-size:20pt;line-height:1.6;border:1px solid #999;padding:8px;border-radius:6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#/">📖 Leo y escribo <small>· Método Doble Vía</small></a>
+  <span class="reloj" id="reloj" hidden></span>
+  <button class="tb" id="bNotas" title="Mostrar u ocultar las notas para el maestro">👩‍🏫 Notas</button>
+  <button class="tb" id="bMenos" title="Letra más chica">A−</button>
+  <button class="tb" id="bMas" title="Letra más grande">A+</button>
+  <button class="tb" id="bFull" title="Pantalla completa para el proyector">⛶</button>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer>Leo y escribo · Método Doble Vía · Mtro. Alejandro Garza Gutiérrez · Ciclo escolar 2026-2027</footer>
+<div id="imp"></div>
+<script>
+const D={"b":[{"t":"L","n":1,"titulo":"La a","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"a a a a a a a a a a a a"},{"k":3,"nom":"Leo las vocales","niv":1,"items":["a"]},{"k":4,"nom":"Encierro la a","niv":2,"linea":["a","o","u","e","u","i","o","u","e","i","o","e","a","i","u","a"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"a A a a A"}],"letra":"A a","clave":"ala","tipo":"Suena","sil":"a","escucho":["árbol","sol","agua","avión","mesa","ala"],"escModo":"son","escObj":"a","dicte":["a"],"pregunta":"¿Qué palabras empiezan como «ala»?"},{"t":"L","n":2,"titulo":"La e","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"e e e e e e e e e e e e"},{"k":3,"nom":"Leo las vocales","niv":1,"items":["a","e"]},{"k":4,"nom":"Encierro la e","niv":2,"linea":["u","a","e","a","i","e","u","o","u","a","e","e","i","i","o","a"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"e a E e A a e"}],"letra":"E e","clave":"eme","tipo":"Suena","sil":"e","escucho":["elefante","estrella","casa","enano","luna","escoba"],"escModo":"son","escObj":"e","dicte":["a","e"],"pregunta":"¿Cuál es la vocal de «elefante»?"},{"t":"L","n":3,"titulo":"La i","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"i i i i i i i i i i i i"},{"k":3,"nom":"Leo las vocales","niv":1,"items":["a","e","i"]},{"k":4,"nom":"Encierro la i","niv":2,"linea":["e","i","i","i","a","a","u","o","u","o","o","i","e","a","u","o"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"i e a I i E a"}],"letra":"I i","clave":"isla","tipo":"Suena","sil":"i","escucho":["iglesia","imán","pato","isla","iguana","sopa"],"escModo":"son","escObj":"i","dicte":["a","e","i"],"pregunta":"¿Qué vocal suena al inicio de «iguana»?"},{"t":"L","n":4,"titulo":"La o","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"o o o o o o o o o o o o"},{"k":3,"nom":"Leo las vocales","niv":1,"items":["a","e","i","o"]},{"k":4,"nom":"Encierro la o","niv":2,"linea":["i","o","u","e","o","i","a","u","a","e","o","i","u","a","o","a"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"o i a O e o A"}],"letra":"O o","clave":"oso","tipo":"Suena","sil":"o","escucho":["oso","ojo","ola","mano","oreja","pie"],"escModo":"son","escObj":"o","dicte":["a","e","i","o"],"pregunta":"¿Qué vocal tiene «oso» dos veces?"},{"t":"L","n":5,"titulo":"La u","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"u u u u u u u u u u u u"},{"k":3,"nom":"Leo las vocales","niv":1,"items":["a","e","i","o","u"]},{"k":4,"nom":"Encierro la u","niv":2,"linea":["e","o","u","i","a","a","e","u","a","e","o","o","i","i","a","i"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"u o a e i U O A E I"}],"letra":"U u","clave":"uva","tipo":"Suena","sil":"u","escucho":["uva","uña","uno","mesa","unicornio","gato"],"escModo":"son","escObj":"u","dicte":["a","e","i","o","u"],"pregunta":"Di una palabra que empiece con u."},{"t":"E","n":1,"titulo":"Vocales","secs":[{"k":1,"nom":"Leo las vocales","niv":1,"items":["i","o","u","o","u","a","e","a","e","i"]},{"k":2,"nom":"Escribo lo que me dictan","niv":2}],"dicte":["a","e","i","o","u"]},{"t":"L","n":6,"titulo":"La m","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ma me mi mo mu ma me mi mo mu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ma","me","mi","mo","mu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["mamá","mimo","mima","ama","amo","ema","eme","mi","me"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Mi mamá me ama. Amo a mamá."}],"letra":"M m","clave":"mamá","tipo":"Sílabas","sil":"ma me mi mo mu","escucho":["mesa","mano","sapo","moto","luna","mamá"],"escModo":"son","escObj":"m","dicte":["mamá","mimo","ama","amo"],"completo":"___ ma ___ mo a ___ a ___","usa":["ma","mi","mo"],"pregunta":"¿A quién ama la niña?","comp":[{"t":["___","ma"],"r":"mamá"},{"t":["___","mo"],"r":"mimo"},{"t":["a","___"],"r":"ama"},{"t":["a","___"],"r":"ama"}]},{"t":"L","n":7,"titulo":"La p","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"pa pe pi po pu pa pe pi po pu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["pa","pe","pi","po","pu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["papá","mapa","pipa","pomo","puma","pupa","pepa","papa","pipí"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Mi papá me ama. Mi mamá y mi papá. Papá ama a mamá."}],"letra":"P p","clave":"papá","tipo":"Sílabas","sil":"pa pe pi po pu","escucho":["pato","pera","mesa","pino","luna","papá"],"escModo":"son","escObj":"p","repaso":["mu","ma","mo","me","mi"],"dicte":["papá","mapa","pipa","puma"],"completo":"___ pa ma ___ ___ pa ___ ma","usa":["pa","pi","pu"],"pregunta":"¿Quiénes se aman en la lectura?","comp":[{"t":["___","pa"],"r":"papá"},{"t":["ma","___"],"r":"mapa"},{"t":["___","pa"],"r":"papá"},{"t":["___","ma"],"r":"puma"}]},{"t":"L","n":8,"titulo":"La l","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"la le li lo lu la le li lo lu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["la","le","li","lo","lu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["pala","pelo","pila","paloma","polo","lupa","loma","lima","lomo","lame"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Mi mamá lame la pipa. La paloma ama a Lola. Lupe ama la lima."}],"letra":"L l","clave":"lupa","tipo":"Sílabas","sil":"la le li lo lu","escucho":["luna","lápiz","mesa","loro","sapo","lima"],"escModo":"son","escObj":"l","repaso":["mo","pe","pa","pi","ma","mu","mi","pu","po","me"],"dicte":["pala","pelo","lupa","loma"],"completo":"pa ___ pe ___ ___ pa ___ ma","usa":["la","lo","lu"],"pregunta":"¿Qué ama Lupe?","comp":[{"t":["pa","___"],"r":"pala"},{"t":["pe","___"],"r":"pelo"},{"t":["___","pa"],"r":"lupa"},{"t":["___","ma"],"r":"loma"}]},{"t":"L","n":9,"titulo":"La s","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"sa se si so su sa se si so su"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["sa","se","si","so","su"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["masa","mesa","oso","osa","ese","esa","eso","usa","uso","sapo"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Susi sala la sopa. Ese sapo usa la mesa."}],"letra":"S s","clave":"sopa","tipo":"Sílabas","sil":"sa se si so su","escucho":["sol","sopa","mano","silla","pato","sapo"],"escModo":"son","escObj":"s","repaso":["le","pa","mi","la","pi","mu","pu","ma","lo","po"],"dicte":["sapo","sopa","mesa","oso"],"completo":"___ po ___ pa me ___ o ___","usa":["sa","so"],"pregunta":"¿Qué sala Susi?","comp":[{"t":["___","po"],"r":"sapo"},{"t":["___","pa"],"r":"sopa"},{"t":["me","___"],"r":"mesa"},{"t":["o","___"],"r":"osa"}]},{"t":"L","n":10,"titulo":"La t","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ta te ti to tu ta te ti to tu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ta","te","ti","to","tu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["tapa","tela","toma","tomo","pato","pata","pelota","sapito","tomate","tapete"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Tito toma la pelota. Mi pato pisa ese tomate."}],"letra":"T t","clave":"tapa","tipo":"Sílabas","sil":"ta te ti to tu","escucho":["tomate","taza","mano","tela","sopa","topo"],"escModo":"son","escObj":"t","repaso":["mo","pa","lu","sa","la","pu","le","se","lo","si"],"dicte":["pato","tapa","moto","tela"],"completo":"pa ___ ___ pa mo ___ ___ la","usa":["ta","te","to"],"pregunta":"¿Qué toma Tito?","comp":[{"t":["pa","___"],"r":"pata"},{"t":["___","pa"],"r":"tapa"},{"t":["mo","___"],"r":"moto"},{"t":["___","la"],"r":"tela"}]},{"t":"L","n":11,"titulo":"La n","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"na ne ni no nu na ne ni no nu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["na","ne","ni","no","nu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["una","mono","semana","tina","tuna","tetina","nene","nena","mano","mina"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Nina mima a la nena. Mi mono toma su lana."}],"letra":"N n","clave":"nido","tipo":"Sílabas","sil":"na ne ni no nu","escucho":["nube","nido","sapo","nena","mesa","nopal"],"escModo":"son","escObj":"n","repaso":["ta","tu","su","li","po","ti","ma","se","te","to"],"dicte":["luna","mano","nene","tina"],"completo":"lu ___ ma ___ ___ ne ti ___","usa":["na","ne","no"],"pregunta":"¿A quién mima Nina?","comp":[{"t":["lu","___"],"r":"luna"},{"t":["ma","___"],"r":"mano"},{"t":["___","ne"],"r":"nene"},{"t":["ti","___"],"r":"tina"}]},{"t":"L","n":12,"titulo":"La d","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"da de di do du da de di do du"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["da","de","di","do","du"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["nido","nada","nudo","dado","dedo","dime","duda","dona","modo","moda"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Dani toma su dado. Mete su dado a la tina. Mamá mete la pelota."}],"letra":"D d","clave":"dedo","tipo":"Sílabas","sil":"da de di do du","escucho":["dedo","dado","sopa","diente","luna","dulce"],"escModo":"son","escObj":"d","repaso":["no","ta","pe","te","ma","ne","si","po","so","lu"],"dicte":["dado","dedo","nido","lodo"],"completo":"___ do ___ do ni ___ lo ___","usa":["da","de","do"],"pregunta":"¿Qué toma Dani?","comp":[{"t":["___","do"],"r":"dado"},{"t":["___","do"],"r":"dado"},{"t":["ni","___"],"r":"nido"},{"t":["lo","___"],"r":"lodo"}]},{"t":"E","n":2,"titulo":"Lecciones 6 a 12 (m, p, l, s, t, n, d)","secs":[{"k":1,"nom":"Leo sílabas","niv":1,"items":["la","to","nu","po","du","sa","mu","le","te","pi"]},{"k":2,"nom":"Leo palabras","niv":2,"items":["mamá","papá","pala","masa","pelota","mono","nido","mimo","mapa","pelo"]},{"k":3,"nom":"Escribo lo que me dictan","niv":2},{"k":4,"nom":"Leo y comprendo","niv":3,"texto":"Mi mamá toma la pelota. Pepe mete la pelota a la tina. Dani mima a su pato. Su pato nada."}],"dicte":["mesa","pato","luna","dedo","tina"],"pregunta":"¿Qué hace Pepe con la pelota?","npal":20},{"t":"L","n":13,"titulo":"Sílabas que cierran: al, es, in, on, un","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"al el il ol ul al el il ol ul"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["al","el","il","ol","ul","an","en","in","on","un","as","es","is","os","us"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["los","las","del","sumamos","sol","sal","sus","mis","tos","nopal"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Mis dos patos están al sol. Lalo tomó pan y un pastel."}],"letra":"al es in","clave":"sol","tipo":"Sílabas","sil":"al el il ol ul an en in on un as es is os us","escucho":["sol","pan","mal","el","es","en"],"escModo":"son","escObj":"in","repaso":["to","lo","da","du","te","na","ni","la","si","nu"],"dicte":["sol","pan","papel","pastel"],"completo":"pa ___ ___ tel","usa":["pas","pel"],"pregunta":"¿Dónde están los patos? ¿Qué tomó Lalo?","para":"Escribe una lista de lo que hay en tu mesa.","comp":[{"t":["pa","___"],"r":"papel"},{"t":["___","tel"],"r":"pastel"}]},{"t":"L","n":14,"titulo":"Vocales juntas","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ia ie io ua ue ia ie io ua ue"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ia","ie","io","ua","ue","ui","ai","ei","oi","au","eu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["seis","tío","tía","día","días","pie","pies","miel","tienda","puede"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Mi tía tiene un piano. Su pie se pone en el pedal. Mi tía y mi tío están en el patio."}],"letra":"ie ue ua ai","clave":"pie","tipo":"Sílabas","sil":"ia ie io ua ue ui ai ei oi au eu","escucho":["pie","miel","auto","piano","tía","nieve"],"escModo":"sil","escObj":"","repaso":["ni","mi","me","de","tu","li","mo","pe","nu","da"],"dicte":["pie","tío","día","miel"],"completo":"___ to","usa":["au"],"pregunta":"¿Quién tiene un piano?","para":"Escribe el nombre de tres personas de tu familia.","comp":[{"t":["___","to"],"r":"auto"}]},{"t":"L","n":15,"titulo":"La r suave","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ara ere iri oro uru"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ara","ere","iri","oro","uru","ar","er","ir","or","ur"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["aire","pera","loro","toro","tero","mora","moral","mar","amor","dolor"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Mi loro mira el mar. Mi loro mira la pera. Mi tía para el auto."}],"letra":"r","clave":"pera","tipo":"Sílabas","sil":"ara ere iri oro uru ar er ir or ur","escucho":["pera","loro","toro","mar","flor","amor"],"escModo":"sil","escObj":"","repaso":["po","do","na","ti","ne","de","ta","pi","da","nu"],"dicte":["pera","loro","mar","toro"],"completo":"pe ___ lo ___ to ___ pa ___","usa":["ra","ro"],"pregunta":"¿Qué mira el loro?","para":"Escribe qué fruta te gusta.","comp":[{"t":["pe","___"],"r":"pera"},{"t":["lo","___"],"r":"loro"},{"t":["to","___"],"r":"toro"},{"t":["pa","___"],"r":"para"}]},{"t":"L","n":16,"titulo":"La c: ca, co, cu","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ca co cu ca co cu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ca","co","cu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["saco","canal","cuento","cara","caro","color","cuidado","perico","camino","camisa"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Carmela tiene una casa. En su casa tiene una cama y una cuna."}],"letra":"C c","clave":"casa","tipo":"Sílabas","sil":"ca co cu","escucho":["casa","cama","sol","coco","luna","cuna"],"escModo":"son","escObj":"c","repaso":["ne","ta","mo","te","lu","li","pi","mi","tu","ni"],"dicte":["casa","cama","copa","cuna"],"completo":"___ sa ___ ma ___ pa ___ na","usa":["ca","co","cu"],"pregunta":"¿Qué tiene la casa de Carmela?","para":"Escribe tres cosas que hay en tu casa.","comp":[{"t":["___","sa"],"r":"casa"},{"t":["___","ma"],"r":"cama"},{"t":["___","pa"],"r":"copa"},{"t":["___","na"],"r":"cuna"}]},{"t":"L","n":17,"titulo":"La b y la v","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ba be bi bo bu ba be bi bo bu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ba","be","bi","bo","bu","va","ve","vi","vo","vu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["nube","nieve","boina","nuevo","nueva","cabo","cubo","boca","vaca","bebé"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"La vaca come nabos. Beto ve la vaca. La vaca es buena y bonita."}],"letra":"B b V v","clave":"bota · vaca","tipo":"Sílabas","sil":"ba be bi bo bu va ve vi vo vu","escucho":["bota","vaca","sol","beso","mesa","vela"],"escModo":"son","escObj":"v","repaso":["te","da","mu","tu","se","la","pu","no","do","si"],"dicte":["bota","vaca","beso","nube"],"completo":"___ ta ___ ca ___ so nu ___","usa":["be","bo","va"],"pregunta":"¿Qué come la vaca?","para":"Escribe un recado: «Mamá, voy a ver la vaca».","comp":[{"t":["___","ta"],"r":"bota"},{"t":["___","ca"],"r":"boca"},{"t":["___","so"],"r":"beso"},{"t":["nu","___"],"r":"nube"}]},{"t":"L","n":18,"titulo":"La f","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"fa fe fi fo fu fa fe fi fo fu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["fa","fe","fi","fo","fu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["pitufo","foca","fila","fama","foto","feo","fea","sofá","café","fideo"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Fela toma una foto de la foca. La foca se sube al sofá."}],"letra":"F f","clave":"foca","tipo":"Sílabas","sil":"fa fe fi fo fu","escucho":["foca","foto","sapo","fuego","mesa","fila"],"escModo":"son","escObj":"f","repaso":["pu","mo","se","do","ca","lo","pi","pe","mi","po"],"dicte":["foca","foto","fila","café"],"completo":"___ ca ___ to ___ la ca ___","usa":["fe","fi","fo"],"pregunta":"¿De qué toma Fela la foto?","para":"Escribe un pie de foto para un dibujo tuyo.","comp":[{"t":["___","ca"],"r":"foca"},{"t":["___","to"],"r":"foto"},{"t":["___","la"],"r":"fela"},{"t":["ca","___"],"r":"café"}]},{"t":"E","n":3,"titulo":"Lecciones 13 a 18","secs":[{"k":1,"nom":"Leo sílabas","niv":1,"items":["po","la","bu","bi","pi","to","be","bo","cu","fa"]},{"k":2,"nom":"Leo palabras","niv":2,"items":["sumamos","seis","aire","saco","nube","pitufo","nopal","días","pera","canal"]},{"k":3,"nom":"Escribo lo que me dictan","niv":2},{"k":4,"nom":"Leo y comprendo","niv":3,"texto":"En el patio está una vaca bonita. La vaca come pasto. Mi tía toma una foto de la vaca. Papá pone la foto en la sala."}],"dicte":["casa","vaca","foto","pastel","pie"],"pregunta":"¿De qué toma foto la tía?","npal":26},{"t":"L","n":19,"titulo":"La j","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ja je ji jo ju ja je ji jo ju"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ja","je","ji","jo","ju"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["ojo","jamón","conejo","jabón","jaula","ajo","mojado","dibujo","caja","bajo"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Julio lava su mano con jabón. Su conejo está en la caja."}],"letra":"J j","clave":"jugo","tipo":"Sílabas","sil":"ja je ji jo ju","escucho":["jugo","jabón","sol","jaula","mesa","jirafa"],"escModo":"son","escObj":"j","repaso":["to","fo","si","fe","mi","pe","de","fu","le","be"],"dicte":["ojo","caja","ajo","jamón"],"completo":"o ___ ca ___ a ___ ___ mon","usa":["ja","jo"],"pregunta":"¿Con qué lava su mano Julio?","para":"Escribe dos pasos para lavarse las manos.","comp":[{"t":["o","___"],"r":"ojo"},{"t":["ca","___"],"r":"caja"},{"t":["a","___"],"r":"ajo"},{"t":["___","mon"],"r":"jamón"}]},{"t":"L","n":20,"titulo":"La ñ","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ña ñe ñi ño ñu ña ñe ñi ño ñu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ña","ñe","ñi","ño","ñu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["dueña","baño","niño","niña","uña","año","caña","piña","moño","señor"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"La niña tiene una piña. El niño ve una araña en la montaña."}],"letra":"Ñ ñ","clave":"niño","tipo":"Sílabas","sil":"ña ñe ñi ño ñu","escucho":["niño","uña","año","piña","araña","montaña"],"escModo":"sil","escObj":"","repaso":["ma","na","ni","to","po","pa","so","cu","su","co"],"dicte":["niño","niña","uña","piña"],"completo":"ni ___ ni ___ u ___ pi ___","usa":["ña","ño"],"pregunta":"¿Qué ve el niño en la montaña?","para":"Escribe cuántos años tienes: «Tengo ... años».","comp":[{"t":["ni","___"],"r":"niña"},{"t":["ni","___"],"r":"niña"},{"t":["u","___"],"r":"uña"},{"t":["pi","___"],"r":"piña"}]},{"t":"L","n":21,"titulo":"La ll","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"lla lle lli llo llu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["lla","lle","lli","llo","llu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["sello","silla","toalla","bello","llama","llave","lluvia","pollo","calle","olla"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"La llama camina en la calle. Mi pollo se sube a la silla."}],"letra":"Ll ll","clave":"llave","tipo":"Sílabas","sil":"lla lle lli llo llu","escucho":["llave","lluvia","sol","llama","mesa","llanta"],"escModo":"son","escObj":"ll","repaso":["ja","mo","du","ñe","ñi","la","pu","su","bu","mi"],"dicte":["llave","pollo","silla","calle"],"completo":"___ ve po ___ si ___ ca ___","usa":["lla","lle","llo"],"pregunta":"¿Dónde camina la llama?","para":"Escribe qué pasa cuando llueve.","comp":[{"t":["___","ve"],"r":"llave"},{"t":["po","___"],"r":"pollo"},{"t":["si","___"],"r":"silla"},{"t":["ca","___"],"r":"calle"}]},{"t":"L","n":22,"titulo":"La y","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ya ye yi yo yu ya ye yi yo yu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ya","ye","yi","yo","yu","y","hay","muy","hoy"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["joya","yoyo","yate","yema","payaso","mayo","muy","ley","soy","voy"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Yo uso un yoyo. Mi yoyo es muy bonito."}],"letra":"Y y","clave":"yoyo","tipo":"Sílabas","sil":"ya ye yi yo yu y hay muy hoy","escucho":["yoyo","yate","sol","yema","mesa","yegua"],"escModo":"son","escObj":"y","repaso":["bo","da","pu","ñi","pa","ni","ña","de","ta","cu"],"dicte":["yoyo","yema","mayo","payaso"],"completo":"___ yo ___ ma ma ___ pa ___ so","usa":["ya","ye","yo"],"pregunta":"¿Cómo es el yoyo?","para":"Escribe una oración que empiece con «Yo».","comp":[{"t":["___","yo"],"r":"yoyo"},{"t":["___","ma"],"r":"yema"},{"t":["ma","___"],"r":"mayo"},{"t":["pa","___","so"],"r":"payaso"}]},{"t":"L","n":23,"titulo":"La ch","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"cha che chi cho chu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["cha","che","chi","cho","chu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["leche","noche","coche","chile","chivo","chino","ocho","mucho","techo","pecho"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"El chivo toma leche en la noche. Lucha come chocolate."}],"letra":"Ch ch","clave":"leche","tipo":"Sílabas","sil":"cha che chi cho chu","escucho":["chile","choclo","sol","chivo","mesa","chocolate"],"escModo":"son","escObj":"ch","repaso":["de","bu","fa","co","ya","ña","ji","ye","do","ne"],"dicte":["leche","noche","coche","ocho"],"completo":"le ___ no ___ ___ che o ___","usa":["che","cho","co"],"pregunta":"¿Cuándo toma leche el chivo?","para":"Escribe tu desayuno favorito.","comp":[{"t":["le","___"],"r":"leche"},{"t":["no","___"],"r":"noche"},{"t":["___","che"],"r":"coche"},{"t":["o","___"],"r":"ocho"}]},{"t":"L","n":24,"titulo":"La g: ga, go, gu","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ga go gu ga go gu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ga","go","gu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["agua","igual","fuego","jugo","jugar","gallo","amigo","amiga","tortuga","gusano"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Mi gato y mi amigo caminan al lago. El gato toma agua."}],"letra":"G g","clave":"gato","tipo":"Sílabas","sil":"ga go gu","escucho":["gato","gota","sol","goma","mesa","gusano"],"escModo":"son","escObj":"g","repaso":["du","ña","mu","ti","bo","nu","da","bu","pu","ca"],"dicte":["gato","gota","lago","mago"],"completo":"___ to ___ ta la ___ ma ___","usa":["ga","go"],"pregunta":"¿Qué toma el gato?","para":"Escribe una invitación para un amigo.","comp":[{"t":["___","to"],"r":"gato"},{"t":["___","ta"],"r":"gota"},{"t":["la","___"],"r":"lago"},{"t":["ma","___"],"r":"mago"}]},{"t":"L","n":25,"titulo":"La r fuerte y la rr","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ra re ri ro ru ra re ri ro ru"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ra","re","ri","ro","ru","rra","rre","rri","rro","rru"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["ratón","radio","ruido","carro","roca","rojo","roja","reja","rollo","rayo"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"El perro corre con el ratón. El ratón se mete en un carro rojo."}],"letra":"R r rr","clave":"ratón · perro","tipo":"Sílabas","sil":"ra re ri ro ru rra rre rri rro rru","escucho":["ratón","rosa","sol","río","mesa","reloj"],"escModo":"son","escObj":"rr","repaso":["na","je","bi","llu","fu","cha","bu","fe","cho","mi"],"dicte":["ratón","perro","carro","rosa"],"completo":"___ ton pe ___ ca ___ ___ sa","usa":["ra","ro","rro"],"pregunta":"¿De qué color es el carro?","para":"Escribe tres palabras con rr.","comp":[{"t":["___","ton"],"r":"ratón"},{"t":["pe","___"],"r":"pera"},{"t":["ca","___"],"r":"cara"},{"t":["___","sa"],"r":"rosa"}]},{"t":"E","n":4,"titulo":"Lecciones 19 a 25","secs":[{"k":1,"nom":"Leo sílabas","niv":1,"items":["ju","ta","ni","to","go","cho","ca","fi","do","po"]},{"k":2,"nom":"Leo palabras","niv":2,"items":["jamón","dueña","sello","joya","leche","agua","ratón","conejo","baño","silla"]},{"k":3,"nom":"Escribo lo que me dictan","niv":2},{"k":4,"nom":"Leo y comprendo","niv":3,"texto":"El perro de Julio corre en la calle. Lleva un chile en la boca. Su amigo, el gato, lo mira y se ríe. ¡Ese perro es muy chistoso!"}],"dicte":["perro","caja","niño","llave","chile"],"pregunta":"¿Qué lleva el perro en la boca?","npal":28},{"t":"L","n":26,"titulo":"La z","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"za zo zu az oz za zo zu az oz"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["za","zo","zu","az","oz","uz"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["pez","zapato","zorro","taza","pozo","lazo","azul","luz","mazo","zumo"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"El zorro usa un zapato azul. En la taza nada un pez."}],"letra":"Z z","clave":"zapato","tipo":"Sílabas","sil":"za zo zu az oz uz","escucho":["zapato","zorro","sol","zanahoria","mesa","zumo"],"escModo":"son","escObj":"z","repaso":["le","be","ma","mu","ya","se","re","gu","su","ti"],"dicte":["zapato","taza","pez","luz"],"completo":"___ pa to ta ___ a ___","usa":["za","zul"],"pregunta":"¿De qué color es el zapato?","para":"Escribe qué hay en tu mochila.","comp":[{"t":["___","pa","to"],"r":"zapato"},{"t":["ta","___"],"r":"taza"},{"t":["a","___"],"r":"azul"}]},{"t":"L","n":27,"titulo":"La h (no suena)","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ha he hi ho hu ha he hi ho hu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ha","he","hi","ho","hu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["huevo","huevos","hoja","hay","hoy","higo","zanahoria","hola","hilo","humo"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"¡Hola! La hormiga sube a la hoja. Hoy hay helado."}],"letra":"H h","clave":"hilo","tipo":"Sílabas","sil":"ha he hi ho hu","escucho":["hilo","hoja","humo","hielo","hormiga","helado"],"escModo":"sil","escObj":"","repaso":["ñi","ru","pe","la","bu","yu","ye","ca","je","fe"],"dicte":["hilo","hoja","hola","hielo"],"completo":"___ lo ___ ja ___ la ___ lo","usa":["hi","hie","ho"],"pregunta":"¿A dónde sube la hormiga?","para":"Escribe un saludo para tu maestra o maestro.","comp":[{"t":["___","lo"],"r":"hilo"},{"t":["___","ja"],"r":"hoja"},{"t":["___","la"],"r":"hola"},{"t":["___","lo"],"r":"hilo"}]},{"t":"L","n":28,"titulo":"La c suave: ce, ci","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ce ci ce ci"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ce","ci"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["cine","cena","cero","cien","ceja","cielo","cebolla","cereza","maceta","cocina"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Cecilia va al cine. En la cena come cereza y dulce."}],"letra":"ce ci","clave":"cine","tipo":"Sílabas","sil":"ce ci","escucho":["cine","cena","cero","cielo","cereza","dulce"],"escModo":"sil","escObj":"","repaso":["le","ta","lle","la","fi","ye","si","hu","ti","pe"],"dicte":["cine","cena","cero","cielo"],"completo":"___ ne ___ na ___ ro ___ lo","usa":["ce","ci","cie"],"pregunta":"¿Qué come Cecilia en la cena?","para":"Escribe la lista de la cena de hoy.","comp":[{"t":["___","ne"],"r":"cine"},{"t":["___","na"],"r":"cena"},{"t":["___","ro"],"r":"cero"},{"t":["___","lo"],"r":"cielo"}]},{"t":"L","n":29,"titulo":"que, qui","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"que qui"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["que","qui"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["queso","quiero","quema","quince","paquete","raqueta","mosquito","máquina","parque"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Quique quiere queso. En el parque hay un mosquito."}],"letra":"que qui","clave":"queso","tipo":"Sílabas","sil":"que qui","escucho":["queso","quince","paquete","raqueta","mosquito","parque"],"escModo":"sil","escObj":"","repaso":["si","be","lu","za","he","so","de","ja","pe","ti"],"dicte":["queso","quince","parque","paquete"],"completo":"___ so ___ ce par ___ pa ___ te","usa":["que","quin"],"pregunta":"¿Qué quiere Quique?","para":"Escribe qué hay en el parque.","comp":[{"t":["___","so"],"r":"queso"},{"t":["___","ce"],"r":"quince"},{"t":["par","___"],"r":"parque"},{"t":["pa","___","te"],"r":"paquete"}]},{"t":"L","n":30,"titulo":"gue, gui, güe, güi","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"gue gui güe güi"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["gue","gui","güe","güi"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["guitarra","guerra","águila","juguete","hoguera","manguera","pingüino","cigüeña"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Miguel toca la guitarra. El pingüino es su juguete."}],"letra":"gue gui güe","clave":"guitarra","tipo":"Sílabas","sil":"gue gui güe güi","escucho":["guitarra","águila","juguete","hoguera","pingüino","cigüeña"],"escModo":"sil","escObj":"","repaso":["di","ga","tu","je","ho","ti","go","hi","lla","cha"],"dicte":["guitarra","juguete","águila","guerra"],"completo":"___ ta rra ju ___ te a ___ la ___ rra","usa":["gue","gui"],"pregunta":"¿Qué toca Miguel?","para":"Escribe el nombre de tu juguete favorito.","comp":[{"t":["___","ta","rra"],"r":"guitarra"},{"t":["ju","___","te"],"r":"juguete"},{"t":["a","___","la"],"r":"águila"},{"t":["___","rra"],"r":"guerra"}]},{"t":"L","n":31,"titulo":"La g suave: ge, gi","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ge gi ge gi"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ge","gi"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["gente","gigante","girasol","gemelo","general","página","mágico"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"El gigante tiene un girasol mágico. La gente mira el girasol."}],"letra":"ge gi","clave":"gigante","tipo":"Sílabas","sil":"ge gi","escucho":["gente","gigante","girasol","gemelo","página","mágico"],"escModo":"sil","escObj":"","repaso":["fo","sa","ñe","lu","jo","te","hu","po","ño","pi"],"dicte":["gente","gigante","girasol","gemelo"],"completo":"___ te ___ gan te ___ ra sol ___ me lo","usa":["ge","gen","gi"],"pregunta":"¿Cómo es el girasol del gigante?","para":"Escribe qué harías con un objeto mágico.","comp":[{"t":["___","te"],"r":"gente"},{"t":["___","gan","te"],"r":"gigante"},{"t":["___","ra","sol"],"r":"girasol"},{"t":["___","me","lo"],"r":"gemelo"}]},{"t":"L","n":32,"titulo":"La k, la w y la x","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"ka ki ko xa xi ka ki ko xa xi"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["ka","ki","ko","xa","xi"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["kilo","koala","kiwi","taxi","éxito","examen"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Un koala sube al taxi. Lleva un kilo de kiwi."}],"letra":"K k W w X x","clave":"kilo · taxi","tipo":"Sílabas","sil":"ka ki ko xa xi","escucho":["kilo","koala","kiwi","taxi","examen","éxito"],"escModo":"sil","escObj":"","repaso":["ni","cu","mu","bo","me","zo","ji","ha","fa","yo"],"dicte":["kilo","koala","kiwi","taxi"],"completo":"___ lo ___ a la ___ wi ta ___","usa":["ki","ko","xi"],"pregunta":"¿Qué lleva el koala?","para":"Escribe a dónde irías en taxi.","comp":[{"t":["___","lo"],"r":"kilo"},{"t":["___","a","la"],"r":"koala"},{"t":["___","wi"],"r":"kiwi"},{"t":["ta","___"],"r":"taxi"}]},{"t":"L","n":33,"titulo":"Sílabas trabadas con l","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"pla ble cli flo glu"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["pla","ble","cli","flo","glu"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["pueblo","flor","playa","plato","pluma","planeta","blanco","blusa","bloque","clavo"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"Pablo lleva un globo blanco a la playa. En su plato hay una flor."}],"letra":"pl bl cl fl gl","clave":"plato","tipo":"Sílabas","sil":"pla ble cli flo glu","escucho":["plato","pluma","playa","blusa","clavo","globo"],"escModo":"sil","escObj":"","repaso":["lla","du","pi","bo","su","ma","so","ja","ro","fe"],"dicte":["plato","pluma","globo","flor"],"completo":"___ to ___ ma ___ bo ___ se","usa":["cla","glo","pla","plu"],"pregunta":"¿De qué color es el globo?","para":"Escribe un recado para llevar algo a la escuela.","comp":[{"t":["___","to"],"r":"plato"},{"t":["___","ma"],"r":"pluma"},{"t":["___","bo"],"r":"globo"},{"t":["___","se"],"r":"clase"}]},{"t":"L","n":34,"titulo":"Sílabas trabadas con r","secs":[{"k":1,"nom":"Escucho y coloreo","niv":1},{"k":2,"nom":"Trazo","niv":1,"trazo":"pra bre cri dro fru"},{"k":3,"nom":"Leo sílabas","niv":1,"items":["pra","bre","cri","dro","fru","gra","tre"]},{"k":4,"nom":"Leo palabras","niv":2,"items":["cuatro","cuadro","fruta","tren","trigo","tres","brazo","broma","cabra","libro"]},{"k":5,"nom":"Escribo lo que me dictan y luego lo leo","niv":2},{"k":6,"nom":"Leo y comprendo","niv":3,"texto":"El tren lleva tres tigres. Un tigre lee un libro grande. La cabra come fresas."}],"letra":"pr br cr dr fr gr tr","clave":"tren","tipo":"Sílabas","sil":"pra bre cri dro fru gra tre","escucho":["tren","tigre","libro","fresa","grande","cabra"],"escModo":"sil","escObj":"","repaso":["so","fo","lle","zo","re","ta","be","ño","ji","le"],"dicte":["tren","libro","fresa","tigre"],"completo":"li ___ ___ sa ti ___ ___ de","usa":["bro","fre","gran","gre"],"pregunta":"¿Cuántos tigres lleva el tren?","para":"Escribe un cuento de tres oraciones.","comp":[{"t":["li","___"],"r":"libro"},{"t":["___","sa"],"r":"fresa"},{"t":["ti","___"],"r":"tigre"},{"t":["___","de"],"r":"grande"}]},{"t":"E","n":5,"titulo":"Lecciones 26 a 34 (todo el abecedario)","secs":[{"k":1,"nom":"Leo sílabas","niv":1,"items":["fo","chu","ju","llo","fi","ta","lla","li","ñi","cho"]},{"k":2,"nom":"Leo palabras","niv":2,"items":["zapato","huevo","cebolla","queso","guitarra","gente","kilo","pueblo","cuatro","zorro"]},{"k":3,"nom":"Escribo lo que me dictan","niv":2},{"k":4,"nom":"Leo y comprendo","niv":3,"texto":"Un día, Gloria y su hermano fueron al parque. Llevaban un globo grande y una pelota. El globo subió al cielo. Gloria gritó: «¡Adiós, globo!» Su hermano le dio un abrazo."}],"dicte":["queso","guitarra","cielo","plato","tren"],"pregunta":"¿Qué le pasó al globo?","npal":31}],"tarjetas":["a","e","i","o","u","ma","me","mi","mo","mu","pa","pe","pi","po","pu","la","le","li","lo","lu","sa","se","si","so","su","ta","te","ti","to","tu","na","ne","ni","no","nu","da","de","di","do","du","ba","be","bi","bo","bu","fa","fe","fi","fo","fu","ja","je","ji","jo","ju","ña","ñe","ñi","ño","ñu","lla","lle","lli","llo","llu","ya","ye","yi","yo","yu","cha","che","chi","cho","chu","ra","re","ri","ro","ru","rra","rre","rri","rro","rru","ca","co","cu","ce","ci","que","qui","ga","go","gu","gue","gui","ge","gi","za","zo","zu","ha","he","hi","ho","hu","pla","ble","cli","flo","glu","pra","bre","cri","dro","fru","gra","tre"],"voc":["a","abrazo","adios","agua","aguila","aire","ajo","al","ala","ama","amiga","amigo","amo","amor","año","araña","arbol","auto","avion","azul","bajo","baño","bebe","bello","beso","beto","blanco","bloque","blusa","boca","boina","bonita","bonito","bota","brazo","broma","buena","cabo","cabra","cafe","caja","calle","cama","camina","caminan","camino","camisa","canal","caña","cara","carmela","caro","carro","casa","cebolla","cecilia","ceja","cena","cereza","cero","chile","chino","chistoso","chivo","choclo","chocolate","cielo","cien","cigueña","cine","clase","clavo","coche","cocina","coco","color","come","con","conejo","copa","corre","cuadro","cuatro","cubo","cuento","cuidado","cuna","dado","dani","de","dedo","del","dia","dias","dibujo","diente","dime","dio","dolor","dona","dos","duda","dueña","dulce","e","el","elefante","ema","eme","en","enano","es","esa","escoba","ese","eso","esta","estan","estrella","examen","exito","fama","fea","fela","feo","fideo","fila","flor","foca","foto","fresa","fresas","fruta","fuego","fueron","gallo","gato","gemelo","general","gente","gigante","girasol","globo","gloria","goma","gota","grande","grito","guerra","guitarra","gusano","hay","helado","hermano","hielo","higo","hilo","hoguera","hoja","hola","hormiga","hoy","huevo","huevos","humo","i","iglesia","igual","iguana","iman","isla","jabon","jamon","jaula","jirafa","joya","jugar","jugo","juguete","julio","kilo","kiwi","koala","la","lago","lalo","lame","lana","lapiz","las","lava","lazo","le","leche","lee","ley","libro","lima","llama","llanta","llave","lleva","llevaban","lluvia","lo","lodo","lola","loma","lomo","loro","los","lucha","luna","lupa","lupe","luz","maceta","magico","mago","mal","mama","manguera","mano","mapa","maquina","mar","masa","mayo","mazo","me","mesa","mete","mi","miel","miguel","mima","mimo","mina","mira","mis","moda","modo","mojado","mono","montaña","moño","mora","moral","mosquito","moto","mucho","muy","nabos","nada","nena","nene","nido","nieve","nina","niña","niño","noche","nopal","nube","nudo","nueva","nuevo","o","ocho","ojo","ola","olla","oreja","osa","oso","pablo","pagina","pala","paloma","pan","papa","papel","paquete","para","parque","pastel","pasto","pata","patio","pato","patos","payaso","pecho","pedal","pelo","pelota","pepa","pepe","pera","perico","perro","pez","piano","pie","pies","pila","pinguino","pino","piña","pipa","pipi","pisa","pitufo","planeta","plato","playa","pluma","pollo","polo","pomo","pone","pozo","pueblo","puede","puma","pupa","quema","queso","quiere","quiero","quince","quique","radio","raqueta","raton","rayo","reja","reloj","rie","rio","roca","roja","rojo","rollo","rosa","ruido","saco","sal","sala","sapito","sapo","se","seis","sello","semana","señor","silla","sofa","sol","sopa","soy","su","sube","subio","sumamos","sus","susi","tapa","tapete","taxi","taza","techo","tela","tero","tetina","tia","tienda","tiene","tigre","tigres","tina","tio","tito","toalla","toca","toma","tomate","tomo","topo","toro","tortuga","tos","tren","tres","trigo","tuna","u","un","una","unicornio","uno","uña","usa","uso","uva","va","vaca","ve","vela","voy","y","yate","yegua","yema","yo","yoyo","zanahoria","zapato","zorro","zumo"]};
+function silabas(w){
+  const low=w.toLowerCase(), VOC="aeiouáéíóúü", FUERTE="aeoáéóíú";
+  const U=[];let i=0;
+  while(i<w.length){
+    const c=low[i],d=low[i+1]||"",e=low[i+2]||"";
+    if((c=="c"&&d=="h")||(c=="l"&&d=="l")||(c=="r"&&d=="r")){U.push({t:w.substr(i,2),v:false});i+=2;continue}
+    if((c=="q"&&d=="u")||(c=="g"&&d=="u"&&"eiéí".includes(e))){U.push({t:w.substr(i,2),v:false});i+=2;continue}
+    if(VOC.includes(c))U.push({t:w[i],v:true});else if(/[a-zñ]/.test(c))U.push({t:w[i],v:false});else U.push({t:w[i],v:false,x:true});
+    i++;
+  }
+  // núcleos
+  const N=[];let k=0;
+  while(k<U.length){
+    if(!U[k].v){k++;continue}
+    let s=k,cur=[U[k]];k++;
+    while(k<U.length&&U[k].v){
+      const a=U[k-1].t.toLowerCase(),b=U[k].t.toLowerCase();
+      if(FUERTE.includes(a)&&FUERTE.includes(b)&&!(a=="í"&&b=="í")||(("aeo".includes(a))&&"íú".includes(b))){break}
+      cur.push(U[k]);k++;
+    }
+    N.push([s,k-1]);
+  }
+  if(N.length<2)return [w];
+  const cortes=[];
+  for(let j=0;j<N.length-1;j++){
+    const a=N[j][1]+1,b=N[j+1][0];const C=U.slice(a,b).map(u=>u.t.toLowerCase());const n=C.length;
+    const ins=x=>/^(pl|bl|cl|gl|fl|kl|pr|br|cr|gr|fr|tr|dr|kr)$/.test(x);
+    let cut;
+    if(n==0)cut=a;else if(n==1)cut=a;else if(n==2)cut=ins(C[0]+C[1])?a:a+1;
+    else if(n==3)cut=ins(C[1]+C[2])?a+1:a+2;else cut=a+2;
+    cortes.push(cut);
+  }
+  const out=[];let p=0;
+  cortes.forEach(c=>{out.push(U.slice(p,c).map(u=>u.t).join(""));p=c});
+  out.push(U.slice(p).map(u=>u.t).join(""));
+  return out;
+}
+
+
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nz=s=>s.toLowerCase().normalize("NFD").replace(/[̀-̂̄-ͯ]/g,"").normalize("NFC");
+const VOC=new Set(D.voc.map(v=>v.normalize("NFC")));
+const LEC=D.b.filter(b=>b.t=="L"),EV=D.b.filter(b=>b.t=="E");
+const lec=n=>LEC.find(b=>b.n==n),ev=n=>EV.find(b=>b.n==n);
+const BLOQ=[{n:1,t:"Vocales",a:1,b:5},{n:2,t:"Primeras consonantes",a:6,b:12},{n:3,t:"Sílabas que cierran y nuevas letras",a:13,b:18},{n:4,t:"Más letras",a:19,b:25},{n:5,t:"Letras difíciles y trabadas",a:26,b:34}];
+/* ---------- guardado en este equipo ---------- */
+const K="leo-doble-via";
+let S={grado:1,actual:1,hechas:{},alumnos:[],notas:true,esc:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+/* ---------- voz ---------- */
+let VOZ=null;const hayVoz="speechSynthesis" in window;
+function elige(){if(!hayVoz)return;const v=speechSynthesis.getVoices();VOZ=v.find(x=>/es[-_]MX/i.test(x.lang))||v.find(x=>/es[-_](US|419)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}
+if(hayVoz){elige();speechSynthesis.onvoiceschanged=elige}
+function di(t,vel){if(!hayVoz)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-MX";if(VOZ)u.voice=VOZ;u.rate=vel||.8;speechSynthesis.speak(u)}
+const bv=(t,txt)=>hayVoz?`<button class="bt mini cl" data-di="${esc(t)}">🔊${txt?" "+txt:""}</button>`:"";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-di]");if(b){e.stopPropagation();di(b.dataset.di)}});
+/* ---------- barra ---------- */
+function aplica(){document.body.classList.toggle("sin-notas",!S.notas);document.documentElement.style.setProperty("--esc",S.esc);$("#bNotas").style.opacity=S.notas?1:.55}
+$("#bNotas").onclick=()=>{S.notas=!S.notas;guarda();aplica()};
+$("#bMas").onclick=()=>{S.esc=Math.min(1.6,+(S.esc+.1).toFixed(1));guarda();aplica()};
+$("#bMenos").onclick=()=>{S.esc=Math.max(.6,+(S.esc-.1).toFixed(1));guarda();aplica()};
+$("#bFull").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+aplica();
+/* ---------- sílabas a color ---------- */
+const silHTML=w=>silabas(w).map((s,i)=>`<span class="s${i%2}">${esc(s)}</span>`).join("");
+const silPunto=w=>silabas(w).join("·");
+/* ---------- reloj de la clase ---------- */
+let RT=null,RT0=0,RTmin=0;
+function relojPaso(min){RT0=Date.now();RTmin=min;const r=$("#reloj");r.hidden=!min;clearInterval(RT);if(!min)return;
+  const t=()=>{const s=Math.floor((Date.now()-RT0)/1000);r.textContent=`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")} / ${min} min`;r.classList.toggle("tarde",s>min*60)};t();RT=setInterval(t,1000)}
+/* ---------- rutas ---------- */
+function ruta(){hayVoz&&speechSynthesis.cancel();clearInterval(TI);relojPaso(0);
+  const h=location.hash.replace(/^#\/?/,"").split("/");window.scrollTo(0,0);
+  const v={"":inicio,guia:guia,lecciones:lecciones,l:vLeccion,e:vEval,diag:vDiag,tarjetas:vTarjetas,registro:vRegistro,casa:vCasa,porque:vPorque}[h[0]]||inicio;
+  v(h[1],h[2])}
+addEventListener("hashchange",ruta);
+/* ---------- inicio ---------- */
+function inicio(){
+  const a=S.actual||1;const L=lec(a);
+  app.innerHTML=`<section class="hero">
+    <span style="opacity:.8">Aula Inteligente Integral</span>
+    <h1>Leo y escribo · <span class="doble">Método Doble Vía</span></h1>
+    <p>Cada sonido que el niño aprende a leer, lo escribe ese mismo día. Cada ficha usa solo letras que ya se enseñaron: el niño siempre puede leer lo que tiene enfrente y nunca tiene que adivinar.</p>
+    <div class="fila"><a class="bt na" href="#/l/${a}">▶ Dar la clase de hoy: Lección ${a} · ${esc(L.titulo)}</a><a class="bt bl" href="#/guia">Cómo hacerlo en 5 pasos</a></div>
+  </section>
+  <div class="grid menu">
+    ${[["guia","🧭","Cómo hacerlo","5 pasos, la clase diaria de 30 minutos y las reglas de oro."],
+       ["diag","🩺","Diagnóstico","10 minutos por alumno para acomodarlo en ★, ★★ o ★★★."],
+       ["lecciones","📚","Las 34 lecciones","De las vocales a las sílabas trabadas, con 5 evaluaciones."],
+       ["tarjetas","⚡","Repaso relámpago","Tarjetas de letras y sílabas en pantalla grande."],
+       ["registro","📋","Registro del grupo","Niveles, semáforo y palabras por minuto de cada alumno."],
+       ["casa","🏠","En casa","10 minutos diarios con la familia. Hoja para imprimir."],
+       ["porque","🔬","Por qué funciona","En qué investigación se apoya cada parte del método."]]
+      .map(([h,i,t,p])=>`<a class="card" href="#/${h}"><span class="ic">${i}</span><h3>${t}</h3><p>${p}</p></a>`).join("")}
+    <a class="card" href="Leo-y-escribo-Metodo-Doble-Via.pdf" download><span class="ic">🖨️</span><h3>Cuadernillo para imprimir</h3><p>Las 54 páginas en PDF: fichas, evaluaciones, tarjetas y registro.</p></a>
+    <a class="card" href="#" id="bDesc"><span class="ic">⬇️</span><h3>Descargar el curso</h3><p>Guárdalo en tu computadora para usarlo sin internet con el proyector.</p></a>
+  </div>`;
+  $("#bDesc").onclick=e=>{e.preventDefault();descarga()};
+}
+async function descarga(){try{const r=await fetch(location.pathname,{cache:"no-store"});const b=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Leo y escribo - Metodo Doble Via.html";document.body.appendChild(a);a.click();a.remove()}catch(e){alert("Para descargarlo necesitas internet la primera vez. También puedes instalarlo: en Chrome, menú ⋮ › Instalar app.")}}
+/* ---------- guía ---------- */
+function guia(){
+  app.innerHTML=`<div class="prosa">
+  <h1>Cómo hacerlo en 5 pasos</h1>
+  <p class="mu">Este método enseña a leer y a escribir al mismo tiempo: cada sonido que el niño aprende a leer, lo escribe ese mismo día (por eso se llama «Doble Vía»).</p>
+  <ol>
+   <li><b>Diagnostica.</b> Aplica el <a href="#/diag">diagnóstico</a> a cada alumno. Son 10 minutos por niño.</li>
+   <li><b>Agrupa.</b> Con el diagnóstico, acomoda a tus alumnos en 3 niveles (★, ★★, ★★★). Quedan en el <a href="#/registro">Registro del grupo</a>.</li>
+   <li><b>Da la clase diaria.</b> Todos los días, 30 minutos, con la rutina de abajo. Siempre igual: los niños aprenden más rápido cuando ya saben qué sigue.</li>
+   <li><b>Avanza a buen ritmo.</b> Vocales: una lección por día. Consonantes: una lección cada 2 días (día 1: secciones 1 a 4; día 2: secciones 3 a 6). Si el grupo no lo domina, repite la ficha; si ya lo domina, avanza.</li>
+   <li><b>Mide y reacomoda.</b> Al terminar cada bloque hay una Evaluación rápida. Con ella reacomodas los niveles.</li>
+  </ol>
+  <h2>Ritmo sugerido</h2>
+  <table class="tabla"><tr><th>Bloque</th><th>Lecciones</th><th>Días de clase</th><th>Evaluación</th></tr>
+  ${BLOQ.map((b,i)=>`<tr><td>${b.n}. ${b.t}</td><td>${b.a} a ${b.b}</td><td>${[5,14,12,14,18][i]}</td><td><a href="#/e/${b.n}">Evaluación ${b.n}</a></td></tr>`).join("")}</table>
+  <p class="mu" style="margin-top:8px">En total son unos 63 días de clase (alrededor de 13 semanas). Es una meta, no una regla: el ritmo lo marca lo que tu grupo domina.</p>
+  <h2>Las 5 reglas de oro</h2>
+  <ul><li><b>Enseña el sonido, no el nombre.</b> Di «mmm», no «eme». El niño une sonidos, no nombres de letras.</li>
+  <li><b>Yo lo hago, lo hacemos, lo haces.</b> Primero lo haces tú, luego todos juntos, luego cada uno solo.</li>
+  <li><b>Nada de adivinar.</b> Que señale con el dedo y suene cada sílaba. Si adivina, regrésalo a la sílaba.</li>
+  <li><b>Corrige al instante y con calma.</b> Si se equivoca, muestra el modelo correcto en el momento y que lo repita bien.</li>
+  <li><b>Todos responden.</b> Coro y turnos rápidos. Nadie se queda sin leer en la clase.</li></ul>
+  <h2>La clase diaria de 30 minutos</h2>
+  <p>Al abrir una lección, el curso te lleva paso por paso y el reloj de arriba te marca el tiempo de cada parte.</p>
+  <table class="tabla"><tr><th>Min.</th><th>Paso</th><th>El maestro</th><th>Los alumnos</th></tr>
+  <tr><td>3</td><td>Repaso relámpago</td><td>Muestra las letras y sílabas ya vistas, rápido y en desorden: «¿Cómo suena?»</td><td>Dicen el sonido en coro. Después, 3 o 4 niños solos.</td></tr>
+  <tr><td>4</td><td>1. Escucho</td><td>Dice las palabras despacio, estirando el primer sonido: «mmmesa».</td><td>Colorean el círculo si escuchan el sonido (o aplauden las sílabas).</td></tr>
+  <tr><td>6</td><td>Letra nueva y 2. Trazo</td><td>Presenta la letra: «Esta es la m. Suena mmm. Mi boca se cierra.» Traza la letra grande diciendo el sonido.</td><td>Repiten el sonido, trazan en el aire y luego sobre las letras grises.</td></tr>
+  <tr><td>6</td><td>3. Leo sílabas y 4. Leo palabras</td><td>Une sonidos en voz alta: «mmm… aaa: ma». Señala cada sílaba y después cada palabra.</td><td>Leen en coro, luego en parejas. El maestro escucha a 3 o 4 niños de nivel ★.</td></tr>
+  <tr><td>6</td><td>5. Escribo</td><td>Dicta cada palabra 2 veces. «Díganla en sílabas con los dedos.» Escribe el modelo al final.</td><td>Escriben, comparan con el modelo, corrigen y leen lo que escribieron.</td></tr>
+  <tr><td>5</td><td>6. Leo y comprendo</td><td>Lee el texto modelo una vez. Luego coro, parejas y solos. Hace la pregunta.</td><td>Leen 3 veces y responden la pregunta.</td></tr></table>
+  <h2>Tres niveles en el mismo salón</h2>
+  <table class="tabla"><tr><th>Nivel</th><th>Cómo lo reconoces</th><th>En qué se enfoca</th></tr>
+  <tr><td>★ Inicio</td><td>Todavía no relaciona letras con sonidos. Escribe con letras sueltas o una letra por sílaba (presilábico o silábico).</td><td>Secciones 1, 2 y 3. Sonidos y sílabas con mucha práctica oral y tarjetas.</td></tr>
+  <tr><td>★★ En camino</td><td>Conoce varios sonidos y une sílabas despacio. Escribe palabras con letras faltantes (silábico-alfabético).</td><td>Secciones 3, 4 y 5. Leer y escribir palabras completas.</td></tr>
+  <tr><td>★★★ Lector</td><td>Lee palabras y oraciones cortas. Escribe con todas las letras (alfabético).</td><td>Secciones 4, 5 y 6. Lectura repetida para ganar velocidad y comprensión.</td></tr></table>
+  <p style="margin-top:8px">Todos hacen la ficha completa. Mientras el grupo trabaja solo, el maestro se sienta 8 a 10 minutos con el nivel ★. Al terminar cada bloque se reacomoda: nadie se queda fijo en un nivel.</p>
+  <h2>Semáforo de cada evaluación</h2>
+  <table class="tabla"><tr><th>Color</th><th>Qué significa</th><th>Qué hacer</th></tr>
+  <tr><td><span class="sem Verde">Verde</span></td><td>Lee 9 o 10 de las sílabas y palabras y escribe 4 o 5 del dictado.</td><td>Sigue avanzando. Si ya lee el texto con facilidad, súbelo de nivel.</td></tr>
+  <tr><td><span class="sem Amarillo">Amarillo</span></td><td>Lee 6 a 8 y escribe 3.</td><td>Repite las fichas del bloque en el grupo pequeño con el maestro.</td></tr>
+  <tr><td><span class="sem Rojo">Rojo</span></td><td>Lee 5 o menos o escribe 2 o menos.</td><td>Vuelve a las tarjetas de sonidos. Diario 10 minutos extra con el maestro. Avisa a la familia y, si se repite, a USAER.</td></tr></table>
+  <h2>Velocidad lectora (palabras por minuto, estándares de la SEP)</h2>
+  <table class="tabla"><tr><th>Grado</th><th>Requiere apoyo</th><th>Se acerca</th><th>Estándar</th><th>Avanzado</th></tr>
+  <tr><td>1.°</td><td>Menos de 15</td><td>15 a 34</td><td>35 a 59</td><td>Más de 59</td></tr>
+  <tr><td>2.°</td><td>Menos de 35</td><td>35 a 59</td><td>60 a 84</td><td>Más de 84</td></tr>
+  <tr><td>3.°</td><td>Menos de 60</td><td>60 a 84</td><td>85 a 99</td><td>Más de 99</td></tr></table>
+  <p style="margin-top:8px"><b>Meta del método:</b> que el alumno termine la lección 34 leyendo con estándar o avanzado para su grado y comprendiendo lo que lee. Leer rápido sin comprender no cuenta: siempre haz la pregunta.</p>
+  <h2>Si un niño no avanza</h2>
+  <ul><li>Revisa que no se esté saltando la sección 1: sin oír los sonidos no puede unirlos.</li>
+  <li>Regrésalo a la última lección que sí dominó y avanza desde ahí, aunque el grupo vaya adelante.</li>
+  <li>Usa las <a href="#/tarjetas">tarjetas</a> 5 minutos diarios: tú dices el sonido y él toma la tarjeta; luego al revés.</li>
+  <li>Si después de dos evaluaciones sigue en rojo, platícalo con la familia y con USAER.</li></ul>
+  <p style="margin-top:18px"><a class="bt na" href="#/lecciones">Ir a las lecciones</a></p></div>`}
+/* ---------- lista de lecciones ---------- */
+function lecciones(){
+  app.innerHTML=`<h1>Las 34 lecciones</h1><p class="mu">Toca una lección para darla en pantalla. La marcada en naranja es donde va tu grupo.</p>`+
+  BLOQ.map(B=>`<div class="bloque"><h2>Bloque ${B.n} · ${B.t}</h2><span class="mu">Lecciones ${B.a} a ${B.b}</span></div><div class="lecs">`+
+   LEC.filter(l=>l.n>=B.a&&l.n<=B.b).map(l=>`<a class="lec${S.hechas[l.n]?" hecha":""}${S.actual==l.n?" act":""}" href="#/l/${l.n}"><span class="n">Lección ${l.n}</span><span class="le">${esc(l.letra)}</span><span class="t">${esc(l.titulo)}</span></a>`).join("")+
+   `<a class="lec ev" href="#/e/${B.n}"><span class="n">Al terminar el bloque</span><span class="le">Evaluación ${B.n}</span><span class="t">Semáforo y palabras por minuto</span></a></div>`).join("")}
+/* ---------- lección ---------- */
+const NIV=n=>`<span class="es">${"★".repeat(n)}${"☆".repeat(3-n)}</span>`;
+function previas(n){let s=[];LEC.filter(l=>l.n<n).forEach(l=>{const x=l.secs.find(z=>z.k==3);if(x&&x.items)s=s.concat(l.n<=5?[l.letra.split(" ")[1]||l.letra]:x.items)});return [...new Set(s)]}
+function pasosDe(L){const P=[];if(L.n>1)P.push({id:"r",nom:"Repaso relámpago",min:3});
+  L.secs.forEach(s=>P.push({id:s.k,nom:s.k+". "+s.nom.replace(" y luego lo leo",""),niv:s.niv,min:{1:4,2:6,3:3,4:3,5:6,6:5}[s.k],s}));return P}
+let TI=null;
+function vLeccion(n,p){
+  n=+n||1;const L=lec(n);if(!L)return lecciones();const P=pasosDe(L);let i=Math.max(0,P.findIndex(x=>String(x.id)==p));if(p==null)i=0;
+  const vocal=n<=5;
+  app.innerHTML=`<div class="cab"><div class="letra">${esc(L.letra)}</div>
+   <div><span class="mu">Lección ${n} · Bloque ${BLOQ.find(b=>n>=b.a&&n<=b.b).n}</span><h1>${esc(L.titulo)}</h1>
+   <div class="datos"><span>Palabra clave: <b>${esc(L.clave)}</b> ${bv(L.clave.replace("·",","))}</span><span>${L.tipo}: <b>${esc(L.sil)}</b></span></div></div>
+   <div class="fila"><a class="bt mini cl" href="#/lecciones">☰ Lecciones</a><button class="bt mini cl" id="bImp">🖨️ Ficha</button></div></div>
+   <nav class="pasos">${P.map((x,k)=>`<button class="paso${k==i?" on":""}" data-i="${k}">${x.nom} ${x.niv?NIV(x.niv):""}</button>`).join("")}</nav>
+   <section class="esc" id="esc"></section>
+   <div class="nav"><button class="bt cl" id="bAnt">← Anterior</button>
+   <span class="fila">${S.actual==n?"":`<button class="bt mini cl" id="bAqui">📌 Aquí va mi grupo</button>`}</span>
+   <button class="bt" id="bSig">Siguiente →</button></div>`;
+  const ir=k=>{i=k;history.replaceState(null,"",`#/l/${n}/${P[k].id}`);document.querySelectorAll(".paso").forEach((b,j)=>b.classList.toggle("on",j==k));
+    document.querySelectorAll(".paso")[k].scrollIntoView({block:"nearest",inline:"center"});pinta();};
+  const pinta=()=>{clearInterval(TI);hayVoz&&speechSynthesis.cancel();const x=P[i],E=$("#esc");relojPaso(x.min);
+    $("#bAnt").disabled=i==0;
+    const fin=i==P.length-1;$("#bSig").textContent=fin?(n<34?"Terminé la lección ✓":"Terminé ✓"):"Siguiente →";
+    if(x.id=="r")return pasoRepaso(E,L);
+    ({1:pasoEscucho,2:pasoTrazo,3:pasoLeo,4:vocal?pasoEncierro:pasoLeo,5:pasoDictado,6:pasoTexto})[x.id](E,L,x.s)};
+  document.querySelectorAll(".paso").forEach(b=>b.onclick=()=>ir(+b.dataset.i));
+  $("#bAnt").onclick=()=>i>0&&ir(i-1);
+  $("#bSig").onclick=()=>{if(i<P.length-1)return ir(i+1);S.hechas[n]=true;
+    const ev=BLOQ.find(b=>b.b==n);S.actual=Math.min(34,n+1);guarda();location.hash=ev?`#/e/${ev.n}`:`#/l/${n+1}`};
+  const ba=$("#bAqui");if(ba)ba.onclick=()=>{S.actual=n;guarda();ba.remove()};
+  $("#bImp").onclick=()=>imprimeFicha(L);
+  document.onkeydown=e=>{if(!location.hash.startsWith("#/l/")||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=="ArrowRight")$("#bSig").click();if(e.key=="ArrowLeft")$("#bAnt").click()};
+  pinta();
+}
+function nota(t){return `<div class="nota"><b>Maestro:</b> ${t}</div>`}
+/* Repaso relámpago dentro de la lección */
+function pasoRepaso(E,L){
+  const fuente=(L.repaso&&L.repaso.length?L.repaso:[]).concat(previas(L.n));const lista=[...new Set(fuente)].sort(()=>Math.random()-.5).slice(0,12);let k=0;
+  E.innerHTML=`<h2>Repaso relámpago</h2>${nota("Muestra cada tarjeta rápido y en desorden: «¿Cómo suena?». Primero en coro; después, 3 o 4 niños solos. Toca la tarjeta para pasar a la siguiente.")}
+   <div class="foco"><div class="grande" id="g"></div><div class="mu" id="c"></div>
+   <div class="fila"><button class="bt cl" id="b1">← Anterior</button><button class="bt" id="b2">Siguiente →</button><button class="bt cl" id="b3">🔀 Revolver</button></div></div>`;
+  const m=()=>{$("#g").textContent=lista[k];$("#c").textContent=`${k+1} de ${lista.length}`};
+  $("#g").onclick=$("#b2").onclick=()=>{k=(k+1)%lista.length;m()};$("#b1").onclick=()=>{k=(k-1+lista.length)%lista.length;m()};
+  $("#b3").onclick=()=>{lista.sort(()=>Math.random()-.5);k=0;m()};m()}
+/* 1. Escucho */
+function pasoEscucho(E,L){
+  const sil=L.escModo=="sil",obj=L.escObj||"";const W=L.escucho||[];
+  E.innerHTML=`<h2>1. ${sil?"Escucho y aplaudo":"Escucho y coloreo"} ${NIV(1)}</h2>
+  ${nota(sil?"Diga cada palabra despacio. Los alumnos aplauden las sílabas y anotan en el círculo cuántas tiene. Toque «Ver» para comprobar.":`Diga despacio cada palabra estirando el primer sonido. Si empieza con el sonido de «${esc(obj)}», los alumnos colorean el círculo de ese número. Toque el círculo para colorearlo y «Ver» para comprobar.`)}
+  <div class="oyes">${W.map((w,k)=>`<div class="oye"><span class="num">${k+1}</span>${bv(w,"Decir")}
+   <button class="circulo" data-c aria-label="Círculo ${k+1}"></button><div class="pal" data-w="${esc(w)}"></div><button class="bt mini cl" data-ver>Ver</button></div>`).join("")}</div>`;
+  E.querySelectorAll("[data-c]").forEach(c=>c.onclick=()=>c.classList.toggle("on"));
+  E.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{const d=b.previousElementSibling,w=d.dataset.w;
+    if(sil){const s=silabas(w);d.innerHTML=`${silHTML(w)}<div class="dots" style="justify-content:center;margin-top:6px">${s.map(()=>"<i></i>").join("")}</div><div class="mu" style="font-size:1rem">${s.length} sílabas</div>`}
+    else{const o=obj.toLowerCase(),ok=nz(w).startsWith(nz(o));d.innerHTML=ok?`<mark>${esc(w.slice(0,o.length))}</mark>${esc(w.slice(o.length))}`:esc(w);d.insertAdjacentHTML("beforeend",`<div style="font-size:1rem;font-family:var(--fu)" class="${ok?"":"mu"}">${ok?"✓ Sí empieza":"No empieza así"}</div>`)}
+    b.remove()})}
+/* 2. Trazo */
+function pasoTrazo(E,L,s){
+  const g=[...new Set((s.trazo||"").split(/\s+/).filter(Boolean))];let k=0;
+  E.innerHTML=`<h2>2. Trazo ${NIV(1)}</h2>${nota(`Presente la letra y diga su sonido, no su nombre. Trace grande diciendo el sonido; los alumnos trazan en el aire y luego un niño pasa a trazar aquí con el dedo o el ratón.`)}
+   <div class="fila" id="gs">${g.map((x,j)=>`<button class="bt mini ${j?"cl":""}" data-g="${j}" style="font-family:var(--fl);font-size:1.3rem">${esc(x)}</button>`).join("")}<span style="flex:1"></span>${bv(g[0],"Sonido")}<button class="bt mini cl" id="bBorra">🧽 Borrar</button></div>
+   <div class="lienzo" id="lz"><canvas id="cg"></canvas><canvas id="cp"></canvas></div>`;
+  const lz=$("#lz"),cg=$("#cg"),cp=$("#cp");let strokes=[],cur=null;
+  const tam=()=>{const r=lz.getBoundingClientRect(),d=devicePixelRatio||1;[cg,cp].forEach(c=>{c.width=r.width*d;c.height=r.height*d;c.getContext("2d").setTransform(d,0,0,d,0,0)});guia();dib()};
+  const guia=()=>{const r=lz.getBoundingClientRect(),c=cg.getContext("2d");c.clearRect(0,0,r.width,r.height);const t=g[k]||"";let f=r.height*.62;c.font=`700 ${f}px Andika, "Century Gothic", sans-serif`;
+    while(c.measureText(t).width>r.width*.9&&f>20){f-=4;c.font=`700 ${f}px Andika, "Century Gothic", sans-serif`}
+    c.textAlign="center";c.textBaseline="alphabetic";c.fillStyle="#E8EEF3";c.fillText(t,r.width/2,r.height*.72);c.setLineDash([6,8]);c.lineWidth=2;c.strokeStyle="#9DB3C4";c.strokeText(t,r.width/2,r.height*.72)};
+  const dib=()=>{const r=lz.getBoundingClientRect(),c=cp.getContext("2d");c.clearRect(0,0,r.width,r.height);c.lineCap="round";c.lineJoin="round";c.lineWidth=Math.max(8,r.height/32);c.strokeStyle="#D35400";
+    strokes.forEach(st=>{c.beginPath();st.forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(st.length==1)c.lineTo(st[0][0]+.1,st[0][1]);c.stroke()})};
+  const pt=e=>{const r=lz.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  cp.onpointerdown=e=>{cp.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur);dib()};
+  cp.onpointermove=e=>{if(cur){cur.push(pt(e));dib()}};cp.onpointerup=cp.onpointercancel=()=>cur=null;
+  $("#bBorra").onclick=()=>{strokes=[];dib()};
+  E.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{k=+b.dataset.g;E.querySelectorAll("[data-g]").forEach(x=>x.classList.toggle("cl",x!=b));const v=E.querySelector("#gs [data-di]");if(v)v.dataset.di=g[k];strokes=[];guia();dib()});
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(tam);new ResizeObserver(()=>tam()).observe(lz)}
+/* 3 y 4. Leo sílabas / palabras */
+function pasoLeo(E,L,s){
+  const pal=s.nom.includes("palabras"),items=s.items||[];let modo=false;
+  E.innerHTML=`<h2>${s.k}. ${esc(s.nom)} ${NIV(s.niv)}</h2>
+  ${nota(pal?"Señale cada palabra. Primero en coro, luego en parejas; escuche a 3 o 4 niños de nivel ★. Toque una palabra para marcarla y oírla. «Ver en sílabas» ayuda a quien todavía no las une.":"Una sonidos en voz alta: «mmm… aaa: ma». Señale cada sílaba; primero en coro, luego en parejas. Toque una tarjeta para marcarla.")}
+  <div class="fila">${pal?`<button class="bt mini cl" id="bSil">Ver en sílabas</button>`:""}<button class="bt mini cl" id="bAz">🔀 En desorden</button><button class="bt mini cl" id="bUno">🔦 Una por una</button><button class="bt mini cl" id="bLim">Limpiar</button></div>
+  <div class="tiles" id="ts"></div>
+  ${!pal&&L.repaso?`<div><b class="mu">Repaso:</b><div class="tiles" id="rp" style="justify-content:flex-start;margin-top:8px">${L.repaso.map(x=>`<button class="tile sm">${esc(x)}</button>`).join("")}</div></div>`:""}`;
+  let orden=items.slice();
+  const m=()=>{$("#ts").innerHTML=orden.map(w=>`<button class="tile${pal?" pal":""}" data-w="${esc(w)}">${modo?silHTML(w):esc(w)}</button>`).join("");
+    E.querySelectorAll("#ts .tile").forEach(t=>t.onclick=()=>{E.querySelectorAll("#ts .tile.on").forEach(x=>{x.classList.remove("on");x.classList.add("leido")});t.classList.add("on");if(pal||L.n<=5)di(t.dataset.w)})};
+  if(pal)$("#bSil").onclick=()=>{modo=!modo;$("#bSil").textContent=modo?"Ver normal":"Ver en sílabas";m()};
+  $("#bAz").onclick=()=>{orden.sort(()=>Math.random()-.5);m()};$("#bLim").onclick=()=>{orden=items.slice();m()};
+  $("#bUno").onclick=()=>focoLista(E,orden,pal);
+  E.querySelectorAll("#rp .tile").forEach(t=>t.onclick=()=>t.classList.toggle("leido"));m()}
+function focoLista(E,lista,pal){let k=0;const prev=E.innerHTML;
+  E.innerHTML=`<div class="foco"><div class="grande" id="g" style="${pal?"font-size:calc(clamp(3.4rem,12vw,8rem)*var(--esc))":""}"></div><div class="mu" id="c"></div>
+  <div class="fila"><button class="bt cl" id="b1">←</button><button class="bt" id="b2">Siguiente →</button>${pal?`<button class="bt cl" id="b4">Sílabas</button>`:""}<button class="bt cl" id="b3">✕ Ver todas</button></div></div>`;
+  let sil=false;const m=()=>{$("#g").innerHTML=sil?silHTML(lista[k]):esc(lista[k]);$("#c").textContent=`${k+1} de ${lista.length}`};
+  $("#g").onclick=$("#b2").onclick=()=>{k=(k+1)%lista.length;m()};$("#b1").onclick=()=>{k=(k-1+lista.length)%lista.length;m()};
+  if(pal)$("#b4").onclick=()=>{sil=!sil;m()};$("#b3").onclick=()=>$(".paso.on").click();m()}
+/* 4. Encierro (vocales) */
+function pasoEncierro(E,L,s){
+  const obj=L.titulo.slice(-1),lin=s.linea||[];
+  E.innerHTML=`<h2>4. ${esc(s.nom)} ${NIV(2)}</h2>${nota(`Los alumnos pasan a encerrar todas las «${obj}». Al final toque «Revisar».`)}
+  <div class="tiles" id="ts">${lin.map(x=>`<button class="tile sm" data-x="${x}">${x}</button>`).join("")}</div>
+  <div class="fila" style="justify-content:center"><button class="bt" id="bRev">Revisar</button><button class="bt cl" id="bOtra">Otra vez</button><span class="cont" id="res"></span></div>`;
+  E.querySelectorAll("#ts .tile").forEach(t=>t.onclick=()=>{t.classList.remove("bien","mal","falta");t.classList.toggle("circ")});
+  $("#bRev").onclick=()=>{let b=0,t=0;E.querySelectorAll("#ts .tile").forEach(x=>{const es=x.dataset.x==obj,c=x.classList.contains("circ");if(es)t++;
+    x.classList.remove("circ","bien","mal","falta");if(es&&c){x.classList.add("bien");b++}else if(!es&&c)x.classList.add("mal");else if(es)x.classList.add("falta")});
+    $("#res").textContent=`${b} de ${t} «${obj}» encontradas`};
+  $("#bOtra").onclick=()=>pasoEncierro(E,L,s)}
+/* 5. Dictado */
+function pasoDictado(E,L){
+  const W=L.dicte||[];let k=0;
+  E.innerHTML=`<h2>5. Escribo lo que me dictan y luego lo leo ${NIV(2)}</h2>
+  ${nota("Dicte cada palabra 2 veces. «Díganla en sílabas con los dedos.» Que la escriban en su cuaderno; luego muestre el modelo, que comparen, corrijan y lean lo que escribieron.")}
+  <div class="dict" id="dc"></div>${L.comp?`<hr style="border:0;border-top:1px solid var(--li);width:100%"><div id="cp"></div>`:""}
+  ${L.para?`<div class="aviso"><b>✉️ Escribo para alguien:</b> ${esc(L.para)}</div>`:""}`;
+  const m=()=>{const w=W[k],s=silabas(w);$("#dc").innerHTML=`<div class="mu">Palabra ${k+1} de ${W.length}</div>
+   <div class="fila" style="justify-content:center">${hayVoz?`<button class="bt na" id="bDi">🔊 Dictar 2 veces</button>`:`<span class="aviso">Díctela usted en voz alta.</span>`}<button class="bt cl" id="bDed">✋ Sílabas con los dedos</button><button class="bt cl" id="bMod">👀 Ver modelo</button></div>
+   <div class="cajas" id="cj"></div>
+   <input class="escribe" id="inp" placeholder="Escribe aquí (opcional)" autocomplete="off" autocapitalize="off" spellcheck="false">
+   <div id="fb" class="cont"></div>
+   <div class="fila"><button class="bt cl" id="bA" ${k?"":"disabled"}>← Anterior</button><button class="bt" id="bS" ${k<W.length-1?"":"disabled"}>Siguiente palabra →</button></div>`;
+   if(hayVoz)$("#bDi").onclick=()=>{di(w,.7);setTimeout(()=>di(w,.7),1600)};
+   $("#bDed").onclick=()=>{$("#cj").innerHTML=s.map(()=>"<span></span>").join("")};
+   $("#bMod").onclick=()=>{$("#cj").innerHTML=s.map((x,j)=>`<span class="s${j%2}">${esc(x)}</span>`).join("")};
+   $("#inp").onkeydown=e=>{if(e.key=="Enter"){const v=e.target.value.trim();if(!v)return;
+     $("#fb").innerHTML=v.toLowerCase()==w.toLowerCase()?`<span style="color:var(--ok)">✓ ¡Muy bien!</span>`:nz(v)==nz(w)?`<span style="color:var(--am)">Casi: revisa el acento</span>`:`<span style="color:var(--ro)">Compárala con el modelo</span>`;$("#bMod").click()}};
+   $("#bA").onclick=()=>{k--;m()};$("#bS").onclick=()=>{k++;m()}};
+  if(W.length)m();if(L.comp)completo($("#cp"),L)}
+function completo(C,L){
+  let sel=null;
+  C.innerHTML=`<h3 style="margin-bottom:6px">Completo la palabra</h3>${nota("Toque un hueco y después la sílaba que va. Cuando estén todos, toque «Revisar».")}
+   <div class="compl" id="pc">${L.comp.map((g,a)=>`<div class="palc" data-a="${a}">${g.t.map((t,b)=>t=="___"?`<span class="hueco" data-h="${a}-${b}"></span>`:`<span>${esc(t)}</span>`).join("")}</div>`).join("")}</div>
+   <div class="opc" style="margin-top:12px">${L.usa.map(u=>`<button class="tile sm" data-u="${esc(u)}">${esc(u)}</button>`).join("")}</div>
+   <div class="fila" style="justify-content:center;margin-top:12px"><button class="bt" id="bRc">Revisar</button><button class="bt cl" id="bLc">Borrar</button><span class="cont" id="rc"></span></div>`;
+  const hs=()=>C.querySelectorAll(".hueco");
+  hs().forEach(h=>h.onclick=()=>{hs().forEach(x=>x.classList.remove("sel"));h.classList.add("sel");sel=h});
+  const prim=()=>{for(const h of hs())if(!h.textContent)return h;return null};
+  C.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const h=sel||prim();if(!h)return;h.textContent=b.dataset.u;h.classList.add("lleno");h.classList.remove("sel");sel=null;const n=prim();if(n){n.classList.add("sel");sel=n}});
+  $("#bLc").onclick=()=>completo(C,L);
+  $("#bRc").onclick=()=>{let ok=0;C.querySelectorAll(".palc").forEach(p=>{const w=[...p.children].map(x=>x.textContent).join("");const full=![...p.querySelectorAll(".hueco")].some(h=>!h.textContent);
+    const bien=full&&VOC.has(nz(w));p.classList.toggle("ok",bien);p.classList.toggle("no",full&&!bien);if(bien)ok++});$("#rc").textContent=`${ok} de ${L.comp.length} palabras`}}
+/* 6. Leo y comprendo */
+function pasoTexto(E,L,s){
+  const pal=(s.texto||"").split(/\s+/).filter(Boolean),nw=pal.filter(w=>/[a-záéíóúñü]/i.test(w)).length;
+  E.innerHTML=`<h2>6. Leo y comprendo ${NIV(3)}</h2>
+  ${nota("Lea el texto modelo una vez. Luego en coro, en parejas y solos. «Leer con guía» va marcando cada palabra al ritmo que elija.")}
+  <div class="texto" id="tx">${pal.map((w,j)=>`<span data-j="${j}">${esc(w)}</span>`).join(" ")}</div>
+  <div class="fila">${hayVoz?`<button class="bt na" id="bMod">🔊 Escuchar el modelo</button>`:""}<button class="bt" id="bGuia">▶ Leer con guía</button>
+   <label class="mu">Ritmo <select id="vel">${[20,30,40,60,80].map(v=>`<option value="${v}"${v==30?" selected":""}>${v} palabras/min</option>`).join("")}</select></label></div>
+  <div class="chk"><span class="mu">Lo leímos:</span>${[1,2,3].map(v=>`<label><input type="checkbox"> ${v}.ª vez</label>`).join("")}</div>
+  <div class="fila"><button class="bt cl" id="bCro">⏱ Medir palabras por minuto</button><span id="ppm" class="cont"></span></div>
+  ${L.pregunta?`<div class="card" style="background:var(--na-t);border-color:#F0B27A"><b>❓ Pregunta:</b> <span id="pq" hidden style="font-family:var(--fl);font-size:1.4rem">${esc(L.pregunta)}</span> <button class="bt mini na" id="bPq">Mostrar la pregunta</button></div>`:""}
+  ${L.para?`<div class="aviso"><b>✉️ Escribo para alguien:</b> ${esc(L.para)}</div>`:""}`;
+  if(hayVoz)$("#bMod").onclick=()=>di(s.texto,.75);
+  const sp=[...E.querySelectorAll("#tx span")];
+  sp.forEach(x=>x.onclick=()=>{sp.forEach(y=>y.classList.remove("on"));x.classList.add("on")});
+  $("#bGuia").onclick=()=>{clearInterval(TI);let j=0;const ms=60000/+$("#vel").value;sp.forEach(y=>y.classList.remove("on","ya"));
+    const f=()=>{if(j>0)sp[j-1].classList.replace("on","ya");if(j>=sp.length){clearInterval(TI);setTimeout(()=>sp.forEach(y=>y.classList.remove("ya")),900);return}sp[j].classList.add("on");j++};f();TI=setInterval(f,ms)};
+  if(L.pregunta)$("#bPq").onclick=e=>{$("#pq").hidden=false;e.target.remove();di(L.pregunta)};
+  cronometro($("#bCro"),$("#ppm"),nw)}
+function cronometro(b,out,nw,cb){let t0=0,iv=null;b.onclick=()=>{if(!t0){t0=Date.now();b.textContent="⏹ Terminó de leer";iv=setInterval(()=>out.textContent=((Date.now()-t0)/1000).toFixed(0)+" s",250)}
+  else{clearInterval(iv);const sg=(Date.now()-t0)/1000;t0=0;b.textContent="⏱ Medir otra vez";const p=sg<60?Math.round(nw*60/sg):nw;out.textContent=`${p} palabras por minuto (${Math.round(sg)} s, ${nw} palabras)`;cb&&cb(p)}}}
+/* ---------- imprimir ficha ---------- */
+function imprimeFicha(L){
+  const s=k=>L.secs.find(x=>x.k==k)||{};const t=s(6).texto||"";
+  $("#imp").innerHTML=`<div class="hoja"><h1>Lección ${L.n} · ${esc(L.titulo)}</h1>
+  <p class="nm" style="font-style:normal">Nombre: ______________________________ &nbsp; Fecha: ____________ &nbsp; Palabra clave: <b>${esc(L.clave)}</b></p>
+  <h3>1. Escucho ${L.escModo=="sil"?"y aplaudo":"y coloreo"} ★☆☆</h3><div>${[1,2,3,4,5,6].map(k=>`<span class="cel" style="font-size:14pt">${k} ◯</span>`).join("")}</div>
+  <p class="nm">Maestro: ${L.escModo=="sil"?"los alumnos aplauden las sílabas y escriben cuántas tiene":"si empieza con «"+esc(L.escObj)+"», colorean"}. Palabras: ${esc((L.escucho||[]).join(", "))}.</p>
+  <h3>2. Trazo ★☆☆</h3><div class="gris">${esc(s(2).trazo||"")}</div><div class="ren"></div>
+  <h3>3. ${esc(s(3).nom||"")} ★☆☆</h3><div>${(s(3).items||[]).map(x=>`<span class="cel">${esc(x)}</span>`).join("")}</div>
+  <h3>4. ${esc(s(4).nom||"")} ★★☆</h3><div>${s(4).linea?`<div style="font-size:22pt;letter-spacing:8px">${s(4).linea.join(" ")}</div>`:(s(4).items||[]).map(x=>`<span class="cel" style="font-size:16pt">${esc(x)}</span>`).join("")}</div>
+  <h3>5. Escribo lo que me dictan y luego lo leo ★★☆</h3><div class="ren"></div><div class="ren"></div>
+  <p class="nm">Maestro: dicte ${esc((L.dicte||[]).join(", "))}.</p>
+  ${L.completo?`<p style="font-size:16pt">Completo la palabra: ${esc(L.completo)} &nbsp; <small>Usa: ${esc(L.usa.join(" · "))}</small></p>`:""}
+  <h3>6. Leo y comprendo ★★★</h3><div class="tx">${esc(t)}</div><p>Lo leí: 1.ª vez ☐ &nbsp; 2.ª vez ☐ &nbsp; 3.ª vez ☐</p>
+  <p class="nm">Maestro: lean en coro, en parejas y solos. Pregunte: ${esc(L.pregunta||"")}</p></div>`;
+  setTimeout(()=>print(),200)}
+/* ---------- evaluación ---------- */
+const lvlSEP=(g,p)=>{const T={1:[15,35,60],2:[35,60,85],3:[60,85,100]}[g]||[15,35,60];return p<T[0]?"Requiere apoyo":p<T[1]?"Se acerca al estándar":p<T[2]?"Estándar":"Avanzado"};
+function semaforo(lect,d){return lect>=9&&d>=4?"Verde":(lect<=5||d<=2)?"Rojo":"Amarillo"}
+function selAlumno(id){return `<select id="${id}"><option value="">— Elige al alumno —</option>${S.alumnos.map(a=>`<option value="${a.id}">${esc(a.nom)}</option>`).join("")}</select>`}
+function vEval(n){
+  n=+n||1;const V=ev(n);if(!V)return lecciones();const lv=V.secs.filter(s=>s.items),tx=V.secs.find(s=>s.texto);
+  const nw=tx?tx.texto.split(/\s+/).filter(w=>/[a-záéíóúñü]/i.test(w)).length:0;
+  app.innerHTML=`<h1>Evaluación rápida ${n}</h1><p class="mu">${esc(V.titulo)} · Aplícala a cada alumno por separado (3 a 4 minutos). Toca lo que lea o escriba bien.</p>
+  <div class="fila" style="margin:14px 0">${selAlumno("al")}<a class="bt mini cl" href="#/registro">+ Agregar alumnos</a></div>
+  ${lv.map((s,j)=>`<div class="card" style="margin-bottom:14px"><div class="fila"><h3>${esc(s.nom)}</h3><span class="cont" data-ct="${j}">0 de ${s.items.length}</span></div>
+   <div class="tiles" data-g="${j}" style="margin-top:12px">${s.items.map(x=>`<button class="tile ${s.nom.includes("palabras")?"pal":"sm"}">${esc(x)}</button>`).join("")}</div></div>`).join("")}
+  <div class="card" style="margin-bottom:14px"><div class="fila"><h3>Escribo lo que me dictan</h3><span class="cont" id="cd">0 de ${V.dicte.length}</span></div>
+   <p class="mu">Dicte cada palabra y marque las que escribió bien.</p>
+   <div class="chk">${V.dicte.map(w=>`<label><input type="checkbox" data-d> <span class="lect" style="font-size:1.4rem">${esc(w)}</span></label> ${bv(w)}`).join("")}</div></div>
+  ${tx?`<div class="card" style="margin-bottom:14px"><h3>Leo y comprendo</h3><div class="texto" style="margin:10px 0">${esc(tx.texto)}</div>
+   <div class="fila"><button class="bt" id="bC">⏱ Empezó a leer</button><span id="pp" class="cont"></span></div>
+   <p style="margin-top:8px"><b>Pregunte:</b> ${esc(V.pregunta||"")}</p><div class="chk"><label><input type="checkbox" id="comp"> Respondió bien la pregunta</label></div></div>`:""}
+  <div class="res" id="res"></div>
+  <div class="fila" style="margin-top:14px"><label>Grado <select id="gr">${[1,2,3].map(g=>`<option${S.grado==g?" selected":""}>${g}</option>`).join("")}</select></label>
+   <button class="bt ok" id="bG">💾 Guardar en el registro</button><button class="bt cl" id="bN">Siguiente alumno</button><span id="msg" class="mu"></span></div>`;
+  let ppm=null;const cnt=j=>app.querySelectorAll(`[data-g="${j}"] .tile.leido`).length;
+  const calc=()=>{const c=lv.map((s,j)=>cnt(j));const d=app.querySelectorAll("[data-d]:checked").length;lv.forEach((s,j)=>app.querySelector(`[data-ct="${j}"]`).textContent=`${c[j]} de ${s.items.length}`);$("#cd").textContent=`${d} de ${V.dicte.length}`;
+    const lect=Math.min(...c),sem=semaforo(lect,d);const g=+$("#gr").value;
+    $("#res").innerHTML=`<div class="card">Lectura<b>${lect}/10</b></div><div class="card">Dictado<b>${d}/${V.dicte.length}</b></div>${tx?`<div class="card">Palabras por minuto<b>${ppm??"—"}</b>${ppm!=null?`<span class="mu">${lvlSEP(g,ppm)}</span>`:""}</div>`:""}<div class="card">Semáforo<b><span class="sem ${sem}">${sem}</span></b></div>`;
+    return {c,d,sem,lect}};
+  app.querySelectorAll("[data-g] .tile").forEach(t=>t.onclick=()=>{t.classList.toggle("leido");calc()});
+  app.querySelectorAll("[data-d]").forEach(x=>x.onchange=calc);$("#gr").onchange=()=>{S.grado=+$("#gr").value;guarda();calc()};
+  if(tx)cronometro($("#bC"),$("#pp"),nw,p=>{ppm=p;calc()});
+  $("#bG").onclick=()=>{const id=$("#al").value;if(!id){$("#msg").textContent="Primero elige al alumno.";return}const r=calc(),a=S.alumnos.find(x=>x.id==id);a.ev=a.ev||{};
+    a.ev[n]={sem:r.sem,ppm,lect:r.lect,d:r.d,comp:tx?$("#comp").checked:null,f:new Date().toISOString().slice(0,10)};guarda();$("#msg").innerHTML=`✓ Guardado: ${esc(a.nom)} · <span class="sem ${r.sem}">${r.sem}</span>${ppm!=null?" "+ppm:""}`};
+  $("#bN").onclick=()=>{const v=$("#al").selectedIndex;vEval(n);const s=$("#al");if(s.options.length>v+1)s.selectedIndex=v+1};
+  calc()}
+/* ---------- diagnóstico ---------- */
+function vDiag(){
+  const letras="a e i o u m p l s t n d r c b f j ñ ll y ch g z h v q k x w".split(" "),sil="ma pe li so tu na de ca bo ra".split(" "),pal="mesa pato luna casa dedo sopa nube gato perro flor".split(" ");
+  const ESC=["Escribe con letras sin relación con los sonidos, o una letra por sílaba","Escribe palabras con letras faltantes","Escribe las palabras completas (aunque tenga faltas de ortografía)"];
+  app.innerHTML=`<h1>Diagnóstico inicial</h1><p class="mu">10 minutos por alumno, de manera individual. No ayudes ni corrijas: lo que importa es ver qué sabe hoy.</p>
+  <div class="fila" style="margin:14px 0">${selAlumno("al")}<a class="bt mini cl" href="#/registro">+ Agregar alumnos</a></div>
+  <div class="card" style="margin-bottom:14px"><h3>Parte A · Escritura</h3><p>1. «Escribe tu nombre como puedas.» 2. Dicta, una por una, y que lea lo que escribió señalando con el dedo:</p>
+   <div class="fila">${["mariposa","caballo","gato","sol","El gato toma leche"].map(w=>`<span class="lect" style="font-size:1.4rem">${w}</span>${bv(w)}`).join(" ")}</div>
+   <p style="margin-top:10px"><b>¿Cómo escribió?</b></p><div class="chk" style="flex-direction:column;align-items:stretch">${ESC.map((t,j)=>`<label><input type="radio" name="ea" value="${j}"> ${t}</label>`).join("")}</div></div>
+  <div class="card" style="margin-bottom:14px"><div class="fila"><h3>Parte B · Sonidos de las letras</h3><span class="cont" id="cb"></span></div><p class="mu">Señala cada letra: «¿Cómo suena?». Toca las que diga bien (el sonido o el nombre cuentan).</p><div class="tiles" data-p="b">${letras.map(x=>`<button class="tile sm">${x}</button>`).join("")}</div></div>
+  <div class="card" style="margin-bottom:14px"><div class="fila"><h3>Parte C · Lectura</h3></div><p class="mu">Que lea en voz alta. Toca lo que lea bien.</p>
+   <div class="fila"><b>Sílabas</b><span class="cont" id="cs"></span></div><div class="tiles" data-p="s" style="margin:8px 0 14px">${sil.map(x=>`<button class="tile sm">${x}</button>`).join("")}</div>
+   <div class="fila"><b>Palabras</b><span class="cont" id="cp"></span></div><div class="tiles" data-p="p" style="margin:8px 0 14px">${pal.map(x=>`<button class="tile sm">${x}</button>`).join("")}</div>
+   <div class="texto" style="font-size:1.8rem">Mi papá tiene un perro. El perro se llama Toto. Toto come y salta en el patio.</div>
+   <div class="chk" style="margin-top:10px"><b>El texto:</b>${["No lo leyó","Leyó una parte","Lo leyó todo"].map((t,j)=>`<label><input type="radio" name="tx" value="${j}"> ${t}</label>`).join("")}</div></div>
+  <div class="card" style="background:var(--na-t);border-color:#F0B27A"><h3>Nivel sugerido: <span id="niv">—</span></h3>
+   <p class="mu" id="por"></p><div class="fila" style="margin-top:10px">Asignar: ${["★","★★","★★★"].map(x=>`<button class="bt mini cl" data-n="${x}">${x}</button>`).join("")}<span id="msg" class="mu"></span></div></div>`;
+  const c=p=>app.querySelectorAll(`[data-p="${p}"] .tile.leido`).length;let sug=null;
+  const calc=()=>{$("#cb").textContent=`${c("b")} de ${letras.length}`;$("#cs").textContent=`${c("s")} de 10`;$("#cp").textContent=`${c("p")} de 10`;
+    const ea=app.querySelector("[name=ea]:checked"),tx=app.querySelector("[name=tx]:checked");const e=ea?+ea.value:null,t=tx?+tx.value:0,s=c("s"),p=c("p");
+    if(e==null){$("#niv").textContent="—";$("#por").textContent="Marca primero cómo escribió (Parte A).";sug=null;return}
+    sug=(e==0||s<3)?"★":(e==2&&p>=5&&t>=1)?"★★★":"★★";
+    $("#niv").textContent=sug+" "+{"★":"Inicio","★★":"En camino","★★★":"Lector"}[sug];
+    $("#por").textContent=`Escritura: ${ESC[e].toLowerCase()}. Leyó ${s} sílabas y ${p} palabras. Es una sugerencia: tú decides.`;
+    app.querySelectorAll("[data-n]").forEach(b=>b.classList.toggle("cl",b.dataset.n!=sug))};
+  app.querySelectorAll("[data-p] .tile").forEach(t=>t.onclick=()=>{t.classList.toggle("leido");calc()});
+  app.querySelectorAll("input[type=radio]").forEach(x=>x.onchange=calc);
+  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const id=$("#al").value;if(!id){$("#msg").textContent="Primero elige al alumno arriba.";return}
+    const a=S.alumnos.find(x=>x.id==id);a.diag=b.dataset.n;guarda();$("#msg").textContent=`✓ ${a.nom}: ${b.dataset.n}`});calc()}
+/* ---------- tarjetas ---------- */
+function vTarjetas(){
+  let hasta=S.actual||34,lista=[],k=0,auto=null;
+  const arma=()=>{lista=previas(hasta+1);k=0};
+  app.innerHTML=`<h1>Repaso relámpago</h1><p class="mu">Tú dices el sonido y el niño señala la tarjeta; luego al revés. Toca la tarjeta para pasar.</p>
+  <div class="fila" style="margin:12px 0"><label>Hasta la lección <select id="h">${LEC.map(l=>`<option value="${l.n}"${l.n==hasta?" selected":""}>${l.n} · ${esc(l.titulo)}</option>`).join("")}</select></label>
+  <button class="bt mini cl" id="bR">🔀 Revolver</button><label>Pasar solas cada <select id="au"><option value="0">no</option><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option></select></label>
+  <button class="bt mini cl" id="bP">🖨️ Imprimir tarjetas</button></div>
+  <div class="tarj"><div class="grande" id="g"></div><div class="fila"><button class="bt cl" id="b1">←</button><span class="mu" id="c"></span><button class="bt" id="b2">Siguiente →</button></div></div>`;
+  const m=()=>{$("#g").textContent=lista[k]||"";$("#c").textContent=`${k+1} de ${lista.length}`};
+  const sig=()=>{k=(k+1)%lista.length;m()};
+  $("#g").onclick=$("#b2").onclick=sig;$("#b1").onclick=()=>{k=(k-1+lista.length)%lista.length;m()};
+  $("#h").onchange=()=>{hasta=+$("#h").value;arma();m()};$("#bR").onclick=()=>{lista.sort(()=>Math.random()-.5);k=0;m()};
+  $("#au").onchange=()=>{clearInterval(TI);const s=+$("#au").value;if(s)TI=setInterval(sig,s*1000)};
+  $("#bP").onclick=()=>{$("#imp").innerHTML=`<div class="hoja"><h1>Tarjetas recortables</h1>${D.tarjetas.map(x=>`<span class="cel" style="width:23%;height:110px;line-height:96px;font-size:40pt;border-style:dashed">${esc(x)}</span>`).join("")}</div>`;setTimeout(()=>print(),200)};
+  arma();m()}
+/* ---------- registro ---------- */
+function vRegistro(){
+  app.innerHTML=`<h1>Registro del grupo</h1><p class="mu">Nivel del diagnóstico y, en cada evaluación, el semáforo y las palabras por minuto.</p>
+  <div class="aviso" style="margin:12px 0">🔒 Los nombres se guardan solo en este equipo y en este navegador. No se envían a ningún lado. Usa «Exportar» para respaldarlo.</div>
+  <div class="fila" style="margin-bottom:12px"><label>Grado del grupo <select id="gr">${[1,2,3].map(g=>`<option${S.grado==g?" selected":""}>${g}</option>`).join("")}</select></label>
+   <label>Mi grupo va en la lección <select id="ac">${LEC.map(l=>`<option${S.actual==l.n?" selected":""}>${l.n}</option>`).join("")}</select></label></div>
+  <div class="card" style="margin-bottom:14px"><h3>Agregar alumnos</h3><p class="mu">Escribe o pega los nombres, uno por renglón.</p>
+   <textarea id="nn" rows="4" style="width:100%;margin:8px 0"></textarea><button class="bt" id="bAg">Agregar</button></div>
+  <div style="overflow-x:auto"><table class="tabla" id="tb"></table></div>
+  <div class="fila" style="margin-top:14px"><button class="bt cl" id="bEx">⬇️ Exportar (Excel/CSV)</button><button class="bt cl" id="bIm">🖨️ Imprimir</button></div>`;
+  const cel=e=>e?`<span class="sem ${e.sem}">${e.sem}</span>${e.ppm!=null?" "+e.ppm:""}`:"";
+  const m=()=>{$("#tb").innerHTML=`<tr><th>N.°</th><th>Nombre</th><th>Diag.</th>${[1,2,3,4,5].map(i=>`<th><a href="#/e/${i}">E${i}</a></th>`).join("")}<th></th></tr>`+
+    (S.alumnos.length?S.alumnos.map((a,i)=>`<tr><td>${i+1}</td><td>${esc(a.nom)}</td><td>${a.diag||'<a href="#/diag">—</a>'}</td>${[1,2,3,4,5].map(n=>`<td>${cel((a.ev||{})[n])}</td>`).join("")}<td><button class="bt mini cl" data-x="${a.id}" title="Quitar">✕</button></td></tr>`).join(""):`<tr><td colspan="9" class="mu">Todavía no hay alumnos.</td></tr>`);
+    app.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const a=S.alumnos.find(x=>x.id==b.dataset.x);if(confirm(`¿Quitar a ${a.nom} del registro?`)){S.alumnos=S.alumnos.filter(x=>x!=a);guarda();m()}})};
+  $("#gr").onchange=()=>{S.grado=+$("#gr").value;guarda()};$("#ac").onchange=()=>{S.actual=+$("#ac").value;guarda()};
+  $("#bAg").onclick=()=>{$("#nn").value.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(nom=>S.alumnos.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom,ev:{}}));$("#nn").value="";guarda();m()};
+  $("#bEx").onclick=()=>{const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const rows=[["N.°","Nombre","Diagnóstico",...[1,2,3,4,5].flatMap(i=>[`E${i} semáforo`,`E${i} ppm`])]].concat(S.alumnos.map((a,i)=>[i+1,a.nom,a.diag||"",...[1,2,3,4,5].flatMap(n=>{const e=(a.ev||{})[n];return e?[e.sem,e.ppm??""]:["",""]})]));
+    const b=new Blob(["﻿"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"});const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="Registro del grupo - Leo y escribo.csv";l.click()};
+  $("#bIm").onclick=()=>{$("#imp").innerHTML=`<div class="hoja" style="font-family:var(--fu)"><h1>Registro del grupo · Leo y escribo</h1>${$("#tb").outerHTML.replace(/<button[^>]*>✕<\/button>/g,"")}</div>`;setTimeout(()=>print(),200)};m()}
+/* ---------- en casa ---------- */
+function vCasa(){
+  app.innerHTML=`<div class="prosa" id="cs"><h1>En casa: 10 minutos que hacen la diferencia</h1>
+  <p>Estimada familia: su hijo o hija está aprendiendo a leer y escribir con fichas diarias. Con 10 minutos al día en casa el avance es mucho más rápido.</p>
+  <ol><li><b>Escúchelo leer.</b> Pídale que le lea las palabras de la sección 4 de la ficha del día.</li>
+  <li><b>Lean la lectura corta.</b> Pídale que lea el texto de la sección 6 y pregúntele de qué trata.</li>
+  <li><b>Díctele 3 palabras.</b> Elija 3 palabras de la ficha y díctelas. Que las escriba y luego las lea.</li>
+  <li><b>Corrija con cariño.</b> Si se equivoca, no lo regañe: muéstrele la palabra bien escrita y que la lea otra vez.</li>
+  <li><b>Lean juntos algo de la vida diaria.</b> Un cuento, una receta o un letrero. Que vea que leer sirve para algo.</li>
+  <li><b>Felicítelo</b> por el esfuerzo, no solo por el resultado.</li></ol>
+  <p class="aviso"><b>Importante:</b> pida que diga el sonido de las letras («mmm», «sss»), no su nombre («eme», «ese»). Así une las sílabas más fácil.</p></div>
+  <p><button class="bt" id="bI">🖨️ Imprimir para las familias</button></p>`;
+  $("#bI").onclick=()=>{$("#imp").innerHTML=`<div class="hoja" style="font-family:var(--fu);font-size:13pt">${$("#cs").innerHTML}</div>`;setTimeout(()=>print(),200)}}
+/* ---------- por qué funciona ---------- */
+function vPorque(){
+  app.innerHTML=`<div class="prosa"><h1>Por qué funciona</h1>
+  <p>El Método Doble Vía no es una copia de un solo método. Toma de cada enfoque lo que mejor resultado ha dado en la investigación y lo une en una rutina sencilla:</p>
+  <ul><li><b>Del método fónico:</b> enseñar de forma explícita, en un orden fijo, la relación entre letra y sonido, con efectos mayores cuando se empieza temprano (National Reading Panel, 2000; Ehri y otros, 2001).</li>
+  <li><b>Del método silábico:</b> la sílaba como puente entre sonido y palabra. En español la sílaba se identifica con facilidad y la escritura es muy regular (Seymour y otros, 2003).</li>
+  <li><b>De la conciencia fonológica:</b> juegos orales diarios para escuchar y separar sonidos y sílabas antes de leerlos (sección 1).</li>
+  <li><b>De la investigación sobre escritura:</b> escribir lo que se lee el mismo día. La escritura y el dictado mejoran también la lectura (Graham y Hebert, 2010; Graham y Santangelo, 2014).</li>
+  <li><b>De la lectura repetida:</b> leer el mismo texto varias veces aumenta la velocidad y la comprensión (Therrien, 2004).</li>
+  <li><b>De «enseñar al nivel correcto»:</b> agrupar por nivel, medir seguido y reacomodar (J-PAL; GEEAP, 2023).</li>
+  <li><b>De la pedagogía estructurada:</b> guiones diarios iguales y materiales listos (Banco Mundial y GEEAP, 2023 y 2025).</li>
+  <li><b>De la psicogénesis y la Nueva Escuela Mexicana:</b> diagnóstico por niveles de escritura, el nombre propio, la escritura con un destinatario real y la comprensión (SEP, 2024).</li></ul>
+  <p><b>Lo que el método evita:</b> que los niños adivinen por el dibujo o el contexto, memorizar palabras enteras sin descifrarlas y esperar a que descubran solos cómo funcionan las letras.</p>
+  <h2>Referencias</h2><ul class="mu" style="font-size:.9rem">
+  <li>Banco Mundial y GEEAP (2025). Enseñanza eficaz de la lectura en países de ingresos bajos y medios.</li>
+  <li>Ehri, L. y otros (2001). Systematic phonics instruction helps students learn to read. Review of Educational Research, 71(3).</li>
+  <li>GEEAP (2023). Cost-effective approaches to improve global learning («Smart Buys»).</li>
+  <li>Graham, S. y Hebert, M. (2010). Writing to Read. Carnegie Corporation of New York.</li>
+  <li>Graham, S. y Santangelo, T. (2014). Does spelling instruction make students better spellers, readers, and writers? Reading and Writing, 27.</li>
+  <li>J-PAL (2019). Teaching at the Right Level.</li>
+  <li>National Reading Panel (2000). Teaching Children to Read. NICHD.</li>
+  <li>SEP (2024). La enseñanza y el aprendizaje de la lectura y la escritura. Primaria, Fase 3.</li>
+  <li>SEP. Estándares nacionales de habilidad lectora.</li>
+  <li>Seymour, P., Aro, M. y Erskine, J. (2003). Foundation literacy acquisition in European orthographies. British Journal of Psychology, 94.</li>
+  <li>Therrien, W. (2004). Fluency and comprehension gains as a result of repeated reading. Remedial and Special Education, 25(4).</li></ul></div>`}
+ruta();
+if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
