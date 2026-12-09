@@ -358,7 +358,7 @@ function relojPaso(min){RT0=Date.now();RTmin=min;const r=$("#reloj");r.hidden=!m
 function ruta(){hayVoz&&speechSynthesis.cancel();clearInterval(TI);relojPaso(0);
   const h=location.hash.replace(/^#\/?/,"").split("/");window.scrollTo(0,0);
   if(!S.modo&&!h[0])return vQuien();
-  const v={"":inicio,quien:vQuien,apoyos:vApoyos,imprimir:vImprimir,guia:guia,lecciones:lecciones,l:vLeccion,e:vEval,diag:vDiag,tarjetas:vTarjetas,registro:vRegistro,casa:vCasa,porque:vPorque}[h[0]]||inicio;
+  const v={"":inicio,quien:vQuien,apoyos:vApoyos,imprimir:vImprimir,reiniciar:vReiniciar,guia:guia,lecciones:lecciones,l:vLeccion,e:vEval,diag:vDiag,tarjetas:vTarjetas,registro:vRegistro,casa:vCasa,porque:vPorque}[h[0]]||inicio;
   v(h[1],h[2])}
 addEventListener("hashchange",ruta);
 /* ---------- inicio ---------- */
@@ -382,6 +382,7 @@ function inicio(){
        ["porque","🔬","Por qué funciona","En qué investigación se apoya cada parte del método."]]
       .map(([h,i,t,p])=>`<a class="card" href="#/${h}"><span class="ic">${i}</span><h3>${t}</h3><p>${p}</p></a>`).join("")}
     <a class="card" href="#/imprimir"><span class="ic">🖨️</span><h3>Fichas para imprimir</h3><p>El cuadernillo completo y las fichas de cada versión: regular, jóvenes y adultos, y cada necesidad.</p></a>
+    <a class="card" href="#/reiniciar"><span class="ic">🔄</span><h3>Reiniciar</h3><p>Empezar el curso desde la lección 1, borrar el registro o volver a elegir a quién enseñas.</p></a>
     <a class="card" href="#" id="bDesc"><span class="ic">⬇️</span><h3>Descargar el curso</h3><p>Guárdalo en tu computadora para usarlo sin internet con el proyector.</p></a>
   </div>`;
   $("#bDesc").onclick=e=>{e.preventDefault();descarga()};
@@ -460,7 +461,7 @@ function vLeccion(n,p){
   app.innerHTML=`<div class="cab"><div class="letra">${esc(L.letra)}</div>
    <div><span class="mu">Lección ${n} · Bloque ${BLOQ.find(b=>n>=b.a&&n<=b.b).n}</span><h1>${esc(L.titulo)}</h1>
    <div class="datos"><span>Palabra clave: <b>${esc(L.clave)}</b> ${bv(L.clave.replace("·",","))}</span><span>${L.tipo}: <b>${esc(L.sil)}</b></span></div></div>
-   <div class="fila"><a class="bt mini cl" href="#/lecciones">☰ Lecciones</a><button class="bt mini cl" id="bImp">🖨️ Ficha</button></div></div>
+   <div class="fila"><a class="bt mini cl" href="#/lecciones">☰ Lecciones</a><button class="bt mini cl" id="bImp">🖨️ Ficha</button><button class="bt mini cl" id="bOtraVez" title="Volver al primer paso de esta lección">↺ Empezar de nuevo</button></div></div>
    ${nec()=="aud"&&letrasLec(L).length?`<div class="card" style="margin-bottom:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b>🧏 Seña de la letra:</b>${senas(letrasLec(L).join(""))}<span style="flex:1"></span>${CRED}</div>`:""}
    ${M().tipo!="regular"?`<div class="banner"><span>Adaptado para: <b>${modoTxt()}</b></span>${nec()=="tea"||nec()=="tdah"?'<span class="agenda" id="agenda"></span>':""}${nec()=="tea"?`<span class="pictos" id="pictos">${P.map(x=>`<span>${x.id==1&&nec()=="aud"?"👀":ICO[x.id]} ${esc(x.nom.replace(/^\d\. /,"").split(" ").slice(0,2).join(" "))}</span>`).join("")}</span>`:""}<span id="vuelta" class="agenda" hidden>🔁 Segunda vuelta</span>${nec()=="tdah"?'<span id="estr" class="agenda">⭐ 0</span>':""}<a href="#/quien">Cambiar</a></div>`:""}
    <nav class="pasos">${P.map((x,k)=>`<button class="paso${k==i?" on":""}" data-i="${k}">${x.nom} ${x.niv?NIV(x.niv):""}</button>`).join("")}</nav>
@@ -488,6 +489,7 @@ function vLeccion(n,p){
     const ev=BLOQ.find(b=>b.b==n);S.actual=Math.min(34,n+1);guarda();location.hash=ev?`#/e/${ev.n}`:`#/l/${n+1}`};
   const ba=$("#bAqui");if(ba)ba.onclick=()=>{S.actual=n;guarda();ba.remove()};
   $("#bImp").onclick=()=>imprimeFicha(L);
+  $("#bOtraVez").onclick=()=>{delete S.hechas[n];guarda();history.replaceState(null,"",`#/l/${n}`);vLeccion(n)};
   document.onkeydown=e=>{if(!location.hash.startsWith("#/l/")||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=="ArrowRight")$("#bSig").click();if(e.key=="ArrowLeft")$("#bAnt").click()};
   pinta();
 }
@@ -834,6 +836,23 @@ function vPorque(){
   <li>SEP. Estándares nacionales de habilidad lectora.</li>
   <li>Seymour, P., Aro, M. y Erskine, J. (2003). Foundation literacy acquisition in European orthographies. British Journal of Psychology, 94.</li>
   <li>Therrien, W. (2004). Fluency and comprehension gains as a result of repeated reading. Remedial and Special Education, 25(4).</li></ul></div>`}
+/* ---------- reiniciar ---------- */
+function vReiniciar(){
+  app.innerHTML=`<div class="prosa"><h1>Reiniciar</h1><p class="mu">Elige qué quieres empezar de nuevo. Solo afecta a este equipo.</p></div>
+  <div class="grid menu" style="margin-top:14px">
+   <button class="card op" id="r1"><span class="ic">📚</span><h3>Reiniciar el avance del grupo</h3><p>Quita las palomitas de las lecciones terminadas y regresa a la lección 1. Los alumnos del registro no se borran.</p></button>
+   <button class="card op" id="r2"><span class="ic">📋</span><h3>Borrar el registro del grupo</h3><p>Borra los alumnos, su diagnóstico y sus evaluaciones. Primero puedes exportarlo desde el Registro.</p></button>
+   <button class="card op" id="r3"><span class="ic">👥</span><h3>Volver a elegir a quién enseño</h3><p>Regresa a la pantalla «¿A quién vas a enseñar?».</p></button>
+   <button class="card op" id="r4"><span class="ic">📽️</span><h3>Mostrar otra vez la ayuda para proyectar</h3><p>Vuelve a poner la franja azul que explica Notas y A− / A+.</p></button>
+   <button class="card op" id="r5"><span class="ic">🧹</span><h3>Reiniciar todo</h3><p>Deja el curso como recién abierto: avance, registro, versión elegida y tamaño de letra.</p></button>
+  </div><p id="rmsg" class="cont" style="margin-top:12px"></p>`;
+  const ok=t=>{$("#rmsg").textContent="✓ "+t};
+  $("#r1").onclick=()=>{if(!confirm("¿Reiniciar el avance del grupo? Se regresa a la lección 1."))return;S.hechas={};S.actual=1;guarda();ok("Avance reiniciado: el grupo empieza en la lección 1.")};
+  $("#r2").onclick=()=>{if(!confirm("¿Borrar todos los alumnos del registro con sus evaluaciones? No se puede deshacer."))return;S.alumnos=[];guarda();ok("Registro borrado.")};
+  $("#r3").onclick=()=>{S.modo=null;guarda();aplica();location.hash="#/quien"};
+  $("#r4").onclick=()=>{S.sinAyuda=false;guarda();$("#ayuda").hidden=false;ok("La ayuda para proyectar ya se ve arriba.")};
+  $("#r5").onclick=()=>{if(!confirm("¿Reiniciar todo? Se borran el avance, el registro de alumnos y la versión elegida. No se puede deshacer."))return;
+    S={grado:1,actual:1,hechas:{},alumnos:[],notas:true,esc:1};try{localStorage.removeItem(K)}catch(e){}$("#ayuda").hidden=false;aplica();location.hash="#/quien"}}
 /* ---------- imprimir ---------- */
 function vImprimir(){
   const F=[["regulares","👥","Alumnos regulares"],["jovenes-y-adultos","⏩","Rezago: jóvenes y adultos (11 años o más)"],["dislexia","🔤","Dislexia o dificultad de aprendizaje"],["discapacidad-intelectual","🧩","Discapacidad intelectual"],["discapacidad-auditiva","🧏","Discapacidad auditiva"],["baja-vision","👁️","Baja visión (letra grande)"],["autismo","🧠","Autismo (TEA)"],["tdah","⚡","TDAH"]];
