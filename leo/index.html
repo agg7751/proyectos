@@ -132,6 +132,9 @@ footer{color:var(--mu);font-size:.85rem;padding:24px 0 40px;text-align:center}
 .tarj .grande{font-family:var(--fl);font-weight:700;font-size:calc(clamp(6rem,26vw,17rem)*var(--esc));line-height:1;color:var(--az);background:var(--sf);border:4px solid var(--li);border-radius:30px;padding:20px 60px;cursor:pointer;user-select:none}
 .full .top{display:none}
 #imp{display:none}
+.ayuda{background:#D6E4F0;color:#1B4F72;font-size:.88rem;padding:6px 0;border-bottom:1px solid #b8cde0}
+.ayuda .wrap{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}.ayuda button{margin-left:auto;border:0;background:transparent;font-size:1rem;color:#1B4F72}
+body.ap-vis .ayuda{background:#1a1a1a;color:#FFF35C;border-color:#FFF35C}body.ap-vis .ayuda button{color:#FFF35C}
 .quien{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:16px 0}
 .op{text-align:left;display:flex;flex-direction:column;gap:6px;font:inherit;color:inherit;cursor:pointer}
 .op .ic{font-size:2.2rem}.op h3{font-size:1.1rem}.op p{margin:0;color:var(--mu);font-size:.92rem}
@@ -215,6 +218,7 @@ body.ap-vis .texto.regla .ren.act{background:#3a3300}
   <button class="tb" id="bMas" title="Letra más grande">A+</button>
   <button class="tb" id="bFull" title="Pantalla completa para el proyector">⛶</button>
 </div></header>
+<div class="ayuda" id="ayuda"><div class="wrap">📽️ <b>Para proyectar:</b> <span><b>👩‍🏫 Notas</b> muestra u oculta las instrucciones del maestro (ocúltalas para que los alumnos solo vean la actividad)</span> · <span><b>A− / A+</b> achica o agranda la letra</span> · <span><b>⛶</b> pantalla completa</span> <button id="bAyX" title="Ocultar esta ayuda">✕</button></div></div>
 <main class="wrap" id="app"></main>
 <footer>Leo y escribo · Método Doble Vía · Mtro. Alejandro Garza Gutiérrez · Ciclo escolar 2026-2027</footer>
 <div id="imp"></div>
@@ -870,6 +874,7 @@ function vApoyos(){
   <ul><li>Si después de dos evaluaciones sigue en rojo, platícalo con la familia y con USAER.</li>
   <li>Registra lo que funcionó con cada alumno para compartirlo en la reunión con USAER.</li></ul>
   <p><a class="bt na" href="#/quien">Elegir a quién voy a enseñar</a></p></div>`}
+if(S.sinAyuda)$("#ayuda").hidden=true;$("#bAyX").onclick=()=>{$("#ayuda").hidden=true;S.sinAyuda=true;guarda()};
 aplica();
 ruta();
 if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
