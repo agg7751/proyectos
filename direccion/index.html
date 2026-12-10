@@ -564,7 +564,7 @@ function datosEsc(){const e=Object.assign({},esc_());const p=Object.values(paque
 
 /* ---------- interfaz ---------- */
 const NAV=[["inicio","🏠","Inicio"],["grupos","🏫","Grupos"],["alumnos","👧","Alumnos"],["comunica","📢","Avisos"],["agenda","📅","Agenda"],["mas","☰","Más"]];
-const MAS=[["admin","🗂️","Administrativo","Listas y calificaciones por grupo (Excel y Word)"],["semaforo","🚦","Semáforo de alumnos","Riesgo por faltas, desempeño y conducta"],["usaer","🧩","Atención USAER","Alumnos con apoyo por grupo"],["repositorio","📚","Repositorio USAER","Definiciones, recomendaciones y actividades por necesidad"],["maestros","👩‍🏫","Directorio de maestros","Datos, grupo y contacto"],["supervision","📝","Supervisión","Visitas al aula, acuerdos y seguimiento"],["formatos","📄","Formatos","Constancias, citatorios y los que agregues"],["reporte","📊","Reporte mensual","Concentrado para supervisión"]];
+const MAS=[["agenda","🏖","Día de asueto","Declarar un día sin clases para la escuela o un grupo"],["admin","🗂️","Administrativo","Listas y calificaciones por grupo (Excel y Word)"],["semaforo","🚦","Semáforo de alumnos","Riesgo por faltas, desempeño y conducta"],["usaer","🧩","Atención USAER","Alumnos con apoyo por grupo"],["repositorio","📚","Repositorio USAER","Definiciones, recomendaciones y actividades por necesidad"],["maestros","👩‍🏫","Directorio de maestros","Datos, grupo y contacto"],["supervision","📝","Supervisión","Visitas al aula, acuerdos y seguimiento"],["formatos","📄","Formatos","Constancias, citatorios y los que agregues"],["reporte","📊","Reporte mensual","Concentrado para supervisión"]];
 function irA(v,extra){Object.assign(V,{v},extra||{});render();window.scrollTo(0,0)}
 function render(){const app=$("#app");if(!C){app.innerHTML=vLogin();$("#nav").innerHTML="";bindLogin();return}
   const f={inicio:vInicio,grupos:vGrupos,grupo:vGrupo,grado:vGrado,repositorio:vRepo,alumnos:vAlumnos,alumno:vAlumno,comunica:vComunica,agenda:vAgenda,mas:vMas,semaforo:vSemaforo,usaer:vUsaer,maestros:vMaestros,supervision:vSupervision,formatos:vFormatos,formato:vFormato,reporte:vReporte,admin:vAdmin}[V.v]||vInicio;
@@ -1136,5 +1136,24 @@ async function ceGuardar(){const P=V.ceP,ev=V.admE||"trim1";if(P.G["?"]){toast("
   const f=$("#ceF");if(f)f.onchange=()=>{if(f.files.length)ceLeer(f.files)};
   app.querySelectorAll("[data-cefix]").forEach(s=>s.onchange=()=>{if(!s.value)return;V.ceP.G[s.value]=(V.ceP.G[s.value]||[]).concat(V.ceP.G["?"]);delete V.ceP.G["?"];render()});
   const ok=$("#ceOk");if(ok)ok.onclick=()=>{ok.disabled=true;ceGuardar()};const x=$("#ceX");if(x)x.onclick=()=>{V.ceP=null;render()}}}
+
+/* ===== Día de asueto declarado por la Dirección: llega al Aula de cada maestro, a la agenda y a los papás ===== */
+function asuetosDir(){return ((D.dd||{}).avisos||[]).filter(a=>/\[asueto:\d{4}-\d{2}-\d{2}/.test(a.x||"")).map(a=>{const m=a.x.match(/\[asueto:(\d{4}-\d{2}-\d{2})(\|r0)?\]/);return {id:a.id,f:m[1],m:a.x.replace(/\s*\[asueto:[^\]]*\]/,"").trim(),para:a.para,r:!m[2]}}).sort((a,b)=>a.f.localeCompare(b.f))}
+function asuCardHTML(){const hoy=hoyISO(),L=asuetosDir();
+  return `<section class="card" id="asuCard" style="border:2px solid #0288D1"><h2>🏖 Día de asueto (sin clases)</h2><p class="small muted">Se marca solo en el Aula de cada maestro (no espera lista ese día y recorre sus sesiones), queda en la agenda y se avisa a los papás por la app.</p>
+   <label class="f">Fecha<input type="date" id="asuF" value="${hoy}"></label><label class="f">Motivo<input id="asuM" placeholder="Ej.: asueto por festividad, suspensión por clima"></label>
+   <label class="f">Grupos<select id="asuG"><option value="todos">Toda la escuela</option>${grupos().map(g=>`<option>${g}</option>`).join("")}</select></label>
+   <label class="row" style="gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="asuR" checked> Recorrer las sesiones de los maestros</label>
+   <label class="row" style="gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="asuP" checked> Avisar a los papás por la app</label>
+   <button class="btn pri" id="asuOk">🏖 Declarar asueto</button>
+   ${L.length?`<h3 style="margin-top:12px">Asuetos declarados</h3><div class="list">${L.map(x=>`<div class="item"><span><b>${esc(fLarga(x.f))}</b><br><span class="small muted">${esc(x.m||"Sin clases")} · ${esc(paraTxt(x.para))}</span></span><button class="btn sm ghost" data-asudel="${esc(x.id)}">Quitar</button></div>`).join("")}</div>`:""}</section>`}
+{const _va=vAgenda;vAgenda=function(){return asuCardHTML()+_va()}}
+{const _ba=BIND.agenda;BIND.agenda=function(){if(_ba)_ba();const ok=$("#asuOk");if(ok)ok.onclick=async()=>{const f=$("#asuF").value,m=$("#asuM").value.trim(),g=$("#asuG").value,para=g==="todos"?"todos":[g],r=$("#asuR").checked,pa=$("#asuP").checked;
+    if(!f){toast("Elige la fecha");return}if(asuetosDir().some(x=>x.f===f)){toast("Ese día ya está declarado");return}ok.disabled=true;const fl=fLarga(f);
+    try{await editaLista("avisos",L=>L.concat([{id:uid(),f:new Date().toISOString(),para,t:"🏖 Asueto: "+fl,x:`${m||"Día sin clases"}. No habrá clases. [asueto:${f}${r?"":"|r0"}]`,u:true,leidos:{}}]))}catch(e){toast("No se pudo guardar: "+e.message);ok.disabled=false;return}
+    try{const ev={id:uid(),f,h:"",t:"🏖 Asueto (sin clases)",d:m};const rr=await post({accion:"actividad",op:"add",quien:"Dirección",act:{id:ev.id,fecha:f,hora:"",titulo:ev.t,nota:m,para:para==="todos"?"Todos":para.join(", ")}});if(rr&&Array.isArray(rr.acts)){D.acts={ok:true,acts:rr.acts};guarda()}}catch(e){}
+    let n="";if(pa){try{const {L}=await avisoPadres(para,"🏖 Día sin clases",`Estimados padres de familia: les informamos que el ${fl} no habrá clases${m?" ("+m+")":""}. Gracias.`);n=` · aviso a ${L.length} familias`}catch(e){n=" · no se pudo avisar a los papás ("+e.message+")"}}
+    toast(`Asueto declarado: ${fl}${n}. Les llega solo a los maestros.`);render()};
+  document.querySelectorAll("[data-asudel]").forEach(b=>b.onclick=async()=>{if(!confirm("¿Quitar este asueto? Los maestros volverán a tener clase ese día."))return;try{await editaLista("avisos",L=>L.filter(a=>a.id!==b.dataset.asudel));toast("Asueto quitado.");render()}catch(e){toast(e.message)}})}}
 </script>
 </body></html>
