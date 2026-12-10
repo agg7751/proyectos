@@ -1,5 +1,5 @@
 // App de padres · guarda la app para abrirla sin señal y muestra los avisos de la escuela.
-const CACHE = "padresbj-v20";
+const CACHE = "padresbj-v21";
 const R = "https://script.google.com/macros/s/AKfycbwDGBmWCdzYogeOI-ttxiiLtVhzwp2Ai3QhEnfcRMPlM148eR_qckwbvQuTY00Uukk/exec";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icono-192.png", "icono-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())); });
