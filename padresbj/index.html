@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="22">
+<meta name="app-ver" content="23">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -117,6 +117,7 @@ main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main i
 
   <!-- APP -->
   <section id="vApp" hidden>
+    <div class="msg nuevo" id="demoBan" hidden style="border-left-color:#1E4E8C;background:#E8F0FB"><b>👁 Vista de muestra · PRIMARIA Benito Juárez (Padres BJ)</b><br>Así ven la app los papás de la primaria, con datos ficticios. <button class="btn sm" id="bSalirDemo" type="button">Salir de la muestra</button></div>
     <div class="hijos" id="hijos"></div>
 
     <div class="card campana" id="cAvisos" hidden></div>
@@ -153,7 +154,6 @@ const $=s=>document.querySelector(s),LSK="padresBJ";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 let S={};try{S=JSON.parse(localStorage.getItem(LSK))||{}}catch(e){S={}}
-if(S.demo){S={};try{localStorage.removeItem(LSK)}catch(e){}}
 const guarda=()=>{try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}};
 let tt;function toast(t){clearTimeout(tt);let d=$(".toast");if(!d){d=document.createElement("div");d.className="toast";document.body.appendChild(d)}d.textContent=t;d.hidden=false;tt=setTimeout(()=>d.hidden=true,3200)}
 const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -168,7 +168,7 @@ $("#ver").textContent=VER?"v"+VER:"";
 async function pedir(q){const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);try{return await fetch(R+"?"+new URLSearchParams(q)+"&t="+Date.now(),{signal:c.signal}).then(r=>r.json())}finally{clearTimeout(to)}}
 async function mandar(o){return fetch(R,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json())}
 async function guardarYo(){try{const c=await caches.open("padresbj-yo");await c.put("__yo",new Response(JSON.stringify({tel:S.tel,ap:S.ap})))}catch(e){}}
-async function cargar(silencio){
+async function cargar(silencio){if(S.demo){await avisosDemo();S.datos=demo();const h0=S.datos.hijos[0];(S.demoMsgs||[]).slice().reverse().forEach(m=>{if(!h0.msgs.some(x=>x.id===m.id))h0.msgs.unshift(m)});pintar();return}
   if(!S.tel)return;if(!silencio)$("#upd").textContent="Actualizando…";
   try{const r=await pedir({accion:"pDatos",tel:S.tel,ap:S.ap});
     if(!r.ok){if(r.error==="datos"){toast("Sus datos ya no coinciden con la escuela. Entre de nuevo.");salir();return}throw 0}
@@ -176,14 +176,14 @@ async function cargar(silencio){
   catch(e){$("#upd").textContent=S.en?"Sin internet. Última actualización: "+new Date(S.en).toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"}):"Sin internet.";if(S.datos)pintar(true)}}
 
 /* ---------- pantalla ---------- */
-function vista(){const app=!!S.tel;$("#vEntrar").hidden=app;$("#vApp").hidden=!app;
+function vista(){const app=!!(S.tel||S.demo);$("#vEntrar").hidden=app;$("#vApp").hidden=!app;
   $("#cInst").hidden=instalada();if(!$("#pAnd").dataset.ini){$("#pAnd").dataset.ini=1;verInst(esIOS?"iph":"and")}
   if(!app){$("#tit").textContent="Bienvenido";$("#sub").textContent="Avisos y asistencia de su hijo(a)"}}
 function verInst(k){$("#pAnd").hidden=k!=="and";$("#pIph").hidden=k!=="iph";$("#tAnd").className="btn "+(k==="and"?"":"sec");$("#tIph").className="btn "+(k==="iph"?"":"sec");const a=$("#aChrome");if(a){a.href=urlChrome();a.style.display=esAndroid()&&!window.__pi?"block":"none"}}
 function hijoActual(){const H=(S.datos&&S.datos.hijos)||[];return H.find(h=>h.id===S.hijo)||H[0]}
 function pintar(sinRed){vista();const D=S.datos;if(!D)return;const H=D.hijos||[],h=hijoActual();if(!h)return;S.hijo=h.id;
-  if(D.escuela)$("#escN").textContent=D.escuela+" · Padres de familia";
-  $("#tit").textContent=nombrePila(h.nombre);$("#sub").textContent=h.nombre+" · "+h.grupo;
+  $("#demoBan").hidden=!S.demo;if(D.escuela)$("#escN").textContent=D.escuela+" · Padres de familia";
+  $("#tit").textContent=nombrePila(h.nombre);$("#sub").textContent=(S.demo?"👁 MUESTRA · PRIMARIA Benito Juárez · ":"")+h.nombre+" · "+h.grupo;
   $("#hijos").innerHTML=H.length>1?H.map(x=>`<button class="hijo" data-h="${esc(x.id)}" aria-pressed="${x.id===h.id}">${esc(nombrePila(x.nombre))}${(x.msgs||[]).some(m=>!m.leido)?" •":""}</button>`).join(""):"";
   const A=h.asis||{dias:[],hoy:""},TX={P:["✅","Llegó a tiempo"],R:["⏰","Llegó tarde"],F:["❌","No asistió"],J:["📝","Falta justificada"],"":["⏳","Aún no se pasa lista"]},t=TX[A.hoy||""]||TX[""];
   $("#hIc").textContent=t[0];$("#hTx").textContent=t[1];$("#hFe").textContent=fLarga(hoyISO());
@@ -356,7 +356,7 @@ function soportaPush(){return "serviceWorker" in navigator&&"PushManager" in win
 function esAndroid(){return /Android/i.test(navigator.userAgent)}
 function urlChrome(){return "intent://"+location.host+location.pathname+location.search+"#Intent;scheme=https;package=com.android.chrome;end"}
 function pasoTxt(n,t){return `<div style="display:flex;gap:10px;align-items:center;margin:4px 0 10px"><span style="flex:0 0 34px;height:34px;border-radius:50%;background:var(--az);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">${n}</span><b style="font-size:19px">${t}</b></div>`}
-function pintarAvisos(){const c=$("#cAvisos"),demo=false,listo=S.push;
+function pintarAvisos(){const c=$("#cAvisos"),demo=!!S.demo,listo=demo?S.demoPush:S.push;
   const tel=demo?`<input id="dTel" type="tel" inputmode="numeric" maxlength="14" placeholder="Su número de celular" value="${esc(S.demoTel||"")}" style="margin-bottom:6px">`:"";
   const btnAct=demo?`<button class="btn am" id="bPushDemo" type="button">🔔 Activar avisos de prueba</button>`:`<button class="btn am" id="bPush" type="button">🔔 Activar avisos</button>`;
   const tit=demo?"🔔 Pruébelo en su celular":"🔔 Reciba los avisos en su celular";
@@ -381,8 +381,22 @@ async function activarPush(){const b=$("#bPush");if(b){b.disabled=true;b.textCon
     const r=await mandar({accion:"pSub",tel:S.tel,ap:S.ap,sub:sub.toJSON(),eq,prueba:true});
     if(!r.ok)throw new Error("no");S.push=true;guarda();toast("¡Listo! Le llegará una notificación de prueba.");pintarAvisos()}
   catch(e){toast("No se pudo activar. Revise su internet e intente de nuevo.");if(b){b.disabled=false;b.textContent="🔔 Activar avisos"}}}
+async function activarPushDemo(){const tel=($("#dTel")||{}).value?$("#dTel").value.replace(/\D/g,"").slice(-10):"",b=$("#bPushDemo");
+  if(tel.length!==10){toast("Escriba los 10 dígitos de su celular.");return}S.demoTel=tel;guarda();if(b){b.disabled=true;b.textContent="Activando…"}
+  try{const perm=await Notification.requestPermission();if(perm!=="granted"){pintarAvisos();if(Notification.permission!=="denied")toast("Toque «Permitir» cuando el celular le pregunte.");return}
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+    try{const c=await caches.open("padresbj-yo");await c.put("__yo",new Response(JSON.stringify({tel,ap:"DEMO"})))}catch(e){}
+    const ua=navigator.userAgent,eq=(esIOS?"iPhone":/Android/.test(ua)?"Android":"Computadora")+" (demostración)";
+    const r=await mandar({accion:"pSub",demo:true,tel,sub:sub.toJSON(),eq,prueba:true});if(!r.ok)throw 0;
+    S.demoPush=true;guarda();toast("¡Listo! Le llegará una notificación de prueba.");pintarAvisos()}
+  catch(e){toast("No se pudo activar. Revise su internet e intente de nuevo.");if(b){b.disabled=false;b.textContent="🔔 Activar avisos de prueba"}}}
+async function avisosDemo(){if(!S.demoPush)return;try{const r=await pedir({accion:"pUltimo",tel:S.demoTel,ap:"DEMO"});
+  if(r&&r.ultimo){S.demoMsgs=S.demoMsgs||[];if(!S.demoMsgs.some(m=>m.id===r.ultimo.id))S.demoMsgs.unshift({id:r.ultimo.id,fecha:r.ultimo.fecha,hora:r.ultimo.hora,tipo:"Aviso",titulo:r.ultimo.titulo,texto:r.ultimo.texto,de:"Escuela"});guarda()}}catch(e){}}
+function fnvAdm(t){let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h}
 /* ---------- eventos ---------- */
+$("#tel").addEventListener("input",()=>{const t=$("#tel").value.replace(/\D/g,"").slice(-10);$("#ap").required=!(t.length===10&&fnvAdm(t)===0x47e73c98)});
 $("#fEntrar").addEventListener("submit",async e=>{e.preventDefault();const tel=$("#tel").value.replace(/\D/g,"").slice(-10),ap=$("#ap").value.trim(),E=$("#eEntrar");
+  if(tel.length===10&&fnvAdm(tel)===0x47e73c98){S={demo:true};S.datos=demo();guarda();pintar();window.scrollTo(0,0);return}
   if(tel.length!==10){E.textContent="Escriba los 10 dígitos de su celular.";return}if(ap.length<2){E.textContent="Escriba el primer apellido de su hijo(a).";return}
   E.textContent="";const b=$("#bEntrar");b.disabled=true;b.textContent="Buscando…";
   try{const r=await pedir({accion:"pDatos",tel,ap});
@@ -394,6 +408,7 @@ document.addEventListener("click",async e=>{const t=e.target;
   const ok=t.closest("[data-ok]");if(ok){const id=ok.dataset.ok;(S.demoMsgs||[]).forEach(m=>{if(m.id===id)m.leido="ahora"});(hijoActual().msgs||[]).forEach(m=>{if(m.id===id)m.leido="ahora"});guarda();pintar();
     if(!S.demo)mandar({accion:"pLeido",tel:S.tel,ap:S.ap,ids:[id]}).catch(()=>{});return}
   if(t.id==="bPush"){activarPush();return}
+  if(t.id==="bPushDemo"){activarPushDemo();return}
   if(t.id==="bImpr"){imprimirActividades();return}
   const inf=t.closest("[data-info]");if(inf){abrirInfo(inf.dataset.info);return}
   const vd=t.closest("[data-video]");if(vd){avisoVideo(vd.dataset.video);return}
@@ -406,11 +421,28 @@ document.addEventListener("click",async e=>{const t=e.target;
   if(t.id==="bInst2"&&window.__pi){window.__pi.prompt();const ch=await window.__pi.userChoice;window.__pi=null;if(ch&&ch.outcome==="accepted")toast("¡Listo! Abra la app desde el ícono Padres BJ.");pintarAvisos();return}
   if(t.id==="bAct"){cargar();return}
   if(t.id==="bSalir"){if(t.dataset.conf!=="1"){t.dataset.conf="1";t.textContent="¿Seguro? Toque otra vez";setTimeout(()=>{t.dataset.conf="";t.textContent="Salir de este celular"},4000);return}salir();return}
+  if(t.id==="bDemo"){S={demo:true};S.datos=demo();guarda();pintar();window.scrollTo(0,0);return}
+  if(t.id==="bSalirDemo"){S={};guarda();vista();return}
   if(t.id==="bInstalar"&&window.__pi){window.__pi.prompt();await window.__pi.userChoice;window.__pi=null;t.hidden=true}});
 async function salir(){try{const reg=await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(r=>setTimeout(()=>r(null),1500))]);if(reg){const s=reg.pushManager?await reg.pushManager.getSubscription():null;if(s){mandar({accion:"pBaja",endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}}}catch(e){}
   try{await caches.delete("padresbj-yo")}catch(e){}S={};guarda();vista();window.scrollTo(0,0)}
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__pi=e;$("#bInstalar").hidden=false;if(S.tel)pintarAvisos()});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__pi=e;$("#bInstalar").hidden=false;if(S.tel||S.demo)pintarAvisos()});
 addEventListener("appinstalled",()=>{toast("¡Listo! Abra la app desde el ícono Padres BJ.")});
+
+/* ---------- ejemplo ---------- */
+function demo(){const dias=[],d=new Date();while(dias.length<20){if(d.getDay()>0&&d.getDay()<6){dias.unshift(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))}d.setDate(d.getDate()-1)}
+  const v=dias.map((f,i)=>({f,v:i===4?"F":i===11?"R":i===15?"J":"P"})),hoy=hoyISO(),dm=f=>f.slice(8)+"/"+f.slice(5,7)+"/"+f.slice(0,4);
+  return {ok:true,hijos:[{id:"x1",nombre:"Alonzo Sulspicio De la Garza Martí",grupo:"6°A",avance:{estudio:[{c:"eti",campo:"Ética, Naturaleza y Sociedades",proy:"Contribuyo con los servicios de mi escuela",fin:"2026-11-26",temas:["Servicios públicos"],defs:[["Servicios públicos","Servicios que el gobierno ofrece a toda la población: agua, alumbrado, salud, educación."],["Rendición de cuentas","Informar en qué se gastó el dinero público, de forma clara y abierta."]],tarea:["Repasa en tu cuaderno: Rendición de cuentas y transparencia.","Explica con tus palabras qué es «Contribuir al bienestar» y escribe un ejemplo."],ex:[{q:"Un vecino se conecta al agua sin pagar. ¿Por qué afecta a todos?",o:["Porque el agua sobra","Usa un recurso común sin aportar y puede faltar a otros","No afecta a nadie","Porque así hay más agua"],ok:1}]}],lecops:{n:2,l:{v:9,col:"#8FD19E",tx:"#123",e:"Muy bien"},o:{v:7,col:"#F9C80E",tx:"#3A2A00",e:"Regular"},g:{v:8,col:"#FFF09A",tx:"#3A3200",e:"Bien"},ult:{f:"2026-12-07",l:9,o:7}},tarea:{n:4,pct:75,ult:[{f:"2026-12-02",e:"si"},{f:"2026-12-03",e:"inc"},{f:"2026-12-04",e:"si"},{f:"2026-12-07",e:"no"}]},conducta:{k:"2026-11-30",et:"del 30 de noviembre al 4 de diciembre",c:9,e:"Muy bien",col:"#8FD19E",tx:"#123",msg:"Muy buena conducta esta semana. Reconozca su esfuerzo en casa.",n:"Ayudó a sus compañeros en el proyecto.",hist:[{k:"2026-11-09",c:7,col:"#F9C80E"},{k:"2026-11-16",c:8,col:"#FFF09A"},{k:"2026-11-23",c:10,col:"#1E8E3E"},{k:"2026-11-30",c:9,col:"#8FD19E"}]},refuerzo:[{ic:"🍕",nom:"Fracciones, decimales y proporciones",alta:true,que:"Comprender partes de un entero o de una colección, su relación con los decimales y porcentajes.",casa:[["Cocinar juntos","Midan medio litro o un cuarto de taza."],["Repartir","Repartan una pizza o fruta en partes iguales y nómbrenlas."]]}],apoyo:{guia:[{ic:"🎯",nom:"Atención y concentración",que:"A su hijo(a) le cuesta más que a otros niños mantener la atención, quedarse quieto o esperar su turno. No es flojera ni mala conducta: su cerebro necesita más apoyo para organizarse.",aula:["Lo sentamos cerca del maestro y lejos de distracciones.","Le damos las instrucciones una por una.","Dividimos sus trabajos en partes cortas y le damos pausas."],cuando:"Platique con el maestro si nota que la tarea le toma demasiado tiempo o se frustra mucho."}],semana:[{f:"2026-12-08",c:"Lenguajes",t:"El anuncio auditivo",a:"trabaja por pasos cortos, con pausas y una lista para revisar"},{f:"2026-12-08",c:"Saberes y pensamiento científico",t:"Leds, pilas y energía",a:"trabaja por pasos cortos, con pausas y una lista para revisar"}],areas:["🎯 Atención y concentración"],acts:[{ic:"🎯",t:"Rutina con horario fijo",d:"Hagan la tarea siempre a la misma hora, en una mesa sin tele ni celular cerca."},{ic:"🎯",t:"Tareas en pedacitos",d:"Divida la tarea en partes de 10 minutos. Al terminar cada parte, una pausa corta (tomar agua, estirarse)."},{ic:"🎯",t:"Juegos de memoria y atención",d:"Memorama, «Simón dice», encontrar diferencias o armar rompecabezas 15 minutos al día."}]},f:hoy,sem:"warn",global:72,prom:8.1,campos:[{n:"Lenguajes",cal:8.5,p:84},{n:"Saberes y Pensamiento Científico",cal:7.2,p:63},{n:"Ética, Naturaleza y Sociedades",cal:8.4,p:null},{n:"De lo Humano y lo Comunitario",cal:9,p:null}],
+      pdas:[{c:"Lenguajes",t:"Textos expositivos",p:90},{c:"Lenguajes",t:"Uso de mayúsculas y puntos",d:"Usa mayúsculas al inicio de oraciones y en nombres propios, y el punto para separar ideas.",p:78},{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",d:"Identifica, representa y compara fracciones equivalentes en situaciones cotidianas.",p:55},{c:"Saberes y Pensamiento Científico",t:"Perímetro y área",d:"Calcula el perímetro y el área de rectángulos y cuadrados.",p:68},{c:"Saberes y Pensamiento Científico",t:"El sistema solar",p:85}],
+      fort:["Textos expositivos","El sistema solar"],
+      ejercicios:[{c:"Saberes y Pensamiento Científico",t:"Fracciones equivalentes",urg:true,info:{titulo:"Fracciones equivalentes",pda:"Identifica, representa y compara fracciones equivalentes en situaciones cotidianas.",meta:"Reconocer fracciones que valen lo mismo aunque se escriban diferente.",idea:"Son fracciones que representan la misma parte de un entero, como 1/2 y 2/4.",pasos:["Dibujen un entero (una tortilla o un rectángulo) y pártanlo a la mitad: eso es 1/2.","Ahora parte cada mitad en 2: quedan 4 partes y tomamos 2, o sea 2/4. ¡Es la misma cantidad!","Regla: si multiplicas (o divides) arriba y abajo por el mismo número, la fracción vale lo mismo.","Practiquen: 1/3 = 2/6 = 3/9 (multiplicando por 2 y por 3)."],ejemplo:"1/2 = 2/4 = 4/8: la misma mitad de la pizza, en pedazos más chicos.",resuelto:{q:"Completa: 3/4 = ?/8",r:"6/8 (multiplico arriba y abajo por 2)"},ayuda:"Usen objetos reales para partir (papel, tortilla) antes de usar números.",casa:"Al repartir comida, pregúntele qué fracción le tocó a cada quien."},recuerda:"Dos fracciones son equivalentes si representan la misma parte. Ejemplo: 1/2 = 2/4.",ejs:[{q:"Escribe una fracción equivalente a 1/3.",r:"2/6 (también 3/9)"},{q:"¿Es igual 2/4 que 1/2?",r:"Sí"},{q:"Completa: 3/4 = ?/8",r:"6"}],urg:true,consejo:"Usen una pizza o tortilla de papel para partir en mitades, cuartos y octavos."},
+        {c:"Saberes y Pensamiento Científico",t:"Perímetro y área",urg:false,info:{titulo:"Perímetro y área",pda:"Calcula el perímetro y el área de rectángulos y cuadrados.",meta:"Distinguir el contorno (perímetro) de la superficie (área) y calcularlos.",idea:"Perímetro: lo que mide la orilla. Área: lo que mide lo de adentro.",pasos:["Perímetro: sumen todos los lados de la figura.","Área de un rectángulo: multipliquen base × altura.","El perímetro se escribe en cm; el área en cm² (cuadritos).","Practiquen midiendo cosas de la casa: una mesa, un cuaderno, una puerta."],ejemplo:"Rectángulo de 5 cm × 3 cm: perímetro 5+3+5+3 = 16 cm; área 5 × 3 = 15 cm².",resuelto:{q:"Un cuadrado mide 4 cm por lado. ¿Perímetro?",r:"16 cm (4+4+4+4)"},ayuda:"Dibujen la figura en papel cuadriculado y cuenten los cuadritos.",casa:"Midan juntos una mesa o una puerta con una cinta."},recuerda:"El perímetro es lo que mide el contorno (se suman los lados). El área es lo que mide la superficie (en un rectángulo: base × altura).",ejs:[{q:"Un rectángulo mide 5 cm de base y 3 cm de altura. ¿Cuál es su perímetro?",r:"16 cm (5+3+5+3)"},{q:"¿Cuál es el área de ese rectángulo?",r:"15 cm² (5 × 3)"},{q:"Un cuadrado mide 4 cm por lado. ¿Cuál es su perímetro?",r:"16 cm"}],consejo:"Midan juntos una mesa o una puerta con una cinta y calculen su contorno."},
+        {c:"Lenguajes",t:"Uso de mayúsculas y puntos",urg:false,info:{titulo:"Uso de mayúsculas y puntos",pda:"Usa mayúsculas al inicio de oraciones y en nombres propios, y el punto para separar ideas.",meta:"Escribir oraciones claras que empiecen con mayúscula y terminen con punto.",idea:"La mayúscula marca el inicio y los nombres propios; el punto marca el final de una idea.",pasos:["Empieza cada escrito con mayúscula.","Cuando termines una idea, pon punto.","Después del punto, la siguiente palabra lleva mayúscula.","Nombres de personas, ciudades y países siempre con mayúscula."],ejemplo:"«Hoy fui con María a Monterrey. Comimos tacos.»",resuelto:{q:"Corrige: mañana vamos a saltillo",r:"Mañana vamos a Saltillo."},ayuda:"Lean en voz alta: donde respire o termine la idea, va el punto.",casa:"Pídale que le escriba un recado de 3 renglones y revísenlo juntos."},recuerda:"Se usa mayúscula al empezar un escrito, después de un punto y en nombres propios. El punto marca el final de una idea.",ejs:[{q:"Corrige: hoy fui con maría al parque. jugamos mucho",r:"Hoy fui con María al parque. Jugamos mucho."},{q:"¿Por qué «Monterrey» lleva mayúscula?",r:"Porque es un nombre propio (de una ciudad)."},{q:"Escribe dos oraciones sobre tu día con mayúsculas y puntos.",r:"Respuesta libre: revise que cada oración empiece con mayúscula y termine con punto."}],consejo:"Pídale que le escriba un recado de 3 renglones y revísenlo juntos."}],
+      lectura:{titulo:"Las abejas y la miel",texto:"Las abejas viven en colmenas y trabajan en equipo. Unas buscan el néctar de las flores, otras cuidan a las crías y otras protegen la entrada. Con el néctar hacen la miel, que guardan para el invierno. Además, al volar de flor en flor llevan polen, y así ayudan a que crezcan frutas y verduras.",preguntas:["¿Dónde viven las abejas?","¿Qué hacen con el néctar?","¿Por qué son importantes para las plantas?"]},
+      calc:{nivel:"Avanzado",items:[{q:"25 × 4",r:"100"},{q:"50% de 80",r:"40"},{q:"1/4 de 36",r:"9"},{q:"1 000 − 375",r:"625"},{q:"3.5 × 10",r:"35"},{q:"144 ÷ 12",r:"12"}]}},asis:{hoy:v[v.length-1].f===hoy?"P":"",dias:v},msgs:[
+    {id:"d1",fecha:dm(hoy),hora:"08:15",tipo:"Asistencia",titulo:"Llegó a tiempo",texto:"Alonzo llegó a tiempo a la escuela.",de:"Mtro. Alejandro"},
+    {id:"d2",fecha:dm(dias[18]),hora:"13:30",tipo:"Calendario",titulo:"Sin clases el viernes",texto:"Les informamos que el viernes no habrá clases por sesión de Consejo Técnico Escolar. Las clases se reanudan el lunes.",de:"Mtro. Alejandro",leido:"sí"},
+    {id:"d3",fecha:dm(dias[16]),hora:"12:00",tipo:"Refuerzo",titulo:"Actividades para casa",texto:"Le comparto ejercicios cortos de fracciones para practicar 10 minutos al día. ¡Gracias por su apoyo!",de:"Mtro. Alejandro",leido:"sí"}]}]}}
 
 /* ---------- versión y actualización automática ---------- */
 async function revisarVersion(){try{const v=(await fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.text())).trim();
@@ -424,7 +456,7 @@ setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-ultUso>=300
 document.addEventListener("visibilitychange",()=>{document.body.classList.toggle("privado",document.visibilityState==="hidden");
   if(document.visibilityState==="hidden")ocultaDesde=Date.now();else if(ocultaDesde&&Date.now()-ocultaDesde>=300000)location.reload();else ultUso=Date.now()});
 addEventListener("blur",()=>document.body.classList.add("privado"));addEventListener("focus",()=>document.body.classList.remove("privado"));
-vista();if(S.datos)pintar(true);cargar(true);revisarVersion();
+vista();if(S.datos||S.demo)pintar(true);cargar(true);revisarVersion();
 })();
 </script>
 </body>
