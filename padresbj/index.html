@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="23">
+<meta name="app-ver" content="24">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -77,6 +77,19 @@ body.privado main,body.privado header{filter:blur(18px)}
 main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main input{-webkit-user-select:text;user-select:text}
 </style>
 <style>@keyframes pzN{0%,100%{transform:scale(1);background:#E07A1F;color:#fff}50%{transform:scale(1.18);background:#FFB74D;color:#1B2B26}}#nNuevos:not([hidden]){display:inline-block;animation:pzN 1.1s ease-in-out infinite}</style>
+<style id="menuCss">
+.ocu{display:none!important}
+.hoyG{border:3px solid var(--az)}.hoyG .tag{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--az);text-transform:uppercase;margin:0 0 6px}
+.hoyG .ic{font-size:58px}.hoyG .hoy>div>span.muted:first-child{display:none}.hoyG b{font-size:26px}
+.mnu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.tile{position:relative;background:#fff;border:0;border-radius:18px;padding:16px 14px;box-shadow:0 1px 3px #0002;text-align:left;font:inherit;color:var(--tx);cursor:pointer;min-height:118px}
+.tile .e{font-size:34px;display:block;line-height:1.1}.tile b{display:block;font-size:19px;margin-top:6px}.tile span{display:block;font-size:14px;color:var(--mu);margin-top:2px;line-height:1.3}
+.tile .bd{position:absolute;top:10px;right:10px;background:#E07A1F;color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:15px;animation:pzN 1.1s ease-in-out infinite}
+.tile.anch{grid-column:1/-1;min-height:0;display:flex;gap:12px;align-items:center}.tile.anch b{margin:0}
+.volver{display:flex;align-items:center;gap:10px;margin:0 0 12px}.volver button{white-space:nowrap;flex:0 0 auto;border:0;background:var(--az);color:#fff;border-radius:999px;padding:10px 18px;font-size:17px;font-weight:700}
+.volver p{margin:0;font-size:15px;color:var(--mu)}
+.paso1{display:flex;align-items:center;gap:12px;border-left:6px solid var(--am)}.paso1 p{margin:0;flex:1}.paso1 button{width:auto;margin:0;padding:12px 16px;font-size:16px}
+</style>
 </head>
 <body>
 <header>
@@ -457,6 +470,42 @@ document.addEventListener("visibilitychange",()=>{document.body.classList.toggle
   if(document.visibilityState==="hidden")ocultaDesde=Date.now();else if(ocultaDesde&&Date.now()-ocultaDesde>=300000)location.reload();else ultUso=Date.now()});
 addEventListener("blur",()=>document.body.classList.add("privado"));addEventListener("focus",()=>document.body.classList.remove("privado"));
 vista();if(S.datos||S.demo)pintar(true);cargar(true);revisarVersion();
+})();
+</script>
+<script>
+/* Pantalla de inicio sencilla: asistencia de hoy + apartados separados */
+(()=>{const $=s=>document.querySelector(s);const app=$("#vApp");if(!app)return;
+const hoyC=$("#hIc").closest(".card"),avC=$("#lista").closest(".card"),avance=$("#cAvance"),asC=$("#cuenta").closest(".card"),camp=$("#cAvisos"),inst=$("#cInst");
+hoyC.classList.add("hoyG");hoyC.insertAdjacentHTML("afterbegin",'<p class="tag">Asistencia de hoy</p>');
+const opc=document.createElement("div");opc.id="secOpc";["bAct","bSalir","upd"].forEach(i=>{const e=$("#"+i);if(e)opc.appendChild(e)});
+opc.insertAdjacentHTML("afterbegin",'<div class="card"><h2>⚙️ Opciones</h2><p class="muted">Actualice los datos o quite la app de este celular.</p><div id="opcPush"></div></div>');app.appendChild(opc);
+const p1=document.createElement("div");p1.className="card paso1";p1.innerHTML='<span style="font-size:32px">📲</span><p><b>Paso 1:</b> instale la app en su celular para recibir los avisos.</p><button class="btn am" type="button" data-ir="inst">Ver cómo</button>';
+const mnu=document.createElement("div");mnu.className="mnu";
+const vol=document.createElement("div");vol.className="volver";vol.innerHTML='<button type="button" id="bInicio">← Inicio</button><p id="volTx"></p>';
+hoyC.after(mnu);app.insertBefore(vol,$("#hijos").nextSibling);mnu.after(camp);camp.before(p1);
+const SEC={avisos:[avC,"Mensajes, juntas y citatorios que manda la escuela. Toque «Enterado» al leerlos."],asis:[asC,"Días que asistió, llegó tarde, faltó o tuvo falta justificada."],avance:[avance,"Avance de su hijo(a): calificaciones, exámenes, conducta y tareas."],opc:[opc,""],inst:[inst,"Siga los pasos para dejar la app en su celular."]};
+let sec="inicio";
+const instalada=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function tiles(){const nN=$("#nNuevos"),n=nN&&!nN.hidden?parseInt(nN.textContent)||0:0,nAv=$("#lista").querySelectorAll(".msg").length;
+  const c=[...$("#cuenta").querySelectorAll("b")].map(b=>b.textContent),as=c.length?`${c[0]} ${c[0]==="1"?"asistencia":"asistencias"} · ${c[2]} ${c[2]==="1"?"falta":"faltas"}`:"Sin días registrados";
+  const avT=avance.hidden?"":(avance.querySelector(".hoy b")||{}).textContent||"Calificaciones y tareas";
+  mnu.innerHTML=`<button class="tile" data-ir="avisos" type="button">${n?`<i class="bd">${n}</i>`:""}<i class="e">📢</i><b>Avisos</b><span>${n?n+(n>1?" nuevos":" nuevo"):nAv?"Ver los mensajes":"Aún no hay avisos"}</span></button>
+   <button class="tile" data-ir="asis" type="button"><i class="e">📅</i><b>Asistencia</b><span>${as}</span></button>
+   ${avance.hidden?"":`<button class="tile" data-ir="avance" type="button"><i class="e">📈</i><b>Cómo va</b><span>${avT}</span></button>`}
+   <button class="tile" data-ir="opc" type="button"><i class="e">⚙️</i><b>Opciones</b><span>Actualizar o salir</span></button>`}
+function aplicar(){const enApp=!app.hidden;if(!enApp){if(inst)inst.classList.remove("ocu");return}
+  const ini=sec==="inicio";const no=!instalada();
+  [hoyC,mnu].forEach(e=>e.classList.toggle("ocu",!ini));camp.classList.toggle("ocu",!ini);p1.classList.toggle("ocu",!(ini&&no));
+  vol.classList.toggle("ocu",ini);Object.entries(SEC).forEach(([k,[e]])=>e&&e.classList.toggle("ocu",k!==sec));
+  if(!ini)$("#volTx").textContent=SEC[sec][1];tiles();
+  camp.querySelectorAll("p").forEach(p=>{if(/\(arriba\)/.test(p.innerHTML))p.innerHTML=p.innerHTML.replace("(arriba)","(toque «Ver cómo» arriba)")})}
+function ir(k){if(k===sec)return;if(sec==="inicio"&&k!=="inicio")try{history.pushState({s:k},"")}catch(e){}sec=k;aplicar();scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b){e.preventDefault();ir(b.dataset.ir);return}if(e.target.id==="bInicio"){if(history.state&&history.state.s)history.back();else ir("inicio")}});
+addEventListener("popstate",()=>{if(sec!=="inicio"){sec="inicio";aplicar()}});
+new MutationObserver(()=>{clearTimeout(window.__mt);window.__mt=setTimeout(()=>{mo.disconnect();aplicar();obs()},30)}).observe(app,{attributes:true,attributeFilter:["hidden"]});
+const mo=new MutationObserver(()=>{clearTimeout(window.__mt2);window.__mt2=setTimeout(()=>{mo.disconnect();aplicar();obs()},30)});
+function obs(){[$("#lista"),$("#nNuevos"),avance,$("#cuenta"),camp,inst].forEach(e=>e&&mo.observe(e,{attributes:true,childList:true,subtree:true,characterData:true}))}
+aplicar();obs();
 })();
 </script>
 </body>
