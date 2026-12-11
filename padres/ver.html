@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Vista de Dirección · Padres SN1</title>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:24px;color:#0B1A2E">
+<p id="cargando">Abriendo la app de padres…</p>
+<script>
+(function () {
+  "use strict";
+  // Vista de Dirección: la app de padres tal como la ve una familia, sin guardar nada en este celular
+  // y sin marcar avisos como vistos, sin "Enterado" y sin activar notificaciones.
+  var m = location.hash.match(/^#ver=([A-Za-z0-9_-]+)/), tel = "", hijo = "";
+  try {
+    var s = decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/"))));
+    tel = (s.split("|")[0] || "").replace(/\D/g, "").slice(-10); hijo = s.split("|")[1] || "";
+  } catch (e) {}
+  if (tel.length !== 10) { document.getElementById("cargando").textContent = "Enlace no válido. Ábrelo desde la app de asistencia (Alumnos → 👁 Ver)."; return; }
+  window.__VISTA_SN1 = {tel: tel, hijo: hijo};
+
+  // 1) Lo que la app guarda va a un espacio aparte que se borra al abrir y al cerrar la vista.
+  var REAL = "sn1_padres_v1", VER = "sn1_padres_ver";
+  var P = Storage.prototype, gi = P.getItem, si = P.setItem, ri = P.removeItem;
+  P.getItem = function (k) { return gi.call(this, k === REAL ? VER : k); };
+  P.setItem = function (k, v) { return si.call(this, k === REAL ? VER : k, v); };
+  P.removeItem = function (k) { return ri.call(this, k === REAL ? VER : k); };
+  try { ri.call(localStorage, VER); } catch (e) {}
+  addEventListener("pagehide", function () { try { ri.call(localStorage, VER); } catch (e) {} });
+
+  // 2) Solo se permiten consultas; nada que escriba en el registro de la escuela.
+  var LEER = {padre: 1, padreTel: 1, padreChk: 1};
+  var f0 = window.fetch.bind(window);
+  window.fetch = function (u, o) {
+    var url = typeof u === "string" ? u : (u && u.url) || "";
+    if (/script\.google(usercontent)?\.com/.test(url)) {
+      var a = (url.match(/[?&]accion=([^&]+)/) || [])[1] || "";
+      if (!LEER[a]) return Promise.resolve(new Response(JSON.stringify({ok: true, vista: 1}), {headers: {"Content-Type": "application/json"}}));
+    }
+    return f0(u, o);
+  };
+  if (navigator.sendBeacon) navigator.sendBeacon = function () { return true; };
+
+  // 3) Sin notificaciones ni instalación en modo vista.
+  if (window.PushManager) {
+    PushManager.prototype.getSubscription = function () { return Promise.resolve(null); };
+    PushManager.prototype.subscribe = function () { return Promise.reject(new Error("vista")); };
+  }
+  if (window.caches && CacheStorage.prototype.open) {
+    var co = CacheStorage.prototype.open;
+    CacheStorage.prototype.open = function (n) { return co.call(this, n === "padres-yo" ? "padres-ver-yo" : n); };
+  }
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
+
+  // 4) Carga la app de padres y entra con el celular del tutor.
+  function aviso() {
+    if (document.getElementById("vistaDir")) return;
+    var b = document.createElement("div"); b.id = "vistaDir";
+    b.style.cssText = "position:sticky;top:0;z-index:9999;background:#FFF4E5;border-bottom:3px solid #E07A1F;color:#5A3300;padding:10px 14px;font:14px/1.35 system-ui,sans-serif;display:flex;gap:10px;align-items:center";
+    b.innerHTML = '<div style="flex:1"><b>👁 Vista de Dirección</b><br>Así ve la app la familia' + (hijo ? " de " + hijo.replace(/[<>&"]/g, "") : "") + '. No se guarda nada ni se marca como visto.</div><button type="button" style="border:1px solid #E07A1F;background:#fff;color:#5A3300;border-radius:10px;padding:8px 12px;font-weight:600">Cerrar</button>';
+    b.querySelector("button").onclick = function () { try { ri.call(localStorage, VER); } catch (e) {} try { window.close(); } catch (e) {} setTimeout(function () { history.length > 1 ? history.back() : (location.href = "about:blank"); }, 300); };
+    document.body.insertBefore(b, document.body.firstChild);
+    var st = document.createElement("style"); st.textContent = "#notif{display:none!important}"; document.head.appendChild(st);
+  }
+  function entrar() {
+    var n = 0, t = setInterval(function () {
+      n++; aviso();
+      var f = document.getElementById("fTel"), i = document.getElementById("tel");
+      if (f && i && f.offsetParent !== null) {
+        clearInterval(t); i.value = tel;
+        if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", {cancelable: true, bubbles: true}));
+      } else if (n > 60) clearInterval(t);
+    }, 150);
+  }
+  f0("index.html?vista=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.text(); }).then(function (html) {
+    html = html.replace(/<script>if\("serviceWorker" in navigator[\s\S]*?<\/script>/, "");
+    document.open(); document.write(html); document.close();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", entrar); else entrar();
+  }).catch(function () { document.getElementById("cargando").textContent = "No se pudo abrir. Revisa tu conexión e inténtalo de nuevo."; });
+})();
+</script>
+</body>
+</html>
