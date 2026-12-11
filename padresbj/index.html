@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="24">
+<meta name="app-ver" content="25">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -163,10 +163,12 @@ main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main i
 const R="https://script.google.com/macros/s/AKfycbwDGBmWCdzYogeOI-ttxiiLtVhzwp2Ai3QhEnfcRMPlM148eR_qckwbvQuTY00Uukk/exec";
 const VAPID="BCLDQnxQcXaXvDhOHWLwXmRXs98ICMthIVNaYdy2LniCBvifI_xShd0b2FpLNYFnzmRYqAQz1F7ykq49jPDqSN8";
 const VER=(document.querySelector('meta[name="app-ver"]')||{}).content||"";
-const $=s=>document.querySelector(s),LSK="padresBJ";
+const VISTA=(()=>{try{const m=location.hash.match(/^#ver=([A-Za-z0-9_-]+)/);if(!m)return null;const s=decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/"))));const p=s.split("|");return p[0]&&p[1]?{tel:p[0],ap:p[1],n:p[2]||""}:null}catch(e){return null}})();window.__VISTA=VISTA;
+const $=s=>document.querySelector(s),LSK=VISTA?"padresBJ_ver":"padresBJ";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 let S={};try{S=JSON.parse(localStorage.getItem(LSK))||{}}catch(e){S={}}
+if(VISTA&&(S.tel!==VISTA.tel||S.ap!==VISTA.ap))S={tel:VISTA.tel,ap:VISTA.ap};
 const guarda=()=>{try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}};
 let tt;function toast(t){clearTimeout(tt);let d=$(".toast");if(!d){d=document.createElement("div");d.className="toast";document.body.appendChild(d)}d.textContent=t;d.hidden=false;tt=setTimeout(()=>d.hidden=true,3200)}
 const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -179,8 +181,8 @@ $("#ver").textContent=VER?"v"+VER:"";
 
 /* ---------- datos ---------- */
 async function pedir(q){const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);try{return await fetch(R+"?"+new URLSearchParams(q)+"&t="+Date.now(),{signal:c.signal}).then(r=>r.json())}finally{clearTimeout(to)}}
-async function mandar(o){return fetch(R,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json())}
-async function guardarYo(){try{const c=await caches.open("padresbj-yo");await c.put("__yo",new Response(JSON.stringify({tel:S.tel,ap:S.ap})))}catch(e){}}
+async function mandar(o){if(VISTA)return Promise.resolve({ok:true,vista:1});return fetch(R,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json())}
+async function guardarYo(){if(VISTA)return;try{const c=await caches.open("padresbj-yo");await c.put("__yo",new Response(JSON.stringify({tel:S.tel,ap:S.ap})))}catch(e){}}
 async function cargar(silencio){if(S.demo){await avisosDemo();S.datos=demo();const h0=S.datos.hijos[0];(S.demoMsgs||[]).slice().reverse().forEach(m=>{if(!h0.msgs.some(x=>x.id===m.id))h0.msgs.unshift(m)});pintar();return}
   if(!S.tel)return;if(!silencio)$("#upd").textContent="Actualizando…";
   try{const r=await pedir({accion:"pDatos",tel:S.tel,ap:S.ap});
@@ -437,7 +439,7 @@ document.addEventListener("click",async e=>{const t=e.target;
   if(t.id==="bDemo"){S={demo:true};S.datos=demo();guarda();pintar();window.scrollTo(0,0);return}
   if(t.id==="bSalirDemo"){S={};guarda();vista();return}
   if(t.id==="bInstalar"&&window.__pi){window.__pi.prompt();await window.__pi.userChoice;window.__pi=null;t.hidden=true}});
-async function salir(){try{const reg=await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(r=>setTimeout(()=>r(null),1500))]);if(reg){const s=reg.pushManager?await reg.pushManager.getSubscription():null;if(s){mandar({accion:"pBaja",endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}}}catch(e){}
+async function salir(){if(VISTA){S={};guarda();toast("Vista cerrada");setTimeout(()=>{try{window.close()}catch(e){}location.href=location.pathname},400);return}try{const reg=await Promise.race([navigator.serviceWorker.getRegistration(),new Promise(r=>setTimeout(()=>r(null),1500))]);if(reg){const s=reg.pushManager?await reg.pushManager.getSubscription():null;if(s){mandar({accion:"pBaja",endpoint:s.endpoint}).catch(()=>{});await s.unsubscribe()}}}catch(e){}
   try{await caches.delete("padresbj-yo")}catch(e){}S={};guarda();vista();window.scrollTo(0,0)}
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__pi=e;$("#bInstalar").hidden=false;if(S.tel||S.demo)pintarAvisos()});
 addEventListener("appinstalled",()=>{toast("¡Listo! Abra la app desde el ícono Padres BJ.")});
@@ -483,21 +485,26 @@ const p1=document.createElement("div");p1.className="card paso1";p1.innerHTML='<
 const mnu=document.createElement("div");mnu.className="mnu";
 const vol=document.createElement("div");vol.className="volver";vol.innerHTML='<button type="button" id="bInicio">← Inicio</button><p id="volTx"></p>';
 hoyC.after(mnu);app.insertBefore(vol,$("#hijos").nextSibling);mnu.after(camp);camp.before(p1);
-const SEC={avisos:[avC,"Mensajes, juntas y citatorios que manda la escuela. Toque «Enterado» al leerlos."],asis:[asC,"Días que asistió, llegó tarde, faltó o tuvo falta justificada."],avance:[avance,"Avance de su hijo(a): calificaciones, exámenes, conducta y tareas."],opc:[opc,""],inst:[inst,"Siga los pasos para dejar la app en su celular."]};
+if(window.__VISTA){const v=document.createElement("div");v.className="msg nuevo";v.style.cssText="border-left-color:#E07A1F;background:#FFF4E5";v.innerHTML='<b>👁 Vista del maestro</b><br>Así ve la app la familia'+(window.__VISTA.n?' de <b>'+window.__VISTA.n.replace(/[<>&]/g,"")+'</b>':'')+'. Lo que toque aquí no se marca como leído ni le avisa a la familia.';app.insertBefore(v,app.firstChild);document.title="Vista del maestro · Padres BJ"}
+const SEC={avisos:[avC,"Mensajes, juntas y citatorios que manda la escuela. Toque «Enterado» al leerlos."],asis:[asC,"Días que asistió, llegó tarde, faltó o tuvo falta justificada."],avance:[avance,"Calificaciones, exámenes, conducta y lo que va reforzando."],tareas:[avance,"La tarea que dejó el maestro para hacer en casa."],casa:[avance,"Maestro en casa: explicaciones sencillas, videos y actividades para ayudarle con lo que está aprendiendo."],opc:[opc,""],inst:[inst,"Siga los pasos para dejar la app en su celular."]};
 let sec="inicio";
 const instalada=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-function tiles(){const nN=$("#nNuevos"),n=nN&&!nN.hidden?parseInt(nN.textContent)||0:0,nAv=$("#lista").querySelectorAll(".msg").length;
+function grp(el){if(el.id==="bImpr")return "casa";const h=el.querySelector&&el.querySelector("h3");if(!h)return el.tagName==="P"&&/Actualizado/.test(el.textContent)?"*":"avance";const x=h.textContent;if(/Tarea en casa/.test(x))return "tareas";if(/Para estudiar|C[oó]mo apoyar|Apoyo especial|Para practicar|Para apoyar en casa|Lectura para hoy|C[aá]lculo mental/.test(x))return "casa";return "avance"}
+let grupos={};function clasif(){grupos={};[...avance.children].forEach(el=>{const g=grp(el);el.dataset.g=g;grupos[g]=1});const ta=[...avance.children].find(e=>e.dataset.g==="tareas");grupos.tareasTx=ta?((ta.querySelector("b,p:not(.muted)")||{}).textContent||"Ver la tarea").slice(0,60):""}
+function tiles(){clasif();const nN=$("#nNuevos"),n=nN&&!nN.hidden?parseInt(nN.textContent)||0:0,nAv=$("#lista").querySelectorAll(".msg").length;
   const c=[...$("#cuenta").querySelectorAll("b")].map(b=>b.textContent),as=c.length?`${c[0]} ${c[0]==="1"?"asistencia":"asistencias"} · ${c[2]} ${c[2]==="1"?"falta":"faltas"}`:"Sin días registrados";
   const avT=avance.hidden?"":(avance.querySelector(".hoy b")||{}).textContent||"Calificaciones y tareas";
   mnu.innerHTML=`<button class="tile" data-ir="avisos" type="button">${n?`<i class="bd">${n}</i>`:""}<i class="e">📢</i><b>Avisos</b><span>${n?n+(n>1?" nuevos":" nuevo"):nAv?"Ver los mensajes":"Aún no hay avisos"}</span></button>
    <button class="tile" data-ir="asis" type="button"><i class="e">📅</i><b>Asistencia</b><span>${as}</span></button>
    ${avance.hidden?"":`<button class="tile" data-ir="avance" type="button"><i class="e">📈</i><b>Cómo va</b><span>${avT}</span></button>`}
+   ${grupos.tareas?`<button class="tile" data-ir="tareas" type="button"><i class="e">📝</i><b>Tarea</b><span>${grupos.tareasTx}</span></button>`:""}
+   ${grupos.casa?`<button class="tile" data-ir="casa" type="button"><i class="e">🏠</i><b>Maestro en casa</b><span>Explicaciones, videos y actividades</span></button>`:""}
    <button class="tile" data-ir="opc" type="button"><i class="e">⚙️</i><b>Opciones</b><span>Actualizar o salir</span></button>`}
 function aplicar(){const enApp=!app.hidden;if(!enApp){if(inst)inst.classList.remove("ocu");return}
   const ini=sec==="inicio";const no=!instalada();
-  [hoyC,mnu].forEach(e=>e.classList.toggle("ocu",!ini));camp.classList.toggle("ocu",!ini);p1.classList.toggle("ocu",!(ini&&no));
-  vol.classList.toggle("ocu",ini);Object.entries(SEC).forEach(([k,[e]])=>e&&e.classList.toggle("ocu",k!==sec));
-  if(!ini)$("#volTx").textContent=SEC[sec][1];tiles();
+  [hoyC,mnu].forEach(e=>e.classList.toggle("ocu",!ini));camp.classList.toggle("ocu",!ini||!!window.__VISTA);p1.classList.toggle("ocu",!(ini&&no)||!!window.__VISTA);
+  vol.classList.toggle("ocu",ini);Object.entries(SEC).forEach(([k,[e]])=>{if(e&&e!==avance)e.classList.toggle("ocu",k!==sec)});avance.classList.toggle("ocu",!["avance","tareas","casa"].includes(sec));
+  if(!ini)$("#volTx").textContent=SEC[sec][1];tiles();[...avance.children].forEach(el=>el.classList.toggle("ocu",!(el.dataset.g==="*"||el.dataset.g===sec)));
   camp.querySelectorAll("p").forEach(p=>{if(/\(arriba\)/.test(p.innerHTML))p.innerHTML=p.innerHTML.replace("(arriba)","(toque «Ver cómo» arriba)")})}
 function ir(k){if(k===sec)return;if(sec==="inicio"&&k!=="inicio")try{history.pushState({s:k},"")}catch(e){}sec=k;aplicar();scrollTo(0,0)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b){e.preventDefault();ir(b.dataset.ir);return}if(e.target.id==="bInicio"){if(history.state&&history.state.s)history.back();else ir("inicio")}});
