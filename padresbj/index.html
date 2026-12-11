@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-ver" content="25">
+<meta name="app-ver" content="26">
 <title>Padres · Esc. Lic. Benito Juárez</title>
 <meta name="theme-color" content="#1D4E89">
 <link rel="manifest" href="manifest.webmanifest">
@@ -203,8 +203,8 @@ function pintar(sinRed){vista();const D=S.datos;if(!D)return;const H=D.hijos||[]
   const A=h.asis||{dias:[],hoy:""},TX={P:["✅","Llegó a tiempo"],R:["⏰","Llegó tarde"],F:["❌","No asistió"],J:["📝","Falta justificada"],"":["⏳","Aún no se pasa lista"]},t=TX[A.hoy||""]||TX[""];
   $("#hIc").textContent=t[0];$("#hTx").textContent=t[1];$("#hFe").textContent=fLarga(hoyISO());
   const M=h.msgs||[],nuevos=M.filter(m=>!m.leido);$("#nNuevos").hidden=!nuevos.length;$("#nNuevos").textContent=nuevos.length+" nuevo"+(nuevos.length>1?"s":"");
-  const ICO={Asistencia:"📋",Aviso:"📢",Junta:"👪",Citatorio:"📌",Refuerzo:"📘",Reporte:"📊",Calendario:"📅",Semana:"🗓️"};
-  $("#lista").innerHTML=M.length?M.map(m=>`<div class="msg ${m.leido?"":"nuevo"}" id="m-${esc(m.id)}"><div class="t">${ICO[m.tipo]||"📢"} ${esc(m.titulo||m.tipo||"Aviso")}</div><div class="f">${esc(fLarga(fDMY(m.fecha)))} · ${esc(m.hora)}${m.de?" · "+esc(m.de):""}</div><div class="x">${esc(m.texto)}</div>
+  const ICO={Particular:"✉️",Asistencia:"📋",Aviso:"📢",Junta:"👪",Citatorio:"📌",Refuerzo:"📘",Reporte:"📊",Calendario:"📅",Semana:"🗓️"};
+  $("#lista").innerHTML=M.length?M.map(m=>`<div class="msg ${m.leido?"":"nuevo"}" id="m-${esc(m.id)}" data-tipo="${esc(m.tipo||"")}"><div class="t">${ICO[m.tipo]||"📢"} ${esc(m.titulo||m.tipo||"Aviso")}</div><div class="f">${esc(fLarga(fDMY(m.fecha)))} · ${esc(m.hora)}${m.de?" · "+esc(m.de):""}</div><div class="x">${esc(m.texto)}</div>
     ${m.leido?`<span class="ok">✓ Enterado</span>`:`<button class="btn sm" data-ok="${esc(m.id)}">✓ Enterado</button>`}</div>`).join(""):`<p class="muted">Aún no hay avisos. Cuando la escuela mande uno, aparecerá aquí${S.push?" y le llegará una notificación":""}.</p>`;
   const d=A.dias||[],c={P:0,R:0,F:0,J:0};d.forEach(x=>c[x.v]=(c[x.v]||0)+1);
   $("#cuenta").innerHTML=`<div><b style="color:var(--ok)">${c.P}</b>Asistió</div><div><b style="color:var(--ret)">${c.R}</b>Tarde</div><div><b style="color:var(--fal)">${c.F}</b>Faltó</div>`;
@@ -455,6 +455,7 @@ function demo(){const dias=[],d=new Date();while(dias.length<20){if(d.getDay()>0
         {c:"Lenguajes",t:"Uso de mayúsculas y puntos",urg:false,info:{titulo:"Uso de mayúsculas y puntos",pda:"Usa mayúsculas al inicio de oraciones y en nombres propios, y el punto para separar ideas.",meta:"Escribir oraciones claras que empiecen con mayúscula y terminen con punto.",idea:"La mayúscula marca el inicio y los nombres propios; el punto marca el final de una idea.",pasos:["Empieza cada escrito con mayúscula.","Cuando termines una idea, pon punto.","Después del punto, la siguiente palabra lleva mayúscula.","Nombres de personas, ciudades y países siempre con mayúscula."],ejemplo:"«Hoy fui con María a Monterrey. Comimos tacos.»",resuelto:{q:"Corrige: mañana vamos a saltillo",r:"Mañana vamos a Saltillo."},ayuda:"Lean en voz alta: donde respire o termine la idea, va el punto.",casa:"Pídale que le escriba un recado de 3 renglones y revísenlo juntos."},recuerda:"Se usa mayúscula al empezar un escrito, después de un punto y en nombres propios. El punto marca el final de una idea.",ejs:[{q:"Corrige: hoy fui con maría al parque. jugamos mucho",r:"Hoy fui con María al parque. Jugamos mucho."},{q:"¿Por qué «Monterrey» lleva mayúscula?",r:"Porque es un nombre propio (de una ciudad)."},{q:"Escribe dos oraciones sobre tu día con mayúsculas y puntos.",r:"Respuesta libre: revise que cada oración empiece con mayúscula y termine con punto."}],consejo:"Pídale que le escriba un recado de 3 renglones y revísenlo juntos."}],
       lectura:{titulo:"Las abejas y la miel",texto:"Las abejas viven en colmenas y trabajan en equipo. Unas buscan el néctar de las flores, otras cuidan a las crías y otras protegen la entrada. Con el néctar hacen la miel, que guardan para el invierno. Además, al volar de flor en flor llevan polen, y así ayudan a que crezcan frutas y verduras.",preguntas:["¿Dónde viven las abejas?","¿Qué hacen con el néctar?","¿Por qué son importantes para las plantas?"]},
       calc:{nivel:"Avanzado",items:[{q:"25 × 4",r:"100"},{q:"50% de 80",r:"40"},{q:"1/4 de 36",r:"9"},{q:"1 000 − 375",r:"625"},{q:"3.5 × 10",r:"35"},{q:"144 ÷ 12",r:"12"}]}},asis:{hoy:v[v.length-1].f===hoy?"P":"",dias:v},msgs:[
+    {id:"d0",fecha:dm(hoy),hora:"13:10",tipo:"Particular",titulo:"Felicidades por la lectura",texto:"Alonzo leyó hoy en voz alta con muy buena fluidez. Le pido que esta semana lea 10 minutos diarios en casa. ¡Gracias por su apoyo!",de:"Mtro. Alejandro"},
     {id:"d1",fecha:dm(hoy),hora:"08:15",tipo:"Asistencia",titulo:"Llegó a tiempo",texto:"Alonzo llegó a tiempo a la escuela.",de:"Mtro. Alejandro"},
     {id:"d2",fecha:dm(dias[18]),hora:"13:30",tipo:"Calendario",titulo:"Sin clases el viernes",texto:"Les informamos que el viernes no habrá clases por sesión de Consejo Técnico Escolar. Las clases se reanudan el lunes.",de:"Mtro. Alejandro",leido:"sí"},
     {id:"d3",fecha:dm(dias[16]),hora:"12:00",tipo:"Refuerzo",titulo:"Actividades para casa",texto:"Le comparto ejercicios cortos de fracciones para practicar 10 minutos al día. ¡Gracias por su apoyo!",de:"Mtro. Alejandro",leido:"sí"}]}]}}
@@ -486,15 +487,22 @@ const mnu=document.createElement("div");mnu.className="mnu";
 const vol=document.createElement("div");vol.className="volver";vol.innerHTML='<button type="button" id="bInicio">← Inicio</button><p id="volTx"></p>';
 hoyC.after(mnu);app.insertBefore(vol,$("#hijos").nextSibling);mnu.after(camp);camp.before(p1);
 if(window.__VISTA){const v=document.createElement("div");v.className="msg nuevo";v.style.cssText="border-left-color:#E07A1F;background:#FFF4E5";v.innerHTML='<b>👁 Vista del maestro</b><br>Así ve la app la familia'+(window.__VISTA.n?' de <b>'+window.__VISTA.n.replace(/[<>&]/g,"")+'</b>':'')+'. Lo que toque aquí no se marca como leído ni le avisa a la familia.';app.insertBefore(v,app.firstChild);document.title="Vista del maestro · Padres BJ"}
-const SEC={avisos:[avC,"Mensajes, juntas y citatorios que manda la escuela. Toque «Enterado» al leerlos."],asis:[asC,"Días que asistió, llegó tarde, faltó o tuvo falta justificada."],avance:[avance,"Calificaciones, exámenes, conducta y lo que va reforzando."],tareas:[avance,"La tarea que dejó el maestro para hacer en casa."],casa:[avance,"Maestro en casa: explicaciones sencillas, videos y actividades para ayudarle con lo que está aprendiendo."],opc:[opc,""],inst:[inst,"Siga los pasos para dejar la app en su celular."]};
+const maC=document.createElement("div");maC.className="card";maC.id="cMaestro";maC.innerHTML='<h2>✉️ Avisos del maestro</h2><p class="muted" style="margin:0 0 6px">Mensajes que el maestro le escribe solo a usted sobre su hijo(a).</p><div id="listaM"></div>';avC.after(maC);
+const ES_M=/^(Particular|Citatorio)$/;
+function separar(){const L=$("#lista"),LM=$("#listaM");if(L.querySelector("i.sepOk"))return;LM.innerHTML="";[...L.querySelectorAll(".msg")].forEach(m=>{if(ES_M.test(m.dataset.tipo||""))LM.appendChild(m)});
+  if(!LM.querySelector(".msg"))LM.innerHTML='<p class="muted">Aún no hay mensajes del maestro para usted.</p>';else LM.querySelectorAll("p.muted").forEach(p=>p.remove());
+  if(!L.querySelector(".msg")&&!L.querySelector("p.muted"))L.innerHTML='<p class="muted">Aún no hay avisos de la escuela.</p>';
+  L.insertAdjacentHTML("beforeend",'<i class="sepOk" hidden></i>');const n=L.querySelectorAll(".msg.nuevo").length,nN=$("#nNuevos");if(nN){nN.hidden=!n;nN.textContent=n+" nuevo"+(n>1?"s":"")}}
+const SEC={maestro:[maC,"Mensajes particulares del maestro para usted. Toque «Enterado» al leerlos."],avisos:[avC,"Avisos generales, juntas y calendario de la escuela. Toque «Enterado» al leerlos."],asis:[asC,"Días que asistió, llegó tarde, faltó o tuvo falta justificada."],avance:[avance,"Calificaciones, exámenes, conducta y lo que va reforzando."],tareas:[avance,"La tarea que dejó el maestro para hacer en casa."],casa:[avance,"Maestro en casa: explicaciones sencillas, videos y actividades para ayudarle con lo que está aprendiendo."],opc:[opc,""],inst:[inst,"Siga los pasos para dejar la app en su celular."]};
 let sec="inicio";
 const instalada=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 function grp(el){if(el.id==="bImpr")return "casa";const h=el.querySelector&&el.querySelector("h3");if(!h)return el.tagName==="P"&&/Actualizado/.test(el.textContent)?"*":"avance";const x=h.textContent;if(/Tarea en casa/.test(x))return "tareas";if(/Para estudiar|C[oó]mo apoyar|Apoyo especial|Para practicar|Para apoyar en casa|Lectura para hoy|C[aá]lculo mental/.test(x))return "casa";return "avance"}
 let grupos={};function clasif(){grupos={};[...avance.children].forEach(el=>{const g=grp(el);el.dataset.g=g;grupos[g]=1});const ta=[...avance.children].find(e=>e.dataset.g==="tareas");grupos.tareasTx=ta?((ta.querySelector("b,p:not(.muted)")||{}).textContent||"Ver la tarea").slice(0,60):""}
-function tiles(){clasif();const nN=$("#nNuevos"),n=nN&&!nN.hidden?parseInt(nN.textContent)||0:0,nAv=$("#lista").querySelectorAll(".msg").length;
+function tiles(){clasif();separar();const nM=$("#listaM").querySelectorAll(".msg.nuevo").length,tM=$("#listaM").querySelectorAll(".msg").length;const nN=$("#nNuevos"),n=nN&&!nN.hidden?parseInt(nN.textContent)||0:0,nAv=$("#lista").querySelectorAll(".msg").length;
   const c=[...$("#cuenta").querySelectorAll("b")].map(b=>b.textContent),as=c.length?`${c[0]} ${c[0]==="1"?"asistencia":"asistencias"} · ${c[2]} ${c[2]==="1"?"falta":"faltas"}`:"Sin días registrados";
   const avT=avance.hidden?"":(avance.querySelector(".hoy b")||{}).textContent||"Calificaciones y tareas";
-  mnu.innerHTML=`<button class="tile" data-ir="avisos" type="button">${n?`<i class="bd">${n}</i>`:""}<i class="e">📢</i><b>Avisos</b><span>${n?n+(n>1?" nuevos":" nuevo"):nAv?"Ver los mensajes":"Aún no hay avisos"}</span></button>
+  mnu.innerHTML=`<button class="tile" data-ir="maestro" type="button">${nM?`<i class="bd">${nM}</i>`:""}<i class="e">✉️</i><b>Avisos del maestro</b><span>${nM?nM+(nM>1?" nuevos":" nuevo"):tM?"Mensajes para usted":"Solo para usted"}</span></button>
+   <button class="tile" data-ir="avisos" type="button">${n?`<i class="bd">${n}</i>`:""}<i class="e">📢</i><b>Avisos de la escuela</b><span>${n?n+(n>1?" nuevos":" nuevo"):nAv?"Ver los mensajes":"Aún no hay avisos"}</span></button>
    <button class="tile" data-ir="asis" type="button"><i class="e">📅</i><b>Asistencia</b><span>${as}</span></button>
    ${avance.hidden?"":`<button class="tile" data-ir="avance" type="button"><i class="e">📈</i><b>Cómo va</b><span>${avT}</span></button>`}
    ${grupos.tareas?`<button class="tile" data-ir="tareas" type="button"><i class="e">📝</i><b>Tarea</b><span>${grupos.tareasTx}</span></button>`:""}
@@ -511,7 +519,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b
 addEventListener("popstate",()=>{if(sec!=="inicio"){sec="inicio";aplicar()}});
 new MutationObserver(()=>{clearTimeout(window.__mt);window.__mt=setTimeout(()=>{mo.disconnect();aplicar();obs()},30)}).observe(app,{attributes:true,attributeFilter:["hidden"]});
 const mo=new MutationObserver(()=>{clearTimeout(window.__mt2);window.__mt2=setTimeout(()=>{mo.disconnect();aplicar();obs()},30)});
-function obs(){[$("#lista"),$("#nNuevos"),avance,$("#cuenta"),camp,inst].forEach(e=>e&&mo.observe(e,{attributes:true,childList:true,subtree:true,characterData:true}))}
+function obs(){[$("#lista"),$("#listaM"),avance,$("#cuenta"),camp,inst].forEach(e=>e&&mo.observe(e,{attributes:true,childList:true,subtree:true,characterData:true}))}
 aplicar();obs();
 })();
 </script>
