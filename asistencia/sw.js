@@ -1,5 +1,5 @@
 // Guarda la app en el celular para abrirla sin señal. Al haber señal, baja la versión nueva para la siguiente vez.
-const CACHE = "asistencia-v44";
+const CACHE = "asistencia-v45";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icono-192.png", "icono-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('asistencia-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -12,3 +12,20 @@ self.addEventListener("fetch", e => {
     return guardado || red;
   }));
 });
+
+// Aviso de fin de clase para el maestro (llega del sistema al terminar cada módulo)
+self.addEventListener("push", e => {
+  e.waitUntil((async () => {
+    let titulo = "⏰ Terminó tu hora", texto = "Revisa tu siguiente clase en la app.";
+    try {
+      const C = await (await (await caches.open("asis-hor")).match("hor")).json();
+      const n = new Date(), d = n.getDay(), t = n.getHours() * 60 + n.getMinutes(), mm = h => { const x = String(h).split(":"); return +x[0] * 60 + +x[1]; };
+      const hoy = C.filter(c => c.d === d).sort((a, b) => mm(a.i) - mm(b.i)), fin = hoy.filter(c => mm(c.f) <= t + 1).pop();
+      const sig = hoy.find(c => mm(c.i) >= (fin ? mm(fin.f) : t));
+      if (fin) titulo = "⏰ Terminó tu hora: " + fin.g + " · " + fin.mat;
+      texto = sig ? "Sigue: " + sig.g + " · " + sig.mat + " (" + sig.i + ")" : "Ya no tienes más clases hoy.";
+    } catch {}
+    return self.registration.showNotification(titulo, {body: texto, tag: "hora", renotify: true, icon: "icono-192.png", badge: "icono-192.png", vibrate: [200, 100, 200]});
+  })());
+});
+self.addEventListener("notificationclick", e => { e.notification.close(); e.waitUntil(clients.matchAll({type: "window", includeUncontrolled: true}).then(cs => cs.length ? cs[0].focus() : clients.openWindow("./"))); });
