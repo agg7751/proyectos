@@ -1,5 +1,5 @@
 // Guarda la app en el celular para abrirla sin señal. Al haber señal, baja la versión nueva para la siguiente vez.
-const CACHE = "asis-secundaria-5-v98";
+const CACHE = "asis-secundaria-5-v99";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icono-192.png", "icono-512.png", "apple-touch-icon.png", "/asistencia/pda_f6.json", "/asistencia/examenes.dat", "/asistencia/planeacion.dat", "/asistencia/Hoja_de_respuestas.pdf", "/asistencia/lib/h2c.js", "/asistencia/dosif.dat"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('asis-secundaria-5-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
