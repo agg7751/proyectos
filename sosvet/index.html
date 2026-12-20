@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.O.S. Vet</title>
+<meta name="claude:search" content="S.O.S. Vet: guía para dueños de perros y gatos: marcas los síntomas de tu mascota y recibes una orientación tipo semáforo (urgente, pronto o vigilar en casa), notas según la raza y la edad, cuidados caseros seguros y opciones de atención veterinaria económica en EUA y México. Incluye un expediente de cada mascota con calendario de vacunas, desparasitación y chequeos, recomendaciones de cuidados y suplementos, y una lista de sustancias tóxicas. Estilo de app móvil con menús desplegables, tonos azul marino y coral.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#123a5a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="S.O.S. Vet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1622);--ink:light-dark(#14202e,#eef3f8);--soft:light-dark(#5a6878,#a9b6c4);--card:light-dark(#f3f7fb,#172333);--line:light-dark(#dbe4ee,#263448);--navy:#123a5a;--sky:#cfe8ff;--coral:#ff6b4a;--red:#d7263d;--amber:#f0a202;--green:#2e9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:22px 0 26px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center}
+header h1{font-size:clamp(32px,8vw,48px);font-weight:900}
+header p{margin:0;color:var(--sky);font-size:17px}
+header svg{width:100%;height:auto}
+@media(max-width:420px){header .wrap{grid-template-columns:minmax(0,1fr) 105px}}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>S.O.S. Vet</h1>
+      <p>Qué tan urgente es, qué hacer mientras tanto y dónde atender a tu perro o gato sin gastar de más.</p>
+    </div>
+    <svg viewBox="0 0 160 140" aria-hidden="true">
+      <circle cx="80" cy="74" r="62" fill="#1d5682"/>
+      <path d="M38 118c0-26 10-42 26-46l-6-22 14 14c4-1 8-1 12 0l14-14-6 22c16 4 26 20 26 46z" fill="#ff6b4a"/>
+      <circle cx="68" cy="88" r="4" fill="#123a5a"/><circle cx="92" cy="88" r="4" fill="#123a5a"/>
+      <path d="M76 98h8l-4 5z" fill="#123a5a"/>
+      <path d="M80 103v5M80 108c-4 3-8 2-10 0M80 108c4 3 8 2 10 0" stroke="#123a5a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M30 96l18 4M30 104l18 1M130 96l-18 4M130 104l-18 1" stroke="#cfe8ff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M118 30a10 10 0 1 1 0 .1zM128 22a5 5 0 1 1 0 .1zM112 18a5 5 0 1 1 0 .1zM104 26a5 5 0 1 1 0 .1z" fill="#cfe8ff"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.tile{border:0;border-radius:16px;padding:18px 14px;text-align:left;background:var(--card);color:var(--ink);min-height:110px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:4px solid var(--line)}
+.tile b{font-size:18px;font-weight:800;line-height:1.15}
+.tile span{color:var(--soft);font-size:14px}
+.tile.main{grid-column:1/-1;background:var(--coral);color:#fff;border-bottom-color:#d94e30}
+.tile.main span{color:#fff}
+.tile.pets{background:var(--navy);border-bottom-color:#0a2338}
+.tile.pets span{color:var(--sky)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
+</style>
+<main class="wrap" id="home">
+  <nav class="menu" aria-label="Menú principal">
+    <button class="tile main" data-open="sintomas"><b>Revisar síntomas</b><span>Marca lo que ves y recibe una orientación con semáforo</span></button>
+    <button class="tile main pets" data-open="expediente"><b>Mis mascotas</b><span>Expediente, vacunas, cuidados y recordatorios</span></button>
+    <button class="tile" data-open="raza"><b>Guía por raza</b><span>Problemas comunes y cómo prevenirlos</span></button>
+    <button class="tile" data-open="barato"><b>Atención barata</b><span>Opciones en EUA y México</span></button>
+    <button class="tile" data-open="nunca"><b>Nunca le des esto</b><span>Medicinas, comida y plantas tóxicas</span></button>
+    <button class="tile" data-open="aviso"><b>Aviso importante</b><span>Uso responsable</span></button>
+  </nav>
+  <div class="tools">
+    <button class="go" id="inst" hidden style="margin-top:0">Instalar en mi teléfono</button>
+    <button class="ghost" id="dl" hidden>Descargar la app (HTML)</button>
+    <span id="dlmsg" style="color:var(--soft);font-size:14px;align-self:center"></span>
+  </div>
+</main>
+
+<style>
+.panel{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.back{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800;margin-bottom:16px}
+.panel h2{font-size:clamp(26px,6vw,34px)}
+.lead{color:var(--soft);margin-top:0}
+label.f{display:block;font-weight:800;margin:14px 0 6px}
+select{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;min-height:48px}
+details{background:var(--card);border-radius:14px;margin:10px 0;border:1px solid var(--line)}
+summary{padding:14px 16px;font-weight:800;cursor:pointer;min-height:44px}
+details>div{padding:0 16px 14px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--coral)}
+.go{width:100%;background:var(--coral);color:#fff;border:0;border-radius:14px;padding:16px;font-weight:900;font-size:18px;margin-top:16px;min-height:52px}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<section class="panel" id="sintomas" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <h2>Revisar síntomas</h2>
+  <p class="lead">Elige a tu mascota y marca todo lo que notes. Abre cada grupo para ver los síntomas.</p>
+  <label class="f" for="sp">Especie</label>
+  <select id="sp"><option value="perro">Perro</option><option value="gato">Gato</option></select>
+  <label class="f" for="br">Raza</label>
+  <select id="br"></select>
+  <label class="f" for="age">Edad</label>
+  <select id="age">
+    <option value="adulto">Adulto (1 a 7 años)</option>
+    <option value="cachorro">Cachorro o gatito (menos de 1 año)</option>
+    <option value="mayor">Mayor (más de 7 años)</option>
+  </select>
+  <div id="groups"></div>
+  <button class="go" id="eval">Ver orientación</button>
+  <p class="note">Si tu mascota está muy mal, no esperes a terminar: busca atención de inmediato.</p>
+</section>
+
+<style>
+.res{border-radius:18px;padding:20px;color:#fff;margin-bottom:14px}
+.res h3{font-size:26px;font-weight:900}
+.res p{margin:.2em 0 0;font-size:17px}
+.lv3{background:var(--red)}.lv2{background:var(--amber);color:#1b1300}.lv1{background:var(--green)}
+.item{background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0;border-left:6px solid var(--line)}
+.item.l3{border-left-color:var(--red)}.item.l2{border-left-color:var(--amber)}.item.l1{border-left-color:var(--green)}
+.item h4{margin:0 0 6px;font-size:17px}
+.item p{margin:6px 0}
+.tag{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;margin-bottom:6px}
+.box{background:var(--sky);color:#0f2b44;border-radius:14px;padding:14px 16px;margin:12px 0}
+.box h4{margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.row button{flex:1 1 200px}
+</style>
+<section class="panel" id="resultado" hidden>
+  <button class="back" data-back="sintomas">← Regresar a los síntomas</button>
+  <div id="resbox"></div>
+  <div class="row">
+    <button class="go" data-open="barato">Ver atención barata</button>
+    <button class="ghost" data-open="nunca">Lo que nunca debes darle</button>
+  </div>
+</section>
+
+<section class="panel" id="raza" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <h2>Guía por raza</h2>
+  <p class="lead">Cada raza tiene sus puntos débiles. Conocerlos te ayuda a detectar a tiempo.</p>
+  <label class="f" for="rsp">Especie</label>
+  <select id="rsp"><option value="perro">Perro</option><option value="gato">Gato</option></select>
+  <label class="f" for="rbr">Raza</label>
+  <select id="rbr"></select>
+  <div id="rcard"></div>
+</section>
+
+<style>
+.res-list p{margin:6px 0}
+.phone{font-weight:900;font-size:18px;white-space:nowrap}
+</style>
+<section class="panel" id="barato" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <h2>Atención barata</h2>
+  <p class="lead">Una urgencia no siempre tiene que costar $1,000. Abre la sección de tu país. Confirma horarios y costos antes de ir.</p>
+  <div id="cheap" class="res-list"></div>
+</section>
+
+<section class="panel" id="nunca" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <h2>Nunca le des esto</h2>
+  <p class="lead">Muchas cosas seguras para personas son venenosas para perros y gatos. Si ya lo comió, busca ayuda de inmediato, aunque se vea bien.</p>
+  <div id="toxic"></div>
+</section>
+
+<style>
+.pet summary{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pet summary small{color:var(--soft);font-weight:600}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btns button,.sm{background:var(--bg);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:10px;min-height:44px;font-weight:700}
+.btns .pri{background:var(--coral);border-color:var(--coral);color:#fff}
+.btns .del{color:var(--red)}
+input.t,textarea.t{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;min-height:48px}
+.due{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0}
+.due b{display:block}
+.due span.note{display:block}
+.chip{flex:none;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;color:#fff}
+.c-red{background:var(--red)}.c-amb{background:var(--amber);color:#1b1300}.c-grn{background:var(--green)}.c-gry{background:#7a8796}
+.hist{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.empty{background:var(--card);border-radius:14px;padding:18px;text-align:center}
+</style>
+<section class="panel" id="expediente" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <h2>Mis mascotas</h2>
+  <p class="lead">Registra a cada animalito y abre su ficha para ver su calendario y recomendaciones. Los datos se guardan solo en este teléfono.</p>
+  <div id="petlist"></div>
+  <button class="go" id="addpet">+ Agregar mascota</button>
+  <details style="margin-top:18px"><summary>Respaldo del expediente</summary><div>
+    <p class="note">Guarda una copia para no perder los datos si cambias de teléfono o borras el navegador.</p>
+    <div class="btns">
+      <button id="bkdl" hidden>Descargar respaldo</button>
+      <button id="bkcopy">Copiar respaldo</button>
+    </div>
+    <label class="f" for="bkfile">Restaurar desde un archivo de respaldo</label>
+    <input type="file" id="bkfile" accept=".json,application/json" class="t">
+    <p class="note" id="bkmsg"></p>
+  </div></details>
+  <p class="note" id="petwarn"></p>
+</section>
+
+<section class="panel" id="petform" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <h2 id="pftitle">Nueva mascota</h2>
+  <label class="f" for="pn">Nombre</label>
+  <input class="t" id="pn" autocomplete="off">
+  <label class="f" for="psp">Especie</label>
+  <select id="psp"><option value="perro">Perro</option><option value="gato">Gato</option></select>
+  <label class="f" for="pbr">Raza</label>
+  <select id="pbr"></select>
+  <label class="f" for="pbd">Fecha de nacimiento (aproximada si no la sabes)</label>
+  <input class="t" type="date" id="pbd">
+  <label class="f" for="psex">Sexo</label>
+  <select id="psex"><option value="macho">Macho</option><option value="hembra">Hembra</option></select>
+  <label class="f" for="pster">¿Está esterilizado?</label>
+  <select id="pster"><option value="no">No</option><option value="si">Sí</option></select>
+  <label class="f" for="pw">Peso en kg (opcional)</label>
+  <input class="t" id="pw" inputmode="decimal" autocomplete="off">
+  <label class="f" for="pnotes">Notas: alergias, enfermedades, medicamentos que le recetaron</label>
+  <textarea class="t" id="pnotes" rows="3"></textarea>
+  <button class="go" id="savepet">Guardar</button>
+  <p class="note" id="pfmsg"></p>
+</section>
+
+<section class="panel" id="registro" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <h2 id="rgtitle">Registrar</h2>
+  <label class="f" for="rtype">¿Qué le aplicaron?</label>
+  <select id="rtype"></select>
+  <label class="f" for="rdate">Fecha</label>
+  <input class="t" type="date" id="rdate">
+  <label class="f" for="rnote">Producto o nota (opcional)</label>
+  <input class="t" id="rnote" autocomplete="off">
+  <button class="go" id="saverec">Guardar registro</button>
+  <h3 style="margin-top:22px">Historial</h3>
+  <div id="rhist"></div>
+</section>
+
+<section class="panel" id="recos" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <div id="recobox"></div>
+</section>
+
+<section class="panel" id="instalar" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <h2>Instalar en tu teléfono</h2>
+  <p class="lead">Queda con su ícono en la pantalla de inicio, abre como app y funciona sin internet.</p>
+  <details open><summary>Android (Chrome)</summary><div>
+    <p>1. Toca el menú <b>⋮</b> arriba a la derecha.</p>
+    <p>2. Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</p>
+    <p>3. Confirma con <b>Instalar</b>.</p>
+  </div></details>
+  <details><summary>iPhone (Safari)</summary><div>
+    <p>1. Abre esta página en <b>Safari</b>.</p>
+    <p>2. Toca el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba).</p>
+    <p>3. Elige <b>Agregar a inicio</b> y luego <b>Agregar</b>.</p>
+  </div></details>
+  <p class="note">Tus mascotas se guardan solo en tu teléfono. Haz un respaldo de vez en cuando desde «Mis mascotas».</p>
+</section>
+
+<section class="panel" id="aviso" hidden>
+  <button class="back" data-back>← Regresar</button>
+  <h2>Aviso importante</h2>
+  <div id="avisotxt"></div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(8,18,30,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal[hidden]{display:none}
+.modal>div{background:var(--bg);color:var(--ink);border-radius:20px;max-width:520px;width:100%;padding:22px;max-height:90vh;overflow:auto}
+.modal h2{font-size:24px}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div>
+    <h2 id="mt">Antes de empezar</h2>
+    <div id="modaltxt"></div>
+    <button class="go" id="accept">Entiendo y acepto</button>
+    <button class="ghost" id="closeModal" style="width:100%;margin-top:10px">Cerrar</button>
+  </div>
+</div>
+
+<script>
+{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const AVISO=`<p><b>Esta aplicación es solo orientativa.</b> No da diagnósticos ni sustituye la revisión de un médico veterinario.</p>
+<p>La información sirve para que sepas qué tan urgente puede ser lo que ves y qué opciones tienes. <b>El uso que se le dé a la información es responsabilidad de quien la usa.</b></p>
+<p>No incluye dosis de medicamentos. Nunca le des a tu mascota medicinas de personas ni de otra especie sin indicación de un veterinario: muchas son mortales, sobre todo en gatos.</p>
+<p>Ante la duda, o si tu mascota empeora, busca atención veterinaria.</p>`;
+$('avisotxt').innerHTML=AVISO;$('modaltxt').innerHTML=AVISO;
+
+/* ---------- Riesgos por raza ---------- */
+const RISK={
+resp:'Vías respiratorias cortas (cara chata): se ahoga fácil con calor, ejercicio o estrés. Ronquido muy fuerte, encías moradas o desmayo son urgencia.',
+calor:'Muy sensible al calor: nada de paseos en horas de sol ni dejarlo en el carro.',
+corazon:'Propenso a enfermedad del corazón: atención a cansancio, tos, desmayos o respiración rápida en reposo.',
+columna:'Riesgo de hernia de disco o problemas de columna: evita saltos de muebles y escaleras. Si arrastra las patas, es urgencia.',
+articular:'Problemas de cadera, codo o rodilla (rótula): cuida su peso; fíjate en cojeras o “saltitos” al caminar.',
+torsion:'Riesgo de torsión gástrica: dale 2 o 3 comidas pequeñas al día y nada de ejercicio fuerte después de comer. Panza hinchada con arcadas es urgencia inmediata.',
+uri:'Riesgo de cálculos u obstrucción urinaria: agua fresca siempre. Si puja y no orina, es urgencia.',
+renal:'Riesgo de enfermedad de los riñones: mucha sed, orina abundante y pérdida de peso son señales de alerta.',
+piel:'Piel sensible: alergias, pliegues o pelo que se enreda. Revisa y limpia seguido.',
+oido:'Orejas propensas a infección: revisa y limpia solo con productos veterinarios.',
+ojo:'Ojos delicados: un ojo cerrado o rojo puede ser úlcera; atiéndelo pronto.',
+dental:'Dientes que se enferman fácil: mal aliento o dejar de comer pueden ser dolor dental.',
+hipo:'De cachorro le puede bajar el azúcar: temblor, debilidad o convulsión. Dale comidas frecuentes.',
+traquea:'Tráquea débil: tos como graznido de ganso. Usa pechera en lugar de collar.',
+pancreas:'Propenso a pancreatitis: nada de comida grasosa ni sobras. Vómito con dolor de panza es urgencia.',
+peso:'Tiende a engordar, lo que daña articulaciones y corazón: porciones medidas y ejercicio diario.'
+};
+const BREEDS={
+perro:[
+['Mestizo o criollo',[],'Suelen ser fuertes. Sus riesgos dependen del tamaño: los grandes, cadera y torsión gástrica; los pequeños, dientes y rodillas.'],
+['Beagle',['peso','oido']],
+['Border collie',['ojo','articular']],
+['Boxer',['corazon','calor','piel'],'Revisa cualquier bulto en la piel: es una raza con tendencia a tumores.'],
+['Bulldog francés',['resp','calor','columna','piel','oido']],
+['Bulldog inglés',['resp','calor','piel','articular']],
+['Chihuahua',['traquea','hipo','dental','articular','corazon']],
+['Cocker spaniel',['oido','ojo','piel']],
+['Dachshund (salchicha)',['columna','peso','dental']],
+['Golden retriever',['articular','piel','oido'],'En adultos mayores revisa bultos o cansancio: tiene tendencia a algunos cánceres.'],
+['Gran danés y razas gigantes',['torsion','corazon','articular']],
+['Husky siberiano',['calor','ojo']],
+['Labrador',['articular','peso','oido']],
+['Pastor alemán',['articular','torsion','columna','piel']],
+['Pitbull o Staffordshire',['piel','articular'],'La rotura de ligamento de la rodilla es común: cojera repentina de una pata trasera.'],
+['Pomerania',['traquea','dental','articular','piel']],
+['Poodle (caniche)',['articular','dental','ojo']],
+['Pug',['resp','calor','ojo','piel']],
+['Rottweiler',['articular','torsion']],
+['Schnauzer miniatura',['pancreas','uri','piel']],
+['Shih tzu',['resp','ojo','dental','oido']],
+['Yorkshire',['traquea','hipo','dental','articular']]
+],
+gato:[
+['Doméstico o mestizo',['uri','renal','peso','dental'],'Los machos tienen más riesgo de que se les tape la uretra.'],
+['Bengalí',['corazon']],
+['Británico de pelo corto',['corazon','renal','peso']],
+['Esfinge (sin pelo)',['corazon','piel'],'Necesita baño periódico y protegerse del frío y del sol.'],
+['Exótico de pelo corto',['resp','ojo','renal']],
+['Maine coon',['corazon','articular']],
+['Persa',['resp','ojo','renal','piel']],
+['Ragdoll',['corazon','uri']],
+['Scottish fold (orejas dobladas)',['articular'],'Sus articulaciones se deforman con la edad: rigidez, dolor o no querer saltar.'],
+['Siamés',['resp','dental'],'Más propenso al asma: tos o respiración con la boca abierta.']
+]};
+
+/* ---------- Síntomas ---------- */
+/* sp: a=ambos, p=perro, g=gato; l: 3 urgente, 2 pronto, 1 vigilar */
+const S=[
+{g:'Respiración y corazón',id:'resp',sp:'a',l:3,t:'Le cuesta respirar, respira muy rápido o con esfuerzo',why:'Puede ser un problema del corazón, de los pulmones, de las vías respiratorias o un golpe de calor.',now:'Mantenlo tranquilo y en un lugar fresco. No lo obligues a moverse y llévalo ya.',vet:'Oxígeno, radiografía y medicamentos para abrir las vías respiratorias o sacar líquido de los pulmones.',k:['resp','corazon','calor']},
+{g:'Respiración y corazón',id:'boca',sp:'g',l:3,t:'Respira con la boca abierta o jadea',why:'En gatos casi nunca es normal: asma, líquido en los pulmones o problema del corazón.',now:'No lo cargues ni lo estreses más. Transpórtalo en su caja a la atención más cercana.',vet:'Oxígeno, radiografía y tratamiento para asma o corazón.',k:['resp','corazon']},
+{g:'Respiración y corazón',id:'encias',sp:'a',l:3,t:'Encías pálidas, blancas, azuladas o grises',why:'Puede faltarle oxígeno o sangre: anemia, sangrado interno o choque.',now:'Abrígalo ligeramente y llévalo de inmediato.',vet:'Estabilización, análisis de sangre y a veces transfusión.',k:['corazon']},
+{g:'Respiración y corazón',id:'tos',sp:'a',l:2,t:'Tos',why:'Puede ser infección (como la “tos de las perreras”), tráquea débil en razas pequeñas, problema del corazón o gusano del corazón.',now:'Usa pechera en lugar de collar y evita el polvo y el humo. Si le cuesta respirar o tiene encías moradas, es urgencia.',vet:'Auscultación, radiografía, prueba de gusano del corazón y, según la causa, antitusivos o antibióticos.',k:['traquea','corazon','resp']},
+{g:'Digestivo',id:'vom1',sp:'a',l:1,t:'Vomitó una o dos veces y sigue activo',why:'Suele ser algo que le cayó mal, comer muy rápido o, en gatos, bolas de pelo.',now:'Ofrécele agua poco a poco. Unas horas después, en perros, dieta blanda (pollo cocido sin piel ni hueso con arroz). En gatos no lo dejes sin comer más de un día.',vet:'Si se repite: revisión, suero y medicamentos contra el vómito indicados por el veterinario.',k:[]},
+{g:'Digestivo',id:'vom3',sp:'a',l:3,t:'Vomita muchas veces, con sangre, o no retiene ni el agua',why:'Puede ser un objeto atorado, pancreatitis, intoxicación, infección o falla de los riñones.',now:'No le des comida. Lleva cualquier empaque o resto de lo que pudo haber comido.',vet:'Suero, medicamentos contra el vómito, radiografía o ultrasonido y, a veces, cirugía.',k:['pancreas','renal']},
+{g:'Digestivo',id:'dia1',sp:'a',l:1,t:'Diarrea sin sangre, sigue comiendo y está activo',why:'Cambio de comida, comer basura, estrés o parásitos.',now:'Agua fresca siempre. En perros, dieta blanda dos o tres días. Si dura más de 2 días, consulta.',vet:'Análisis de heces, desparasitante y probióticos veterinarios.',k:[]},
+{g:'Digestivo',id:'dia2',sp:'a',l:2,t:'Diarrea con sangre o heces negras',why:'Parásitos, infecciones como parvovirus o panleucopenia, colitis o sangrado en el estómago (heces negras).',now:'Vigila que tome agua. Si además vomita o está decaído, es urgencia.',vet:'Pruebas de heces y de virus, suero y tratamiento según la causa.',k:[]},
+{g:'Digestivo',id:'nocome',sp:'a',l:2,t:'No quiere comer',why:'En gatos, pasar más de 1 o 2 días sin comer puede dañar el hígado. En perros puede ser dolor, fiebre, problema dental o digestivo.',now:'Ofrécele su comida favorita tibia. Si es gato y lleva más de 24 horas sin comer, consulta pronto.',vet:'Revisión general, análisis y estimulantes del apetito si hacen falta.',k:['dental','renal']},
+{g:'Digestivo',id:'panza',sp:'p',l:3,t:'Panza hinchada y dura, con arcadas sin poder vomitar',why:'Puede ser torsión gástrica: es mortal en pocas horas. Es más común en razas grandes de pecho profundo.',now:'No le des comida ni agua. Ve a urgencias de inmediato.',vet:'Descompresión del estómago y cirugía urgente.',k:['torsion']},
+{g:'Orina y agua',id:'noorina',sp:'a',l:3,t:'Puja para orinar y no sale nada o solo gotas',why:'En gatos machos suele ser obstrucción urinaria: sin atención puede morir en 1 a 3 días. En ambos puede haber cálculos.',now:'No esperes a ver si se le pasa. Llévalo hoy mismo.',vet:'Sonda para destapar, suero, medicamento para el dolor y dieta especial.',k:['uri']},
+{g:'Orina y agua',id:'sangreor',sp:'a',l:2,t:'Orina con sangre o va muchas veces y orina poco',why:'Infección, cálculos o, en gatos, cistitis por estrés.',now:'Agua fresca a la mano. Si es gato macho y casi no sale orina, es urgencia.',vet:'Análisis de orina, ultrasonido y tratamiento según la causa.',k:['uri']},
+{g:'Orina y agua',id:'sed',sp:'a',l:2,t:'Toma mucha agua y orina mucho',why:'Diabetes, enfermedad de los riñones, problemas hormonales o infección.',now:'No le quites el agua. Consulta en los próximos días.',vet:'Análisis de sangre y orina.',k:['renal']},
+{g:'Orina y agua',id:'pio',sp:'a',l:3,t:'Hembra sin esterilizar, decaída, con flujo vaginal o mucha sed',why:'Puede ser piometra (infección grave del útero), sobre todo semanas después del celo.',now:'Llévala hoy mismo.',vet:'Ultrasonido, antibióticos y generalmente cirugía.',k:[]},
+{g:'Comportamiento y movimiento',id:'conv',sp:'a',l:3,t:'Convulsiones, temblores fuertes o desmayo',why:'Intoxicación, epilepsia, azúcar baja en cachorros de raza pequeña o golpe de calor.',now:'Aleja los objetos, no le metas la mano a la boca y toma el tiempo que dura. Ve ya.',vet:'Medicamento para detener la convulsión, análisis y tratamiento de la causa.',k:['hipo']},
+{g:'Comportamiento y movimiento',id:'decaido',sp:'a',l:3,t:'Muy decaído, no se levanta o se siente frío al tacto',why:'Señal de enfermedad grave: infección, intoxicación, dolor fuerte o choque.',now:'Abrígalo y llévalo de inmediato.',vet:'Estabilización, análisis y suero.',k:[]},
+{g:'Comportamiento y movimiento',id:'patas',sp:'a',l:3,t:'Arrastra o no mueve las patas traseras, o llora de dolor en la espalda',why:'En perros, hernia de disco (razas de lomo largo). En gatos, un coágulo por enfermedad del corazón: patas frías y dolor intenso.',now:'Muévelo lo menos posible, sobre una tabla o cobija firme. Ve ya.',vet:'Control del dolor, radiografía y, según el caso, cirugía.',k:['columna','corazon']},
+{g:'Comportamiento y movimiento',id:'cojea2',sp:'a',l:2,t:'No apoya una pata o se queja al tocarlo',why:'Fractura, luxación, rotura de ligamento o herida.',now:'Reposo total y sin saltos. No le des analgésicos de personas.',vet:'Revisión, radiografía y control del dolor.',k:['articular','columna']},
+{g:'Comportamiento y movimiento',id:'cojea1',sp:'a',l:1,t:'Cojea un poco pero sí apoya la pata',why:'Torcedura leve, golpe o algo clavado en la almohadilla.',now:'Revisa la pata. Reposo 2 o 3 días y paseos cortos con correa. Si no mejora, consulta.',vet:'Revisión y radiografía si persiste.',k:['articular']},
+{g:'Calor e intoxicación',id:'calor',sp:'a',l:3,t:'Jadeo intenso, babeo espeso, encías muy rojas o colapso tras calor o ejercicio',why:'Golpe de calor: daña los órganos en minutos.',now:'Llévalo a la sombra, mójale el cuerpo con agua fresca (no helada) y ponle aire. Ve al veterinario aunque parezca mejorar.',vet:'Enfriamiento controlado, suero y vigilancia de órganos.',k:['calor','resp']},
+{g:'Calor e intoxicación',id:'toxico',sp:'a',l:3,t:'Comió o lamió algo tóxico (medicina, veneno, planta, chocolate, anticongelante)',why:'Algunas sustancias dañan riñones, hígado o sangre aunque al principio se vea bien.',now:'No provoques el vómito sin indicación. Llama a una línea de envenenamientos o al veterinario con el empaque a la mano.',vet:'Según la sustancia: provocar el vómito, carbón activado, antídotos y suero.',k:[]},
+{g:'Piel, ojos, oídos y boca',id:'ojo',sp:'a',l:2,t:'Ojo cerrado, rojo, muy lagañoso o con una nube',why:'Úlcera, infección o presión alta en el ojo. Los ojos se dañan rápido.',now:'Evita que se rasque. No uses gotas de personas.',vet:'Tinción del ojo y gotas veterinarias.',k:['ojo']},
+{g:'Piel, ojos, oídos y boca',id:'herida',sp:'a',l:2,t:'Herida, mordida o sangrado',why:'Las mordidas, sobre todo de gato, se infectan fácil. Si sangra mucho o fue atropellado, es urgencia.',now:'Presiona con una gasa o tela limpia. No uses alcohol directo en la herida.',vet:'Limpieza, sutura y antibióticos si hacen falta.',k:[]},
+{g:'Piel, ojos, oídos y boca',id:'boca',sp:'a',l:2,t:'Mal aliento fuerte, babea o le cuesta masticar',why:'Enfermedad dental, diente roto, algo atorado en la boca o, en gatos, problemas de riñón.',now:'Revisa con cuidado si tiene algo atorado. Ofrece comida suave.',vet:'Revisión de boca y limpieza dental.',k:['dental','renal']},
+{g:'Piel, ojos, oídos y boca',id:'oido',sp:'a',l:1,t:'Sacude la cabeza, mal olor o secreción en los oídos',why:'Infección por hongos o bacterias, ácaros o alergia.',now:'No metas cotonetes. Si le duele mucho o ladea la cabeza, consulta pronto.',vet:'Revisión del oído y gotas veterinarias.',k:['oido']},
+{g:'Piel, ojos, oídos y boca',id:'rasca',sp:'a',l:1,t:'Se rasca mucho, pierde pelo o tiene ronchas',why:'Pulgas, alergias, hongos o sarna.',now:'Busca pulgas. Usa antipulgas de su especie y su peso: nunca de perro en gato.',vet:'Raspado de piel, antipulgas y tratamiento de la alergia.',k:['piel']}
+];
+const LV={3:['Urgente: busca atención hoy mismo','Lo que marcaste puede poner en riesgo su vida. No esperes a ver si mejora.'],2:['Consulta pronto: en 24 a 48 horas','Necesita revisión. Si empeora o aparece algo más, trátalo como urgencia.'],1:['Vigila en casa','Por ahora puedes cuidarlo en casa. Si no mejora en 2 o 3 días, o empeora, consulta.']};
+
+/* ---------- Atención barata ---------- */
+const CHEAP=`
+<details open><summary>Estados Unidos</summary><div>
+<div class="box"><h4>Si comió algo tóxico</h4>
+<p>ASPCA Animal Poison Control: <span class="phone">(888) 426-4435</span></p>
+<p>Pet Poison Helpline: <span class="phone">(855) 764-7661</span></p>
+<p class="note" style="color:#0f2b44">Atienden las 24 horas y cobran una tarifa por consulta, mucho menor que una urgencia.</p></div>
+<p><b>Consulta en línea con veterinario.</b> Servicios como <a href="https://vetster.com" rel="noopener">Vetster</a> te dicen por video si es urgente, por mucho menos que una sala de urgencias.</p>
+<p><b>Clínicas de refugios.</b> Las sociedades protectoras locales (Humane Society, SPCA) suelen tener clínicas de bajo costo para vacunas, esterilización y consultas.</p>
+<p><b>Hospitales de escuelas de veterinaria.</b> Atienden con supervisión de especialistas, a veces a menor costo. En Texas: Texas A&amp;M (College Station).</p>
+<p><b>Pagar a plazos.</b> Muchas clínicas aceptan <a href="https://www.carecredit.com" rel="noopener">CareCredit</a> o <a href="https://scratchpay.com" rel="noopener">Scratchpay</a>. Pregunta antes de que te atiendan.</p>
+<p><b>Ayuda económica.</b> <a href="https://redrover.org/relief/" rel="noopener">RedRover Relief</a> y fondos locales apoyan en urgencias. Pregunta también en el refugio de tu ciudad.</p>
+</div></details>
+<details><summary>México</summary><div>
+<p><b>Hospitales de facultades de veterinaria.</b> Por ejemplo la UNAM (CDMX) y la UANL (General Escobedo, N.L.), además de las universidades de cada estado. Suelen cobrar menos que una clínica privada.</p>
+<p><b>Centros de bienestar o control animal del municipio.</b> Tienen campañas de vacuna antirrábica y esterilización gratis o a bajo costo.</p>
+<p><b>Asociaciones protectoras.</b> Muchas tienen veterinarios aliados con precio especial.</p>
+<p><b>Si comió algo tóxico</b>, llama de inmediato a tu veterinario o al hospital de la facultad más cercana con el empaque a la mano.</p>
+</div></details>
+<details><summary>Cómo pagar menos en cualquier clínica</summary><div>
+<p>• Llama a dos o tres clínicas y pregunta el costo de la consulta antes de ir.</p>
+<p>• Pide un presupuesto por escrito y pregunta si hay un plan de tratamiento más sencillo.</p>
+<p>• Pide que empiecen por la revisión y lo indispensable, y dejen los estudios extra para después si no son urgentes.</p>
+<p>• Pregunta si puedes comprar los medicamentos recetados en otra farmacia veterinaria.</p>
+<p>• Las vacunas y la desparasitación al día evitan las enfermedades más caras.</p>
+</div></details>`;
+
+/* ---------- Tóxicos ---------- */
+const TOX=[
+['Medicinas de personas',[
+'Paracetamol (Tylenol): mortal para gatos aun en dosis pequeñas; también daña el hígado de los perros.',
+'Ibuprofeno, naproxeno, diclofenaco: úlceras y daño a los riñones en perros y gatos.',
+'Aspirina: muy peligrosa en gatos.',
+'Antidepresivos, medicinas para la presión, para el TDAH y pastillas para dormir.']],
+['Comida',[
+'Chocolate y café.',
+'Uvas y pasas: falla de los riñones en perros.',
+'Cebolla, ajo y cebollín, crudos o cocidos.',
+'Xilitol (chicles y dulces sin azúcar): baja el azúcar y daña el hígado en perros.',
+'Alcohol, masa cruda con levadura y huesos cocidos (se astillan).']],
+['Plantas',[
+'Lirios: mortales para gatos, incluso el polen o el agua del florero.',
+'Nochebuena, azalea, adelfa (laurel rosa), sago palm (cícada) y difenbaquia.']],
+['Productos de la casa',[
+'Anticongelante: sabe dulce y es mortal en pequeñas cantidades.',
+'Raticidas y caracolicidas.',
+'Antipulgas para perros con permetrina usados en gatos: les provocan convulsiones.',
+'Aceites esenciales (árbol de té, eucalipto, menta, cítricos), sobre todo en gatos.',
+'Cloro y limpiadores concentrados.']]
+];
+
+/* ---------- Render ---------- */
+function opts(sel,sp){sel.innerHTML=BREEDS[sp].map((b,i)=>`<option value="${i}">${esc(b[0])}</option>`).join('')}
+function groups(){
+  const sp=$('sp').value, keep=new Set([...document.querySelectorAll('#groups input:checked')].map(c=>c.value));
+  const list=S.filter(s=>s.sp==='a'||s.sp===sp[0]);
+  const gs=[...new Set(list.map(s=>s.g))];
+  $('groups').innerHTML=gs.map(g=>`<details><summary>${esc(g)}</summary><div>${list.filter(s=>s.g===g).map(s=>`<label class="chk"><input type="checkbox" id="c_${s.id}" value="${s.id}"${keep.has(s.id)?' checked':''}><span>${esc(s.t)}</span></label>`).join('')}</div></details>`).join('');
+}
+function breedCard(sp,i){
+  const b=BREEDS[sp][i];
+  return `<div class="box"><h4>${esc(b[0])}</h4>${b[2]?`<p>${esc(b[2])}</p>`:''}${b[1].length?b[1].map(k=>`<p>• ${esc(RISK[k])}</p>`).join(''):''}</div>
+  <p class="note">Esto describe tendencias de la raza: no significa que tu mascota vaya a tener estos problemas. Un chequeo al año ayuda a detectarlos a tiempo.</p>`;
+}
+function evaluate(){
+  const sp=$('sp').value, age=$('age').value, b=BREEDS[sp][+$('br').value];
+  const sel=[...document.querySelectorAll('#groups input:checked')].map(c=>S.find(s=>s.id===c.value));
+  if(!sel.length){$('resbox').innerHTML='<div class="item"><h4>No marcaste ningún síntoma</h4><p>Regresa y abre los grupos para elegir lo que notas.</p></div>';show('resultado');return}
+  const lvl=s=>{let l=s.l;if(age==='cachorro'&&['vom1','dia1'].includes(s.id))l=2;if(age==='cachorro'&&['dia2','nocome'].includes(s.id))l=3;if(sp==='gato'&&s.id==='nocome'&&age==='mayor')l=3;return l};
+  sel.sort((a,c)=>lvl(c)-lvl(a));
+  let top=Math.max(...sel.map(lvl));
+  const many=sel.filter(s=>lvl(s)===2).length>=3;
+  if(many&&top<3)top=3;
+  const bt=new Set(b[1]);
+  let h=`<div class="res lv${top}"><h3>${LV[top][0]}</h3><p>${LV[top][1]}</p>${many&&top===3&&!sel.some(s=>lvl(s)===3)?'<p>Varias señales juntas aumentan el riesgo.</p>':''}</div>`;
+  if(age==='cachorro'&&sel.some(s=>['vom1','vom3','dia1','dia2','nocome','decaido'].includes(s.id)))
+    h+=`<div class="box"><h4>Por ser ${sp==='perro'?'cachorro':'gatito'}</h4><p>Se deshidratan muy rápido. Si no tiene todas sus vacunas, el vómito o la diarrea pueden ser ${sp==='perro'?'parvovirus':'panleucopenia'}, que es grave y contagioso.</p></div>`;
+  if(age==='mayor')h+=`<div class="box"><h4>Por ser mayor</h4><p>En mascotas mayores, los cambios de apetito, de sed o de peso merecen revisión aunque parezcan leves.</p></div>`;
+  const hit=[...new Set(sel.flatMap(s=>s.k).filter(k=>bt.has(k)))];
+  if(hit.length)h+=`<div class="box"><h4>Ojo: tu raza (${esc(b[0])}) tiene más riesgo de esto</h4>${hit.map(k=>`<p>• ${esc(RISK[k])}</p>`).join('')}</div>`;
+  h+=sel.map(s=>{const l=lvl(s);return `<div class="item l${l}"><span class="tag" style="background:var(--${l===3?'red':l===2?'amber':'green'})">${l===3?'Urgente':l===2?'Pronto':'Vigilar'}</span><h4>${esc(s.t)}</h4><p><b>Qué puede ser:</b> ${esc(s.why)}</p><p><b>Qué hacer ahora:</b> ${esc(s.now)}</p><p class="note"><b>Lo que suele hacer el veterinario:</b> ${esc(s.vet)}</p></div>`}).join('');
+  h+=`<p class="note">Orientación general, no es un diagnóstico. El uso de esta información es responsabilidad de quien la usa.</p>`;
+  $('resbox').innerHTML=h;show('resultado');
+}
+$('cheap').innerHTML=CHEAP;
+$('toxic').innerHTML=TOX.map((t,i)=>`<details${i?'':' open'}><summary>${esc(t[0])}</summary><div>${t[1].map(x=>`<p class="chk" style="display:block">${esc(x)}</p>`).join('')}</div></details>`).join('');
+
+/* ---------- Expediente de mascotas ---------- */
+let DL=null;
+const PK='sosvet_pets';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const addM=(d,n)=>{const x=new Date(d);x.setMonth(x.getMonth()+n);return x};
+const fmt=d=>d?d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}):'';
+const months=(a,b)=>(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())-(b.getDate()<a.getDate()?1:0);
+let pets=[];try{pets=JSON.parse(localStorage.getItem(PK))||[]}catch(e){pets=[]}
+function savePets(){try{localStorage.setItem(PK,JSON.stringify(pets));$('petwarn').textContent='';return true}catch(e){$('petwarn').textContent='Este navegador no permite guardar datos. Descarga la app o usa otro navegador.';return false}}
+const findPet=id=>pets.find(p=>p.id===id);
+const RT={
+perro:[['vac_multi','Vacuna múltiple (moquillo, parvovirus, hepatitis, parainfluenza)'],['vac_rabia','Vacuna antirrábica'],['vac_lepto','Vacuna de leptospirosis'],['vac_bord','Vacuna de tos de las perreras (Bordetella)'],['desp_int','Desparasitante interno'],['desp_ext','Antipulgas y garrapatas'],['corazon','Prevención del gusano del corazón'],['chequeo','Consulta o chequeo general'],['dental','Limpieza dental'],['otro','Otro']],
+gato:[['vac_multi','Vacuna triple felina (rinotraqueítis, calicivirus, panleucopenia)'],['vac_rabia','Vacuna antirrábica'],['vac_felv','Vacuna de leucemia felina'],['desp_int','Desparasitante interno'],['desp_ext','Antipulgas'],['corazon','Prevención del gusano del corazón'],['chequeo','Consulta o chequeo general'],['dental','Limpieza dental'],['otro','Otro']]};
+const rtName=(sp,k)=>(RT[sp].find(r=>r[0]===k)||[k,'Registro'])[1];
+const breedOf=p=>BREEDS[p.sp].find(b=>b[0]===p.br)||BREEDS[p.sp][0];
+function ageInfo(p){
+  const bd=pd(p.bd);if(!bd)return{m:null,txt:'Edad sin registrar'};
+  const m=Math.max(0,months(bd,today()));
+  const txt=m<1?'Menos de 1 mes':m<12?m+(m===1?' mes':' meses'):Math.floor(m/12)+(Math.floor(m/12)===1?' año':' años')+(m%12?' y '+(m%12)+' m':'');
+  return{m,txt};
+}
+const giant=p=>/gigante|Gran danés/.test(p.br);
+const seniorAt=p=>p.sp==='perro'&&giant(p)?60:84;
+const last=(p,k)=>(p.recs||[]).filter(r=>r.k===k).sort((a,b)=>a.d<b.d?1:-1)[0];
+function nextDue(p,k,a){
+  const r=last(p,k),m=a.m;
+  if(!r)return null;
+  const d=pd(r.d);
+  const ageAt=p.bd?months(pd(p.bd),d):99;
+  switch(k){
+    case 'vac_multi':return ageAt<4?addD(d,28):addM(d,12);
+    case 'vac_rabia':case 'vac_lepto':case 'vac_bord':case 'vac_felv':return addM(d,12);
+    case 'desp_int':return m!==null&&m<3?addD(d,14):m!==null&&m<6?addM(d,1):addM(d,3);
+    case 'desp_ext':case 'corazon':return addM(d,1);
+    case 'chequeo':return m!==null&&m>=seniorAt(p)?addM(d,6):addM(d,12);
+    case 'dental':return addM(d,12);
+    default:return null;
+  }
+}
+function status(due){
+  if(!due)return['Sin registro','c-gry'];
+  const t=today();
+  if(due<t)return['Vencida','c-red'];
+  if(due<=addD(t,14))return['Próxima','c-amb'];
+  return['Al día','c-grn'];
+}
+function renderPets(){
+  if(!pets.length){$('petlist').innerHTML='<div class="empty"><b>Aún no tienes mascotas registradas.</b><p class="note">Agrega la primera para ver su calendario de vacunas y cuidados.</p></div>';return}
+  $('petlist').innerHTML=pets.map(p=>{
+    const a=ageInfo(p);
+    const keys=['vac_multi','vac_rabia','desp_int','desp_ext'];
+    const alerts=keys.map(k=>status(nextDue(p,k,a))[0]).filter(s=>s==='Vencida'||s==='Sin registro').length;
+    return `<details class="pet"><summary><span>${esc(p.name)} <small>· ${p.sp==='perro'?'Perro':'Gato'} · ${esc(a.txt)}</small></span>${alerts?`<span class="chip c-red">${alerts} pendiente${alerts>1?'s':''}</span>`:'<span class="chip c-grn">Al día</span>'}</summary><div>
+      <p class="note">${esc(p.br)}${p.w?' · '+esc(p.w)+' kg':''} · ${p.sex==='hembra'?'Hembra':'Macho'}${p.ster==='si'?' esterilizad'+(p.sex==='hembra'?'a':'o'):''}</p>
+      ${p.notes?`<p class="note">Notas: ${esc(p.notes)}</p>`:''}
+      <div class="btns">
+        <button class="pri" data-pa="recos" data-id="${esc(p.id)}">Calendario y recomendaciones</button>
+        <button data-pa="reg" data-id="${esc(p.id)}">Registrar vacuna o tratamiento</button>
+        <button data-pa="edit" data-id="${esc(p.id)}">Editar datos</button>
+        <button class="del" data-pa="del" data-id="${esc(p.id)}">Eliminar</button>
+      </div></div></details>`}).join('');
+}
+let editing=null,regPet=null;
+function openForm(p){
+  editing=p?p.id:null;
+  $('pftitle').textContent=p?'Editar a '+p.name:'Nueva mascota';
+  $('pn').value=p?p.name:'';
+  $('psp').value=p?p.sp:'perro';
+  opts($('pbr'),$('psp').value);
+  if(p){const i=BREEDS[p.sp].findIndex(b=>b[0]===p.br);$('pbr').value=i<0?0:i}
+  $('pbd').value=p?p.bd||'':'';
+  $('pbd').max=ymd(today());
+  $('psex').value=p?p.sex:'macho';
+  $('pster').value=p?p.ster:'no';
+  $('pw').value=p?p.w||'':'';
+  $('pnotes').value=p?p.notes||'':'';
+  $('pfmsg').textContent='';
+  show('petform');
+}
+function openReg(p){
+  regPet=p.id;
+  $('rgtitle').textContent='Registrar para '+p.name;
+  $('rtype').innerHTML=RT[p.sp].map(r=>`<option value="${r[0]}">${esc(r[1])}</option>`).join('');
+  $('rdate').value=ymd(today());$('rdate').max=ymd(today());
+  $('rnote').value='';
+  renderHist(p);show('registro');
+}
+function renderHist(p){
+  const rs=(p.recs||[]).slice().sort((a,b)=>a.d<b.d?1:-1);
+  $('rhist').innerHTML=rs.length?rs.map(r=>`<div class="hist"><span><b>${esc(rtName(p.sp,r.k))}</b><br><span class="note">${esc(fmt(pd(r.d)))}${r.n?' · '+esc(r.n):''}</span></span><button class="sm" data-rdel="${esc(r.id)}">Borrar</button></div>`).join(''):'<p class="note">Sin registros todavía.</p>';
+}
+function dueRow(p,a,k,label,pending){
+  const due=nextDue(p,k,a),st=status(due),r=last(p,k);
+  const info=r?`Última: ${fmt(pd(r.d))} · Siguiente: ${fmt(due)||'según tu veterinario'}`:pending;
+  return `<div class="due"><span><b>${esc(label)}</b><span class="note">${esc(info)}</span></span><span class="chip ${st[1]}">${st[0]}</span></div>`;
+}
+function renderRecos(p){
+  const a=ageInfo(p),m=a.m,b=breedOf(p),dog=p.sp==='perro';
+  const stage=m===null?'adulto':m<4?'bebe':m<12?'joven':m>=seniorAt(p)?'mayor':'adulto';
+  const multi=dog?'Vacuna múltiple':'Triple felina';
+  const startMsg=m!==null&&m<2?'Se inicia entre las 6 y 8 semanas de edad.':'Sin registro: pregunta a tu veterinario para iniciar o actualizar.';
+  let h=`<h2>${esc(p.name)}</h2><p class="lead">${dog?'Perro':'Gato'} · ${esc(p.br)} · ${esc(a.txt)}</p>`;
+  if(m===null)h+=`<div class="box"><p>Agrega su fecha de nacimiento (aunque sea aproximada) para calcular mejor sus fechas.</p></div>`;
+  h+=`<h3>Calendario</h3>`;
+  h+=dueRow(p,a,'vac_multi',multi,startMsg);
+  h+=dueRow(p,a,'vac_rabia','Antirrábica',m!==null&&m<3?'Se aplica a partir de los 3 a 4 meses.':'Sin registro: es obligatoria en muchos lugares.');
+  h+=dueRow(p,a,'desp_int','Desparasitante interno',m!==null&&m<3?'En cachorros, cada 2 semanas hasta los 3 meses.':'Sin registro: lo usual en adultos es cada 3 meses.');
+  h+=dueRow(p,a,'desp_ext',dog?'Antipulgas y garrapatas':'Antipulgas','Sin registro: normalmente cada mes, según el producto.');
+  if(dog)h+=dueRow(p,a,'corazon','Prevención del gusano del corazón','Sin registro: mensual en zonas con mosquitos.');
+  h+=dueRow(p,a,'chequeo','Chequeo general',stage==='mayor'?'Sin registro: en mayores, cada 6 meses.':'Sin registro: una vez al año.');
+  if((p.recs||[]).some(r=>['vac_lepto','vac_bord','vac_felv'].includes(r.k)))
+    ['vac_lepto','vac_bord','vac_felv'].forEach(k=>{if(last(p,k))h+=dueRow(p,a,k,rtName(p.sp,k).replace(/^Vacuna de /,'Vacuna: '),'')});
+
+  const vac=dog?`
+<p><b>Básicas para todos:</b> vacuna múltiple (moquillo, parvovirus, hepatitis y parainfluenza) y antirrábica.</p>
+<p><b>De cachorro:</b> la múltiple se aplica desde las 6 a 8 semanas y se repite cada 3 o 4 semanas hasta las 16 semanas o más. La antirrábica, a partir de los 3 a 4 meses.</p>
+<p><b>Refuerzos:</b> al año de la serie de cachorro y después cada 1 a 3 años, según el producto y tu veterinario. La antirrábica, según la ley de tu localidad.</p>
+<p><b>Según su estilo de vida:</b> leptospirosis (campo, charcos o agua estancada), tos de las perreras (estéticas, guarderías, parques) e influenza canina.</p>`:`
+<p><b>Básicas para todos:</b> triple felina (rinotraqueítis, calicivirus y panleucopenia) y antirrábica.</p>
+<p><b>De gatito:</b> la triple se aplica desde las 6 a 8 semanas y se repite cada 3 o 4 semanas hasta las 16 semanas o más. La antirrábica, a partir de los 3 a 4 meses.</p>
+<p><b>Refuerzos:</b> al año y después cada 1 a 3 años, según el producto y tu veterinario.</p>
+<p><b>Leucemia felina:</b> recomendada en gatitos y en gatos que salen a la calle o conviven con otros gatos.</p>`;
+  const par=`
+<p><b>Parásitos internos:</b> ${stage==='bebe'?'cada 2 semanas hasta los 3 meses y luego cada mes hasta los 6 meses.':stage==='joven'?'cada mes hasta los 6 meses y después cada 3 meses.':'cada 3 meses, o según tu veterinario.'}</p>
+<p><b>Pulgas${dog?' y garrapatas':''}:</b> todo el año en clima cálido. Usa solo productos para ${dog?'perro':'gato'} y para su peso.${dog?'':' Los antipulgas de perro con permetrina son venenosos para gatos.'}</p>
+${dog?'<p><b>Gusano del corazón:</b> lo transmiten los mosquitos. En zonas cálidas (como Texas y el norte de México) se recomienda prevención mensual y una prueba al año.</p>':'<p><b>Gusano del corazón:</b> en gatos también existe en zonas con mosquitos; pregunta a tu veterinario si conviene prevenirlo.</p>'}`;
+  const bt=new Set(b[1]);
+  const sup=[];
+  if(bt.has('articular')||stage==='mayor')sup.push('<b>Condroprotectores</b> (glucosamina y condroitina) para articulaciones, por su raza o su edad.');
+  if(bt.has('piel')||stage==='mayor')sup.push('<b>Omega 3</b> (aceite de pescado para mascotas) para piel, pelo y articulaciones.');
+  sup.push('<b>Probióticos veterinarios</b> después de una diarrea o un tratamiento con antibióticos.');
+  const vit=`
+<p>Si come un alimento comercial completo y balanceado para su etapa (${stage==='bebe'||stage==='joven'?dog?'cachorro':'gatito':stage==='mayor'?'senior':'adulto'}), normalmente <b>no necesita vitaminas extra</b>. Darle de más también puede hacer daño.</p>
+<p>Suplementos que el veterinario suele considerar para ${esc(p.name)}:</p>
+${sup.map(s=>`<p>• ${s}</p>`).join('')}
+<p><b>Nunca le des vitaminas de personas:</b> algunas, como la vitamina D o el hierro, intoxican a perros y gatos. Pide la marca y la dosis al veterinario.</p>
+${dog?'':'<p>Los gatos necesitan <b>comida de gato</b>: la de perro no tiene la taurina que necesitan para el corazón y la vista.</p>'}
+${bt.has('peso')?'<p>Su raza tiende a engordar: mide las porciones y evita las sobras de la mesa.</p>':''}`;
+  const CARE={
+bebe:['Socialízalo con personas, sonidos y otros animales vacunados.','No lo saques a la calle ni al parque hasta completar sus vacunas.','Comida para '+(dog?'cachorro':'gatito')+' 3 o 4 veces al día.'],
+joven:['Termina vacunas y desparasitaciones.','Habla con tu veterinario sobre la esterilización.','Enséñale a dejarse revisar boca, orejas y patas.'],
+adulto:['Chequeo una vez al año.','Cepillado de dientes varias veces por semana.','Ejercicio diario y peso saludable.'],
+mayor:['Chequeo cada 6 meses con análisis de sangre y orina.','Fíjate en cambios de apetito, sed, peso o movilidad.','Cama cómoda y rampas si le cuesta subir.']};
+  const care=CARE[stage].map(x=>`<p>• ${esc(x)}</p>`).join('')+
+    (p.ster==='no'?`<p>• <b>Esterilización:</b> previene ${p.sex==='hembra'?'la piometra, los tumores de mama y las camadas no deseadas':'problemas de próstata, escapes y peleas'}. Consúltalo con tu veterinario.</p>`:'');
+  const risk=b[1].length?b[1].map(k=>`<p>• ${esc(RISK[k])}</p>`).join(''):'';
+  h+=`<details open><summary>Vacunas</summary><div>${vac}</div></details>
+<details><summary>Desparasitación y parásitos</summary><div>${par}</div></details>
+<details><summary>Vitaminas, suplementos y alimentación</summary><div>${vit}</div></details>
+<details><summary>Cuidados para su edad</summary><div>${care}</div></details>
+${risk||b[2]?`<details><summary>Riesgos de su raza</summary><div>${b[2]?`<p>${esc(b[2])}</p>`:''}${risk}</div></details>`:''}
+${p.notes?`<div class="box"><h4>Notas de ${esc(p.name)}</h4><p>${esc(p.notes)}</p><p>Menciónalas siempre en la consulta.</p></div>`:''}
+<div class="btns" style="margin-top:12px"><button class="pri" data-pa="reg" data-id="${esc(p.id)}">Registrar vacuna o tratamiento</button><button data-open="sintomas">Revisar síntomas</button></div>
+<p class="note">Recomendaciones generales. Las fechas y productos exactos los define tu veterinario. El uso de esta información es responsabilidad de quien la usa.</p>`;
+  $('recobox').innerHTML=h;show('recos');
+}
+function backTo(id){stack.pop();show(id)}
+$('addpet').addEventListener('click',()=>openForm(null));
+$('psp').addEventListener('change',()=>opts($('pbr'),$('psp').value));
+$('savepet').addEventListener('click',()=>{
+  const name=$('pn').value.trim();
+  if(!name){$('pfmsg').textContent='Escribe el nombre de tu mascota.';$('pn').focus();return}
+  const sp=$('psp').value;
+  const data={name,sp,br:BREEDS[sp][+$('pbr').value][0],bd:$('pbd').value,sex:$('psex').value,ster:$('pster').value,w:$('pw').value.trim(),notes:$('pnotes').value.trim()};
+  if(editing){const p=findPet(editing);if(p){if(p.sp!==sp)p.recs=(p.recs||[]).filter(r=>RT[sp].some(x=>x[0]===r.k));Object.assign(p,data)}}
+  else pets.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),recs:[]},data));
+  savePets();renderPets();backTo('expediente');
+});
+$('saverec').addEventListener('click',()=>{
+  const p=findPet(regPet);if(!p)return;
+  if(!$('rdate').value){$('rdate').focus();return}
+  (p.recs=p.recs||[]).push({id:Date.now().toString(36),k:$('rtype').value,d:$('rdate').value,n:$('rnote').value.trim()});
+  savePets();renderPets();$('rnote').value='';renderHist(p);
+});
+$('rhist').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rdel]');if(!b)return;
+  if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='¿Borrar?';return}
+  const p=findPet(regPet);if(!p)return;
+  p.recs=p.recs.filter(r=>r.id!==b.dataset.rdel);savePets();renderPets();renderHist(p);
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pa]');if(!b)return;
+  const p=findPet(b.dataset.id);if(!p)return;
+  const a=b.dataset.pa;
+  if(a==='recos')renderRecos(p);
+  else if(a==='reg')openReg(p);
+  else if(a==='edit')openForm(p);
+  else if(a==='del'){
+    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='¿Seguro? Toca otra vez';return}
+    pets=pets.filter(x=>x.id!==p.id);savePets();renderPets();
+  }
+});
+const backup=()=>JSON.stringify({app:'sosvet',v:1,pets},null,1);
+$('bkcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(backup());$('bkmsg').textContent='Respaldo copiado. Pégalo en una nota o mándatelo por mensaje.'}catch(e){$('bkmsg').textContent='No se pudo copiar en este navegador.'}});
+$('bkdl').addEventListener('click',async()=>{
+  const fn='Respaldo mascotas '+ymd(today())+'.json';
+  if(DL){try{await DL.save({filename:fn,data:backup()});$('bkmsg').textContent='Respaldo descargado.'}catch(e){$('bkmsg').textContent='No se descargó.'}return}
+  try{const u=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('bkmsg').textContent='Respaldo descargado.'}catch(e){$('bkmsg').textContent='No se descargó.'}
+});
+$('bkfile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{
+    const j=JSON.parse(rd.result),list=Array.isArray(j)?j:j.pets;
+    if(!Array.isArray(list))throw 0;
+    let n=0;
+    list.forEach(p=>{if(p&&p.name&&(p.sp==='perro'||p.sp==='gato')&&!pets.some(x=>x.id===p.id)){pets.push({id:String(p.id||Date.now().toString(36)+n),name:String(p.name),sp:p.sp,br:String(p.br||BREEDS[p.sp][0][0]),bd:String(p.bd||''),sex:p.sex==='hembra'?'hembra':'macho',ster:p.ster==='si'?'si':'no',w:String(p.w||''),notes:String(p.notes||''),recs:Array.isArray(p.recs)?p.recs.filter(r=>r&&r.k&&r.d).map(r=>({id:String(r.id||Math.random()),k:String(r.k),d:String(r.d),n:String(r.n||'')})):[]});n++}});
+    savePets();renderPets();$('bkmsg').textContent=n?`Se agregaron ${n} mascota${n>1?'s':''}.`:'No había mascotas nuevas en el respaldo.';
+  }catch(err){$('bkmsg').textContent='Ese archivo no es un respaldo válido.'}
+  e.target.value=''};
+  rd.readAsText(f);
+});
+renderPets();
+
+/* ---------- Navegación ---------- */
+let stack=[];
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=true);
+  $('home').hidden=id!=='home';
+  if(id!=='home'){$(id).hidden=false;}
+  if(stack[stack.length-1]!==id)stack.push(id);
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){show(o.dataset.open);return}
+  const b=e.target.closest('[data-back]');
+  if(b){stack.pop();const to=b.dataset.back||stack.pop()||'home';show(to)}
+});
+$('eval').addEventListener('click',evaluate);
+$('sp').addEventListener('change',()=>{opts($('br'),$('sp').value);groups()});
+$('rsp').addEventListener('change',()=>{opts($('rbr'),$('rsp').value);$('rcard').innerHTML=breedCard($('rsp').value,0)});
+$('rbr').addEventListener('change',()=>{$('rcard').innerHTML=breedCard($('rsp').value,+$('rbr').value)});
+
+/* ---------- Aviso al entrar ---------- */
+let ok=false;try{ok=localStorage.getItem('sosvet_ok')==='1'}catch(e){}
+if(!ok)$('modal').hidden=false;
+const closeM=()=>{$('modal').hidden=true};
+$('accept').addEventListener('click',()=>{try{localStorage.setItem('sosvet_ok','1')}catch(e){}closeM()});
+$('closeModal').addEventListener('click',closeM);
+
+/* ---------- Estado y arranque ---------- */
+function start(d){
+  d=d||{};
+  if(d.sp)$('sp').value=d.sp;
+  opts($('br'),$('sp').value);
+  if(d.br!=null)$('br').value=d.br;
+  if(d.age)$('age').value=d.age;
+  groups();
+  (d.c||[]).forEach(id=>{const c=$('c_'+id);if(c)c.checked=true});
+  opts($('rbr'),'perro');$('rcard').innerHTML=breedCard('perro',0);
+}
+const hot=window.claude&&window.claude.hot;
+if(hot){hot.snapshot(()=>({sp:$('sp').value,br:$('br').value,age:$('age').value,c:[...document.querySelectorAll('#groups input:checked')].map(c=>c.value)}));hot.ready?hot.ready(start):start(hot.data)}else start({});
+
+/* ---------- Instalación en el teléfono ---------- */
+const inClaude=!!(window.claude&&window.claude.use);
+if(!inClaude){
+  $('bkdl').hidden=false;
+  const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(!standalone)$('inst').hidden=false;
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  let deferred=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+  addEventListener('appinstalled',()=>{$('inst').hidden=true});
+  $('inst').addEventListener('click',async()=>{
+    if(deferred){try{deferred.prompt();await deferred.userChoice}catch(e){}deferred=null}
+    else show('instalar');
+  });
+}
+
+/* ---------- Descarga ---------- */
+if(window.claude&&window.claude.use){
+  window.claude.use('downloads').then(dl=>{
+    if(!dl)return;
+    DL=dl;$('bkdl').hidden=false;
+    $('dl').hidden=false;
+    $('dl').addEventListener('click',async()=>{
+      try{await dl.save({filename:'SOS Vet.html',data:SRC});$('dlmsg').textContent='Listo.'}
+      catch(e){$('dlmsg').textContent='No se descargó.'}
+    });
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
