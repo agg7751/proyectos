@@ -1184,8 +1184,6 @@ const CONT={
     {q:"Which word says map?",v:["palabra","map","🗺️"],op:["map","mop","nap"],ok:"map",expl:"Map has the sounds m, a, p."}],
    tarea:{t:"Sound hunt. Walk around the house and find five things that start with mmm, like milk, mirror, mop, mug or mom. Draw them in a notebook and write the letter m next to each one.",mat:["Notebook","Crayons or pencil"]},
    ayuda:["Say the sound, not the letter name: mmm, not em.","Read the sentence Sam has a map together and point to each word.","Play I spy something that starts with mmm.","Praise the effort: “You blended those sounds so well!”"],
-   ayudaEs:["Diga el sonido, no el nombre de la letra: «mmm», no «eme».","Lean juntos la oración «Sam has a map» señalando cada palabra.","Jueguen «Veo, veo algo que empieza con mmm».","Celebre el esfuerzo: «¡Qué bien juntaste los sonidos!»."],
-   tareaEs:"Búsqueda de sonidos: recorran la casa y encuentren cinco cosas que empiecen con «mmm» en inglés (milk, mirror, mop, mug, mom). Que las dibuje en su cuaderno y escriba la letra m junto a cada una.",
    reto:{q:"Read the sentence: Sam and Max sat on a mat. Who sat on the mat?",v:["frase","Sam and Max sat on a mat."],r:"Sam and Max",expl:"The sentence tells us that Sam and Max sat on the mat."}}}
 };
 </script>
@@ -1274,5 +1272,8 @@ escenas=function(id){return escenasB6b(id).filter(x=>!/en el aire|in the air/i.t
 /* frases para la voz */
 const textosB6=window.__textos;
 window.__textos=function(){const R=textosB6();const keep=D.lang;for(const lg of ["es","en"]){D.lang=lg;for(const id in CONT){const c=CONT[id][lg];if(!c)continue;["que","pasos","ejemplo","error","tarea","ayuda","reto"].forEach(k=>txtSeccion(c,k).forEach(s=>R.frases[lg].push(s)));c.ahora.forEach(q=>{R.frases[lg].push(q.q,`${TX[lg].resp}. ${q.okTxt||q.ok}. ${q.expl}`)});R.frases[lg].push(`${TX[lg].resp}. ${c.reto.r}. ${c.reto.expl}`);escenas(id).forEach(x=>R.frases[lg].push(x.s))}}D.lang=keep;return R};
+/* en el menú, solo los temas del grado del niño */
+const leccionesB6=lecciones;
+lecciones=function(){const r=leccionesB6();const g=(nino()||{}).g||1;return {mat:r.mat.filter(l=>l.g===g),lee:r.lee.filter(l=>l.g===g)}};
 </script>
 </body></html>
