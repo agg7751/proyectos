@@ -1,0 +1,477 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maestro en Casa · 1.° y 2.°</title><meta name="theme-color" content="#2563EB">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Maestro 1°2°">
+<style>
+:root{--az:#2563EB;--az2:#1E40AF;--am:#F59E0B;--ve:#16A34A;--ro:#E11D48;--tx:#1F2937;--mu:#6B7280;--bg:#EEF4FF}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;background:linear-gradient(180deg,#DBEAFE,#FEF3C7) fixed;color:var(--tx);font-size:18px;min-height:100vh;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--az);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px max(14px,env(safe-area-inset-left));box-shadow:0 2px 10px #0003}
+header b{font-size:20px}header button{border:0;border-radius:999px;background:#fff2;color:#fff;padding:8px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px 12px 90px}
+.card{background:#fff;border-radius:22px;padding:18px;margin:0 0 14px;box-shadow:0 4px 18px #1E40AF1a}
+h1,h2,h3{margin:.2em 0;line-height:1.15}h1{font-size:30px;color:var(--az2)}h2{font-size:23px}h3{font-size:19px}
+.muted{color:var(--mu)}.small{font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.center{justify-content:center}
+button{font:inherit;cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:default}
+.bG{border:0;border-radius:16px;background:var(--ve);color:#fff;font-weight:800;padding:14px 22px;font-size:19px;box-shadow:0 4px 0 #0f7a36}.bG:active{transform:translateY(3px);box-shadow:0 1px 0 #0f7a36}.bG.big{width:100%;margin-top:16px;font-size:22px}
+.b2{border:2px solid #CBD5E1;border-radius:14px;background:#fff;padding:10px 16px;font-weight:700;font-size:17px}
+.hero{text-align:center}.hero input{width:100%;font:inherit;font-size:24px;padding:14px;border-radius:16px;border:3px solid #BFDBFE;text-align:center;margin:8px 0}
+.gr{flex:1;border:3px solid #BFDBFE;border-radius:16px;background:#fff;padding:14px;font-size:20px;font-weight:800}.gr[aria-pressed="true"]{border-color:var(--az);background:#DBEAFE}
+.ninos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}.nino{border:3px solid #FDE68A;background:#FFFBEB;border-radius:18px;padding:10px 16px;font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}.nino small{color:var(--mu);font-size:14px}
+.av{position:relative;width:96px;height:96px;flex:0 0 auto;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 4px 14px #0003;margin:0 auto}
+.av img{width:100%;height:100%;object-fit:cover;display:block}.av .boca{position:absolute;left:41%;top:74%;width:18%;height:5%;background:#7a2e2e;border-radius:0 0 50% 50%;opacity:0}
+.av.hab{animation:bob .5s ease-in-out infinite}.av.hab .boca{opacity:.85;animation:habla .22s ease-in-out infinite alternate}
+@keyframes habla{from{height:3%}to{height:9%}}@keyframes bob{50%{transform:translateY(-3px) rotate(-1deg)}}
+.hola{display:flex;gap:14px;align-items:center}.hola .av{margin:0;width:78px;height:78px}
+.acc{padding:0;overflow:hidden}.acch{width:100%;border:0;background:#fff;padding:18px;display:flex;justify-content:space-between;font-size:22px;font-weight:800}.acc.ab .acch{background:#EFF6FF}
+.lecs{display:grid;gap:10px;padding:12px}.lec{display:flex;align-items:center;gap:12px;border:2px solid #E5E7EB;border-radius:16px;background:#fff;padding:12px;text-align:left}
+.lec .ico{font-size:30px;width:44px;text-align:center}.lec .let{font-size:28px;color:var(--ro)}.lec .t{flex:1;font-weight:700}.lec small{display:block;color:var(--mu);font-weight:400;font-size:13px}.lec .st{font-size:16px}
+.barra{display:flex;align-items:center;gap:10px;margin:0 0 12px}.barra b{font-size:18px}.back{border:0;background:var(--az2);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;white-space:nowrap}
+.lecc{text-align:center}.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.paso{border:0;border-radius:18px;padding:16px 6px;background:#EFF6FF;font-weight:800;font-size:16px;display:grid;gap:6px}.paso span{font-size:36px}.paso small{color:var(--mu)}
+.paso:nth-child(2){background:#FEF3C7}.paso:nth-child(3){background:#DCFCE7}
+.guia{text-align:left;background:#F8FAFC;border-radius:14px;padding:10px 14px}.guia summary{font-weight:800;cursor:pointer}
+.vbig{font-size:64px;text-align:center;line-height:1.2}.vnum{font-size:54px;font-weight:900;text-align:center;color:var(--az2)}.vnum.big{font-size:84px}
+.vid .esc{display:flex;gap:12px;align-items:center}.vid .av{width:86px;height:86px;margin:0}.pant{flex:1;min-height:230px;background:#F0F9FF;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+.subt{font-size:20px;font-weight:700;text-align:center;margin:14px 6px;min-height:56px}.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.prog{height:10px;background:#E5E7EB;border-radius:9px;overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--am),var(--ve));transition:width .4s}
+.pop{animation:pop .45s both}@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.dots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:220px}.dots b{width:38px;height:38px;border-radius:50%;background:var(--ro);animation:pop .4s both}
+.tf{display:grid;grid-template-columns:repeat(5,40px);gap:4px;background:#1E40AF;padding:6px;border-radius:10px;margin:4px}.tf span{width:40px;height:40px;background:#fff;border-radius:6px;display:grid;place-items:center}
+.tf b{width:30px;height:30px;border-radius:50%;animation:pop .4s both}.tf b.r{background:var(--ro)}.tf b.a{background:var(--az)}
+.tens{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.paq{background:#FDE68A;border:2px solid #D97706;border-radius:8px;padding:2px 4px;font-family:monospace;font-size:14px;letter-spacing:-1px;color:#92400E;animation:pop .4s both;display:grid;text-align:center}.paq small{font-size:11px;letter-spacing:0;font-weight:800}
+.lin{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.lin span{background:var(--am);color:#fff;font-weight:900;border-radius:12px;padding:8px 10px;font-size:20px;animation:pop .4s both}
+.blq{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;justify-content:center;min-height:40px}.pl{display:grid;grid-template-columns:repeat(10,7px);gap:1px;background:#1E40AF;padding:2px;border-radius:3px}.pl i{width:7px;height:7px;background:#93C5FD}.pl.mini{grid-template-columns:repeat(10,4px)}.pl.mini i{width:4px;height:4px}
+.ba{display:grid;grid-template-rows:repeat(10,9px);gap:1px;background:#15803D;padding:2px;border-radius:3px}.ba i{width:12px;height:9px;background:#86EFAC}
+.cu{display:flex;flex-wrap:wrap;gap:3px;max-width:80px}.cu i{width:14px;height:14px;background:var(--am);border:1px solid #B45309;border-radius:2px;display:block}
+.pv{border-collapse:collapse;margin-top:10px;font-size:20px}.pv th,.pv td{border:2px solid #CBD5E1;padding:6px 14px;text-align:center}.pv td{font-size:30px;font-weight:900}
+.objs{font-size:38px;text-align:center;line-height:1.3;word-break:break-all;max-width:100%}.objs .nue{filter:drop-shadow(0 0 4px gold)}.mas{font-size:34px;color:var(--ve)}.tach{opacity:.3;text-decoration:line-through;display:inline-block;animation:tacha .6s both}@keyframes tacha{from{opacity:1}to{opacity:.25;transform:scale(.8)}}
+.ec{font-size:44px;font-weight:900;text-align:center;color:var(--tx);margin:8px 0}.coco{display:inline-block;animation:bob 1s infinite}
+.recta{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.recta span{width:30px;height:38px;display:grid;place-items:center;border-bottom:3px solid #94A3B8;font-weight:800}.recta .ini{background:var(--am);color:#fff;border-radius:8px}.recta .fin{background:var(--ve);color:#fff;border-radius:8px}.recta .pas{background:#FEF3C7;border-radius:8px}
+.vert{font-family:monospace;font-size:44px;font-weight:900;text-align:right;line-height:1.1;position:relative;padding:0 10px}.vert hr{border:0;border-top:4px solid var(--tx);margin:4px 0}.vert .res{color:var(--ve)}.llevo{position:absolute;top:-22px;left:0;font-size:22px;color:var(--ro)}
+.grps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.plato{background:#fff;border:4px solid #FCA5A5;border-radius:50%;width:110px;height:110px;display:grid;place-items:center;font-size:24px;padding:12px;text-align:center;word-break:break-all;line-height:1.1}
+.sils{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.sils span{font-size:46px;font-weight:900;background:#FFE4E6;color:var(--ro);border-radius:16px;padding:6px 16px}.pal{font-size:44px;font-weight:900;color:var(--az2);text-align:center}
+.ej .cab{display:flex;gap:12px;align-items:center}.ej .av{width:64px;height:64px;margin:0}.q{font-size:24px;flex:1}.mini{border:0;background:#EFF6FF;border-radius:50%;width:40px;height:40px;font-size:18px}
+.vis{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0;min-height:60px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}.op{border:3px solid #BFDBFE;background:#fff;border-radius:18px;padding:16px 8px;font-size:30px;font-weight:900;color:var(--az2);box-shadow:0 4px 0 #BFDBFE}.op:active{transform:translateY(3px)}.op .emo{font-size:52px}
+.op.no{border-color:#FCA5A5;color:#FCA5A5;animation:shake .4s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.shake{animation:shake .4s}
+.fb{margin-top:14px;font-size:21px;font-weight:800;text-align:center;border-radius:16px}.fb.bien{background:#DCFCE7;color:#166534;padding:14px}.fb.mal{background:#FFF7ED;color:#9A3412;padding:14px}.pista{margin-top:8px;font-size:18px;font-weight:600;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:6px}
+.oir{border:0;background:var(--am);color:#fff;border-radius:999px;padding:14px 26px;font-size:22px;font-weight:800}
+.arma .hueco{min-height:70px;border:3px dashed #93C5FD;border-radius:16px;display:flex;justify-content:center;align-items:center;gap:6px;font-size:36px;font-weight:900;margin-bottom:12px}.arma .hueco span{background:#DBEAFE;border-radius:10px;padding:2px 10px}
+.pzs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.pz{border:3px solid #FDBA74;background:#FFF7ED;border-radius:14px;font-size:32px;font-weight:900;padding:8px 18px}
+.forma{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.forma .col{background:#F8FAFC;border-radius:14px;padding:8px;display:grid;gap:8px;justify-items:center;min-width:110px}.forma .blq{min-height:110px}.cuenta{text-align:center;font-size:30px;font-weight:900;color:var(--az2)}
+.fin{text-align:center}.tp{width:100%;border-collapse:collapse}.tp td,.tp th{padding:8px;border-bottom:1px solid #E5E7EB;text-align:left;font-size:16px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:50}.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:cae 1.8s ease-in forwards}@keyframes cae{to{top:105vh;transform:rotate(720deg)}}
+#bInst{background:#F59E0B}.inst{position:fixed;inset:0;background:#0008;z-index:60;display:grid;place-items:center;padding:16px}.inst>div{background:#fff;border-radius:22px;padding:22px;max-width:380px;font-size:19px}
+.st.big{font-size:26px}
+@media(max-width:520px){.vid .esc{position:relative;display:block}.vid .av{position:absolute;left:-4px;top:-4px;width:58px;height:58px;z-index:2}.pant{min-height:250px}}
+</style></head><body>
+<header><b>🏠 <span id="tApp">Maestro en Casa</span></b><span><button id="bInst" hidden>📲 Instalar</button> <button id="bLang">🌐 English</button></span></header>
+<main id="app"></main>
+<script>const AVATAR="data:image/jpeg;base64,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";</script>
+<script>/* ====== Contenido: lecciones de 1.° y 2.° (español / inglés) ====== */
+const LECC = {
+ mat: [
+  /* ---------- 1.° ---------- */
+  {id:"n15",g:1,ico:"🖐️",tit:{es:"Números del 1 al 5",en:"Numbers 1 to 5"},tipo:"num",min:1,max:5,
+   guia:{es:"Cuenten juntos objetos de la casa (cucharas, calcetines). Señalen cada uno al contar y digan el último número fuerte: ese es «cuántos hay».",en:"Count things at home together (spoons, socks). Point to each one and say the last number loudly: that tells «how many»."},
+   video:[
+    {s:{es:"¡Hola, {N}! Hoy vamos a contar del uno al cinco.",en:"Hi, {N}! Today we will count from one to five."},v:["hola"]},
+    {s:{es:"Mira: un punto. ¡Uno!",en:"Look: one dot. One!"},v:["dots",1]},
+    {s:{es:"Ahora dos: uno, dos.",en:"Now two: one, two."},v:["dots",2]},
+    {s:{es:"Tres: uno, dos, tres. Se parecen a un triángulo.",en:"Three: one, two, three. They look like a triangle."},v:["dots",3]},
+    {s:{es:"Cuatro, como las patas de una mesa.",en:"Four, like the legs of a table."},v:["dots",4]},
+    {s:{es:"¡Y cinco, como los dedos de tu mano!",en:"And five, like the fingers on your hand!"},v:["dedos",5]},
+    {s:{es:"Truco: el último número que dices es cuántos hay. ¡Vamos a practicar!",en:"Trick: the last number you say tells how many. Let's practice!"},v:["dots",5]}]},
+  {id:"n610",g:1,ico:"🔟",tit:{es:"Números del 6 al 10",en:"Numbers 6 to 10"},tipo:"num",min:6,max:10,
+   guia:{es:"Usen las dos manos: 5 en una mano y los que faltan en la otra. Ejemplo: 7 = 5 y 2.",en:"Use both hands: 5 on one hand and the rest on the other. Example: 7 = 5 and 2."},
+   video:[
+    {s:{es:"{N}, esta es una caja de diez. Tiene diez lugares.",en:"{N}, this is a ten frame. It has ten spaces."},v:["frame",0]},
+    {s:{es:"Llenamos la primera fila: cinco.",en:"We fill the first row: five."},v:["frame",5]},
+    {s:{es:"Cinco y uno más son seis.",en:"Five and one more is six."},v:["frame",6]},
+    {s:{es:"Cinco y dos son siete.",en:"Five and two is seven."},v:["frame",7]},
+    {s:{es:"Ocho, nueve...",en:"Eight, nine..."},v:["frame",9]},
+    {s:{es:"¡Y diez! La caja está llena. Diez es una decena.",en:"And ten! The frame is full. Ten is one ten."},v:["frame",10]}]},
+  {id:"dec",g:1,ico:"🎒",tit:{es:"De 10 en 10 hasta el 100",en:"Count by 10s to 100"},tipo:"dec",
+   guia:{es:"Hagan paquetes de 10 palitos o fichas con una liga. Cuenten los paquetes: 10, 20, 30…",en:"Make bundles of 10 sticks with a rubber band. Count the bundles: 10, 20, 30…"},
+   video:[
+    {s:{es:"{N}, cuando juntamos diez palitos hacemos un paquete: una decena.",en:"{N}, when we put ten sticks together we make a bundle: one ten."},v:["tens",1]},
+    {s:{es:"Dos paquetes son veinte.",en:"Two bundles make twenty."},v:["tens",2]},
+    {s:{es:"Tres paquetes: treinta. Cuatro: cuarenta.",en:"Three bundles: thirty. Four: forty."},v:["tens",4]},
+    {s:{es:"Cincuenta, sesenta, setenta...",en:"Fifty, sixty, seventy..."},v:["tens",7]},
+    {s:{es:"Ochenta, noventa... ¡y diez paquetes son cien!",en:"Eighty, ninety... and ten bundles make one hundred!"},v:["tens",10]},
+    {s:{es:"Cantemos: diez, veinte, treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, ¡cien!",en:"Let's sing: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred!"},v:["linea10"]}]},
+  {id:"du",g:1,ico:"🧱",tit:{es:"Decenas y unidades",en:"Tens and ones"},tipo:"du",
+   guia:{es:"Con fichas: forma el 34 con 3 paquetes de diez y 4 sueltas. Pregunten: ¿cuántas decenas?, ¿cuántas unidades?",en:"With counters: build 34 with 3 bundles of ten and 4 loose ones. Ask: how many tens? how many ones?"},
+   video:[
+    {s:{es:"{N}, este número es el veintitrés.",en:"{N}, this number is twenty-three."},v:["num","23"]},
+    {s:{es:"El dos son dos barras de diez: dos decenas.",en:"The two means two bars of ten: two tens."},v:["bloques",0,2,0]},
+    {s:{es:"El tres son tres cubitos sueltos: tres unidades.",en:"The three means three little cubes: three ones."},v:["bloques",0,2,3]},
+    {s:{es:"Veinte más tres: ¡veintitrés! Las decenas van a la izquierda y las unidades a la derecha.",en:"Twenty plus three: twenty-three! Tens go on the left and ones on the right."},v:["tabla",0,2,3]}]},
+  {id:"men1",g:1,ico:"⚡",tit:{es:"Cálculo mental: amigos del 10",en:"Mental math: friends of 10"},tipo:"men1",
+   guia:{es:"Jueguen a «amigos del 10»: tú dices 7, tu hijo dice 3. Luego dobles: 4 y 4, 5 y 5.",en:"Play «friends of 10»: you say 7, your child says 3. Then doubles: 4 and 4, 5 and 5."},
+   video:[
+    {s:{es:"{N}, los amigos del diez son parejas que juntas hacen diez.",en:"{N}, friends of ten are pairs that make ten together."},v:["frame2",7,3]},
+    {s:{es:"Siete y tres son diez.",en:"Seven and three make ten."},v:["frame2",7,3]},
+    {s:{es:"Seis y cuatro, también diez.",en:"Six and four, also ten."},v:["frame2",6,4]},
+    {s:{es:"Y los dobles: cinco y cinco, diez. Cuatro y cuatro, ocho.",en:"And doubles: five and five is ten. Four and four is eight."},v:["frame2",4,4]},
+    {s:{es:"¡A jugar rápido! Si te equivocas, lo intentas otra vez.",en:"Let's play fast! If you make a mistake, try again."},v:["rayo"]}]},
+  {id:"sum1",g:1,ico:"➕",tit:{es:"Sumas hasta 10",en:"Addition up to 10"},tipo:"sum",max:10,
+   guia:{es:"Sumar es juntar. Junten 3 cucharas y 2 más y cuenten todo. Después empiecen desde el número mayor: 3… 4, 5.",en:"Adding is putting together. Put 3 spoons and 2 more together and count all. Then start from the bigger number: 3… 4, 5."},
+   video:[
+    {s:{es:"{N}, sumar es juntar. Tengo tres manzanas.",en:"{N}, adding means putting together. I have three apples."},v:["obj","🍎",3,0]},
+    {s:{es:"Me regalan dos más.",en:"I get two more."},v:["obj","🍎",3,2]},
+    {s:{es:"Cuento todas: uno, dos, tres, cuatro, cinco. Tres más dos es cinco.",en:"I count them all: one, two, three, four, five. Three plus two is five."},v:["ec","3 + 2 = 5"]},
+    {s:{es:"Truco: empieza en el número grande y cuenta hacia adelante: tres... cuatro, cinco.",en:"Trick: start at the bigger number and count on: three... four, five."},v:["recta",3,5]}]},
+  {id:"res1",g:1,ico:"➖",tit:{es:"Restas hasta 10",en:"Subtraction up to 10"},tipo:"res",max:10,
+   guia:{es:"Restar es quitar. Pongan 8 galletas, coman 3 y cuenten las que quedan.",en:"Subtracting is taking away. Put 8 cookies, eat 3 and count what is left."},
+   video:[
+    {s:{es:"{N}, restar es quitar. Tengo siete galletas.",en:"{N}, subtracting means taking away. I have seven cookies."},v:["obj","🍪",7,0]},
+    {s:{es:"Me como tres.",en:"I eat three."},v:["quita","🍪",7,3]},
+    {s:{es:"Quedan cuatro. Siete menos tres es cuatro.",en:"Four are left. Seven minus three is four."},v:["ec","7 − 3 = 4"]},
+    {s:{es:"En la recta numérica, restar es saltar hacia atrás.",en:"On the number line, subtracting means jumping back."},v:["recta",7,4]}]},
+  {id:"sum2",g:1,ico:"🧮",tit:{es:"Sumas hasta 20",en:"Addition up to 20"},tipo:"sum",max:20,
+   guia:{es:"Completen primero el 10: 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13.",en:"Make 10 first: 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13."},
+   video:[
+    {s:{es:"{N}, ¿cuánto es ocho más cinco? Usemos la caja de diez.",en:"{N}, what is eight plus five? Let's use the ten frame."},v:["frame2",8,5]},
+    {s:{es:"Al ocho le faltan dos para llegar a diez. Pasamos dos.",en:"Eight needs two more to make ten. We move two."},v:["frame2",10,3]},
+    {s:{es:"Diez y tres son trece. ¡Ocho más cinco es trece!",en:"Ten and three is thirteen. Eight plus five is thirteen!"},v:["ec","8 + 5 = 13"]}]},
+  /* ---------- 2.° ---------- */
+  {id:"cen",g:2,ico:"💯",tit:{es:"De 100 en 100 hasta el 1000",en:"Count by 100s to 1000"},tipo:"cen",
+   guia:{es:"Usen billetes de juguete de $100. Cuenten: cien, doscientos… mil.",en:"Use play $100 bills. Count: one hundred, two hundred… one thousand."},
+   video:[
+    {s:{es:"{N}, diez decenas forman una centena: cien.",en:"{N}, ten tens make one hundred."},v:["cent",1]},
+    {s:{es:"Dos centenas: doscientos. Tres: trescientos.",en:"Two hundreds: two hundred. Three: three hundred."},v:["cent",3]},
+    {s:{es:"Cuatrocientos, quinientos, seiscientos...",en:"Four hundred, five hundred, six hundred..."},v:["cent",6]},
+    {s:{es:"Setecientos, ochocientos, novecientos... ¡y diez centenas son mil!",en:"Seven hundred, eight hundred, nine hundred... and ten hundreds make one thousand!"},v:["cent",10]}]},
+  {id:"cdu",g:2,ico:"🏗️",tit:{es:"Centenas, decenas y unidades",en:"Hundreds, tens and ones"},tipo:"cdu",
+   guia:{es:"Escriban un número de tres cifras y pregunten qué vale cada cifra. En 452, el 4 vale 400.",en:"Write a three-digit number and ask what each digit is worth. In 452, the 4 is worth 400."},
+   video:[
+    {s:{es:"{N}, este número es el trescientos cuarenta y dos.",en:"{N}, this number is three hundred forty-two."},v:["num","342"]},
+    {s:{es:"El tres son tres placas de cien: trescientos.",en:"The three means three flats of one hundred: three hundred."},v:["bloques",3,0,0]},
+    {s:{es:"El cuatro son cuatro barras de diez: cuarenta.",en:"The four means four bars of ten: forty."},v:["bloques",3,4,0]},
+    {s:{es:"Y el dos, dos cubitos: dos.",en:"And the two, two little cubes: two."},v:["bloques",3,4,2]},
+    {s:{es:"Trescientos más cuarenta más dos: ¡trescientos cuarenta y dos!",en:"Three hundred plus forty plus two: three hundred forty-two!"},v:["tabla",3,4,2]}]},
+  {id:"comp",g:2,ico:"🐊",tit:{es:"Comparar números",en:"Comparing numbers"},tipo:"comp",
+   guia:{es:"El cocodrilo siempre se come al número mayor. Comparen primero las centenas, luego las decenas.",en:"The crocodile always eats the bigger number. Compare hundreds first, then tens."},
+   video:[
+    {s:{es:"{N}, este cocodrilo tiene hambre y siempre abre la boca hacia el número mayor.",en:"{N}, this crocodile is hungry and always opens its mouth toward the bigger number."},v:["cocodrilo",35,53,">"]},
+    {s:{es:"Cincuenta y tres es mayor que treinta y cinco.",en:"Fifty-three is greater than thirty-five."},v:["ec","35 < 53"]},
+    {s:{es:"Primero miramos las decenas. Si son iguales, miramos las unidades.",en:"First we look at the tens. If they are equal, we look at the ones."},v:["ec","47 > 42"]}]},
+  {id:"men2",g:2,ico:"🚀",tit:{es:"Cálculo mental: +10 y −10",en:"Mental math: +10 and −10"},tipo:"men2",
+   guia:{es:"Al sumar 10 solo cambia la cifra de las decenas: 34 + 10 = 44.",en:"When you add 10 only the tens digit changes: 34 + 10 = 44."},
+   video:[
+    {s:{es:"{N}, cuando sumas diez, las unidades se quedan igual y las decenas suben uno.",en:"{N}, when you add ten, the ones stay the same and the tens go up by one."},v:["ec","34 + 10 = 44"]},
+    {s:{es:"Cuando restas diez, las decenas bajan uno.",en:"When you take away ten, the tens go down by one."},v:["ec","58 − 10 = 48"]},
+    {s:{es:"¡Rapidito, a jugar!",en:"Quick, let's play!"},v:["rayo"]}]},
+  {id:"sumll",g:2,ico:"🧺",tit:{es:"Sumas con llevar",en:"Addition with regrouping"},tipo:"sumll",
+   guia:{es:"Sumen primero las unidades. Si pasan de 9, se forma una decena y «se lleva» a las decenas.",en:"Add the ones first. If they go past 9, make a ten and «carry» it to the tens."},
+   video:[
+    {s:{es:"{N}, vamos a sumar veintiocho más quince.",en:"{N}, let's add twenty-eight plus fifteen."},v:["vert","28","15","","+"]},
+    {s:{es:"Primero las unidades: ocho más cinco es trece. Escribo el tres y llevo uno.",en:"Ones first: eight plus five is thirteen. I write the three and carry one."},v:["vert","28","15","3","+",1]},
+    {s:{es:"Ahora las decenas: uno que llevo, más dos, más uno, son cuatro.",en:"Now the tens: the one I carried, plus two, plus one, makes four."},v:["vert","28","15","43","+",1]},
+    {s:{es:"¡Veintiocho más quince es cuarenta y tres!",en:"Twenty-eight plus fifteen is forty-three!"},v:["ec","28 + 15 = 43"]}]},
+  {id:"resll",g:2,ico:"🎈",tit:{es:"Restas con pedir prestado",en:"Subtraction with regrouping"},tipo:"resll",
+   guia:{es:"Si arriba hay menos unidades, se «desarma» una decena: 42 − 17 → 12 − 7 y 3 − 1.",en:"If there are fewer ones on top, «break» a ten: 42 − 17 → 12 − 7 and 3 − 1."},
+   video:[
+    {s:{es:"{N}, restemos cuarenta y dos menos diecisiete.",en:"{N}, let's subtract forty-two minus seventeen."},v:["vert","42","17","","−"]},
+    {s:{es:"A dos no le puedo quitar siete. Pido una decena: ahora son doce. Doce menos siete es cinco.",en:"I can't take seven from two. I borrow a ten: now it's twelve. Twelve minus seven is five."},v:["vert","42","17","5","−",1]},
+    {s:{es:"Al cuatro le quedan tres. Tres menos uno es dos.",en:"The four is now three. Three minus one is two."},v:["vert","42","17","25","−",1]},
+    {s:{es:"¡Cuarenta y dos menos diecisiete es veinticinco!",en:"Forty-two minus seventeen is twenty-five!"},v:["ec","42 − 17 = 25"]}]},
+  {id:"mult",g:2,ico:"✖️",tit:{es:"Multiplicar es sumar grupos",en:"Multiplying is adding groups"},tipo:"mult",
+   guia:{es:"Hagan grupos iguales: 3 platos con 4 uvas. 4 + 4 + 4 = 12, o sea 3 × 4 = 12.",en:"Make equal groups: 3 plates with 4 grapes. 4 + 4 + 4 = 12, so 3 × 4 = 12."},
+   video:[
+    {s:{es:"{N}, aquí hay tres platos con cuatro fresas cada uno.",en:"{N}, here are three plates with four strawberries each."},v:["grupos",3,4]},
+    {s:{es:"Cuatro más cuatro más cuatro es doce.",en:"Four plus four plus four is twelve."},v:["ec","4 + 4 + 4 = 12"]},
+    {s:{es:"Eso se escribe más corto: tres por cuatro es doce.",en:"We write it shorter: three times four is twelve."},v:["ec","3 × 4 = 12"]}]},
+  {id:"tab",g:2,ico:"🎵",tit:{es:"Tablas del 2, 5 y 10",en:"Times tables 2, 5 and 10"},tipo:"tab",
+   guia:{es:"Cuenten de 2 en 2 (pares), de 5 en 5 (con las manos) y de 10 en 10. Eso son las tablas.",en:"Count by 2s (even numbers), by 5s (with hands) and by 10s. Those are the tables."},
+   video:[
+    {s:{es:"{N}, la tabla del dos es contar de dos en dos: dos, cuatro, seis, ocho, diez.",en:"{N}, the 2 times table is counting by twos: two, four, six, eight, ten."},v:["salto",2]},
+    {s:{es:"La del cinco, con las manos: cinco, diez, quince, veinte.",en:"The 5 times table, with hands: five, ten, fifteen, twenty."},v:["salto",5]},
+    {s:{es:"Y la del diez es la más fácil: diez, veinte, treinta...",en:"And the 10 times table is the easiest: ten, twenty, thirty..."},v:["salto",10]}]}
+ ],
+ /* Lectura: orden del método Doble Vía (vocales, m, p, l, s, t, n, d, r, c, b, f, j, ñ, ll, ch) */
+ lee: {
+  es:[
+   {id:"voc",g:1,l:"a e i o u",tit:"Las vocales",pal:[["avión","✈️"],["elefante","🐘"],["iglesia","⛪"],["oso","🐻"],["uvas","🍇"]],sil:["a","e","i","o","u"]},
+   {id:"m",g:1,l:"m",tit:"La m",pal:[["mamá","👩"],["mesa","🪑"],["mono","🐒"],["mimo","🤡"],["mula","🫏"]],sil:["ma","me","mi","mo","mu"]},
+   {id:"p",g:1,l:"p",tit:"La p",pal:[["papá","👨"],["pato","🦆"],["pepino","🥒"],["puma","🐆"],["mapa","🗺️"]],sil:["pa","pe","pi","po","pu"]},
+   {id:"l",g:1,l:"l",tit:"La l",pal:[["luna","🌙"],["lupa","🔍"],["pala","🪏"],["paloma","🕊️"],["pelota","⚽"]],sil:["la","le","li","lo","lu"]},
+   {id:"s",g:1,l:"s",tit:"La s",pal:[["sapo","🐸"],["sopa","🍲"],["sol","☀️"],["oso","🐻"],["seis","6️⃣"]],sil:["sa","se","si","so","su"]},
+   {id:"t",g:1,l:"t",tit:"La t",pal:[["tomate","🍅"],["pato","🦆"],["tapa","🫙"],["moto","🏍️"],["tina","🛁"]],sil:["ta","te","ti","to","tu"]},
+   {id:"n",g:1,l:"n",tit:"La n",pal:[["nube","☁️"],["mano","✋"],["nido","🪺"],["luna","🌙"],["nueve","9️⃣"]],sil:["na","ne","ni","no","nu"]},
+   {id:"d",g:1,l:"d",tit:"La d",pal:[["dado","🎲"],["dedo","👆"],["nido","🪺"],["dona","🍩"],["moneda","🪙"]],sil:["da","de","di","do","du"]},
+   {id:"r",g:2,l:"r",tit:"La r suave",pal:[["pera","🍐"],["toro","🐂"],["loro","🦜"],["oreja","👂"],["aro","⭕"]],sil:["ra","re","ri","ro","ru"]},
+   {id:"c",g:2,l:"c",tit:"La c: ca, co, cu",pal:[["casa","🏠"],["cama","🛏️"],["coco","🥥"],["cuchara","🥄"],["vaca","🐄"]],sil:["ca","co","cu"]},
+   {id:"b",g:2,l:"b v",tit:"La b y la v",pal:[["bota","👢"],["vaso","🥛"],["bebé","👶"],["uva","🍇"],["nube","☁️"]],sil:["ba","be","bi","bo","bu"]},
+   {id:"f",g:2,l:"f",tit:"La f",pal:[["foca","🦭"],["foco","💡"],["café","☕"],["sofá","🛋️"],["fideo","🍜"]],sil:["fa","fe","fi","fo","fu"]},
+   {id:"j",g:2,l:"j",tit:"La j",pal:[["jirafa","🦒"],["ojo","👁️"],["caja","📦"],["jugo","🧃"],["hoja","🍃"]],sil:["ja","je","ji","jo","ju"]},
+   {id:"ny",g:2,l:"ñ",tit:"La ñ",pal:[["niño","🧒"],["piña","🍍"],["uña","💅"],["moño","🎀"],["araña","🕷️"]],sil:["ña","ñe","ñi","ño","ñu"]},
+   {id:"ll",g:2,l:"ll",tit:"La ll",pal:[["llave","🔑"],["pollo","🐔"],["calle","🛣️"],["lluvia","🌧️"],["estrella","⭐"]],sil:["lla","lle","lli","llo","llu"]},
+   {id:"ch",g:2,l:"ch",tit:"La ch",pal:[["chile","🌶️"],["leche","🥛"],["coche","🚗"],["chivo","🐐"],["noche","🌙"]],sil:["cha","che","chi","cho","chu"]}
+  ],
+  en:[
+   {id:"evoc",g:1,l:"a e i o u",tit:"Short vowels",pal:[["apple","🍎"],["egg","🥚"],["igloo","🧊"],["octopus","🐙"],["umbrella","☂️"]],sil:["a","e","i","o","u"]},
+   {id:"em",g:1,l:"m",tit:"The letter m",pal:[["mom","👩"],["map","🗺️"],["moon","🌙"],["mug","☕"],["mouse","🐭"]],sil:["ma","me","mi","mo","mu"]},
+   {id:"es",g:1,l:"s",tit:"The letter s",pal:[["sun","☀️"],["sock","🧦"],["six","6️⃣"],["sad","😢"],["sand","🏖️"]],sil:["sa","se","si","so","su"]},
+   {id:"et",g:1,l:"t",tit:"The letter t",pal:[["top","🔝"],["ten","🔟"],["tent","⛺"],["tub","🛁"],["cat","🐱"]],sil:["ta","te","ti","to","tu"]},
+   {id:"ep",g:1,l:"p",tit:"The letter p",pal:[["pig","🐷"],["pen","🖊️"],["pot","🍲"],["pup","🐶"],["map","🗺️"]],sil:["pa","pe","pi","po","pu"]},
+   {id:"en",g:1,l:"n",tit:"The letter n",pal:[["nut","🥜"],["net","🥅"],["nose","👃"],["sun","☀️"],["pan","🍳"]],sil:["na","ne","ni","no","nu"]},
+   {id:"ec",g:2,l:"c",tit:"The letter c",pal:[["cat","🐱"],["cup","🥤"],["cap","🧢"],["car","🚗"],["cake","🎂"]],sil:["ca","co","cu"]},
+   {id:"eb",g:2,l:"b",tit:"The letter b",pal:[["bed","🛏️"],["bus","🚌"],["bat","🦇"],["box","📦"],["bug","🐛"]],sil:["ba","be","bi","bo","bu"]},
+   {id:"ed",g:2,l:"d",tit:"The letter d",pal:[["dog","🐶"],["duck","🦆"],["dad","👨"],["doll","🪆"],["red","🟥"]],sil:["da","de","di","do","du"]},
+   {id:"ef",g:2,l:"f",tit:"The letter f",pal:[["fish","🐟"],["fox","🦊"],["fan","🪭"],["frog","🐸"],["five","5️⃣"]],sil:["fa","fe","fi","fo","fu"]}
+  ]
+ }
+};
+</script>
+<script>/* ====== Maestro en Casa · 1.° y 2.° ====== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const mezcla=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LS="mec12";let D={};try{D=JSON.parse(localStorage.getItem(LS))||{}}catch(e){D={}}
+D.ninos=D.ninos||{};D.lang=D.lang||"es";
+const guarda=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}};
+const nino=()=>D.actual&&D.ninos[D.actual];
+const L=()=>D.lang;
+/* ---------- textos de la app ---------- */
+const TX={
+ es:{app:"Maestro en Casa",sub:"1.° y 2.° de primaria",hola:"¡Hola! ¿Cómo te llamas?",escribe:"Escribe tu nombre",grado:"¿En qué grado vas?",g1:"Primero",g2:"Segundo",empezar:"¡Empezar!",
+  mat:"Matemáticas",lee:"Leo y escribo",regresar:"Regresar",video:"Ver la clase",practica:"Practicar",eval:"Evaluación",guia:"Guía para papá o mamá",
+  bien:["¡Felicidades, {N}! ¡Muy bien!","¡Excelente, {N}! ¡Eres un campeón!","¡Bravo, {N}! ¡Lo hiciste perfecto!","¡Muy bien, {N}! ¡Sigue así!","¡Súper, {N}! ¡Qué inteligente!","¡Eso es, {N}! ¡Estoy orgulloso de ti!"],mal:["Casi, {N}. Inténtalo otra vez.","¡Tú puedes, {N}! Prueba de nuevo.","Fíjate bien, {N}, y vuelve a intentar."],
+  pista:"Pista",resp:"La respuesta era",sig:"Siguiente",comprobar:"Comprobar",listo:"¡Felicidades, {N}! ¡Terminaste la práctica!",estrellas:"estrellas",
+  evIni:"Contesta 5 preguntas. Si te equivocas, puedes corregir.",evOk:"¡Felicidades, {N}! ¡Aprobaste y ganaste tu medalla! 🏅",evNo:"¡Buen esfuerzo, {N}! Vamos a repasar y lo intentas otra vez.",repetir:"Intentar otra vez",
+  progreso:"Mi avance",cambiar:"Cambiar de niño",idioma:"English",nuevo:"Agregar otro niño",repClase:"Repetir",pausa:"Pausa",seguir:"Continuar",
+  cuantos:"¿Cuántos hay?",cualNum:"¿Qué número es?",cuanto:"¿Cuánto es?",sigue:"¿Qué número sigue?",forma:"Forma el número",dec:"decenas",uni:"unidades",cen:"centenas",
+  mayor:"¿Cuál es mayor?",escucha:"Escucha y elige",cualPal:"¿Qué palabra es?",arma:"Arma la palabra",cualSil:"¿Con qué sílaba empieza?",toca:"Toca para escuchar",
+  amigo:"¿Cuál es el amigo del 10?",doble:"¿Cuánto es el doble?",borrar:"Borrar",medalla:"Medalla",nada:"Aún no empiezas.",videoFin:"¡Ahora a practicar!",
+  instalar:"Instalar en el celular",sinvoz:"Tu equipo no tiene voz; lee el texto de abajo.",cuantosGrupos:"¿Cuántas hay en total?"},
+ en:{app:"Teacher at Home",sub:"1st & 2nd grade",hola:"Hi! What's your name?",escribe:"Type your name",grado:"What grade are you in?",g1:"First",g2:"Second",empezar:"Let's start!",
+  mat:"Math",lee:"Reading",regresar:"Back",video:"Watch the lesson",practica:"Practice",eval:"Test",guia:"Guide for parents",
+  bien:["Congratulations, {N}! Great job!","Excellent, {N}! You're a champion!","Bravo, {N}! You did it perfectly!","Very good, {N}! Keep it up!","Super, {N}! So smart!","That's it, {N}! I'm proud of you!"],mal:["Almost, {N}. Try again.","You can do it, {N}! Try again.","Look carefully, {N}, and try again."],
+  pista:"Hint",resp:"The answer was",sig:"Next",comprobar:"Check",listo:"Congratulations, {N}! You finished the practice!",estrellas:"stars",
+  evIni:"Answer 5 questions. If you make a mistake, you can fix it.",evOk:"Congratulations, {N}! You passed and earned your medal! 🏅",evNo:"Good effort, {N}! Let's review and try again.",repetir:"Try again",
+  progreso:"My progress",cambiar:"Change child",idioma:"Español",nuevo:"Add another child",repClase:"Replay",pausa:"Pause",seguir:"Continue",
+  cuantos:"How many are there?",cualNum:"Which number is it?",cuanto:"How much is it?",sigue:"What number comes next?",forma:"Build the number",dec:"tens",uni:"ones",cen:"hundreds",
+  mayor:"Which one is greater?",escucha:"Listen and choose",cualPal:"Which word is it?",arma:"Build the word",cualSil:"Which sound does it start with?",toca:"Tap to listen",
+  amigo:"What is the friend of 10?",doble:"What is the double?",borrar:"Delete",medalla:"Medal",nada:"You haven't started yet.",videoFin:"Now let's practice!",
+  instalar:"Install on your phone",sinvoz:"Your device has no voice; read the text below.",cuantosGrupos:"How many in all?"}};
+const tx=k=>{const v=TX[L()][k];return typeof v==="string"?v.replace("{N}",nomb()):v};
+const nomb=()=>(nino()||{}).nom||"";
+const pick=a=>a[Math.floor(Math.random()*a.length)].replace("{N}",nomb());
+/* ---------- voz ---------- */
+let VOCES=[];function cargaVoces(){try{VOCES=speechSynthesis.getVoices()||[]}catch(e){VOCES=[]}}
+try{cargaVoces();speechSynthesis.onvoiceschanged=cargaVoces}catch(e){}
+function voz(lang){const pre=lang==="en"?["en-US","en-GB","en"]:["es-MX","es-US","es-419","es-ES","es"];
+  for(const p of pre){const v=VOCES.filter(v=>v.lang&&v.lang.replace("_","-").toLowerCase().startsWith(p.toLowerCase()));if(v.length){return v.find(x=>/natural|neural|google|paulina|sabina|samantha|jorge|juan|online/i.test(x.name))||v[0]}}return null}
+function decir(txt,fin,lang){lang=lang||L();let hecho=false,ini=false;const fn=()=>{if(hecho)return;hecho=true;hablando(false);fin&&fin()};
+  const s=String(txt||"").replace(/\{N\}/g,nomb());const est=1200+s.length*65;
+  try{speechSynthesis.cancel();if(!s){fn();return}const u=new SpeechSynthesisUtterance(s);
+  const v=voz(lang);if(v)u.voice=v;u.lang=v?v.lang:(lang==="en"?"en-US":"es-MX");u.rate=lang==="en"?.92:.95;u.pitch=1.05;
+  u.onstart=()=>{ini=true;hablando(true)};u.onend=u.onerror=fn;speechSynthesis.speak(u);
+  setTimeout(()=>{if(!ini)fn()},Math.min(est,2500)+ (VOCES.length?0:est));setTimeout(()=>{if(!hecho&&!speechSynthesis.speaking)fn()},est+4000)}catch(e){setTimeout(fn,est)}}
+function hablando(b){$$(".av").forEach(a=>a.classList.toggle("hab",b))}
+/* ---------- sonidos ---------- */
+let AC;function tono(f,d,t,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||"sine";o.frequency.value=f;g.gain.value=v||.12;o.connect(g);g.connect(AC.destination);const n=AC.currentTime;g.gain.setValueAtTime(v||.12,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.start(n);o.stop(n+d)}catch(e){}}
+const sBien=()=>{tono(660,.12);setTimeout(()=>tono(880,.18),110);setTimeout(()=>tono(1175,.25),230)};
+const sMal=()=>{tono(260,.25,"triangle",.1)};
+function confeti(){const c=document.createElement("div");c.className="conf";for(let i=0;i<40;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=["#F4B400","#E8453C","#3B82F6","#22C55E","#A855F7","#F97316"][i%6];p.style.animationDelay=Math.random()*.4+"s";p.style.transform=`rotate(${Math.random()*360}deg)`;c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}
+/* ---------- avance ---------- */
+function prog(id){const n=nino();if(!n)return {};n.p=n.p||{};return n.p[id]=n.p[id]||{}}
+function lecciones(){const g=(nino()||{}).g||1;return {mat:LECC.mat.filter(l=>l.g<=g),lee:LECC.lee[L()].filter(l=>l.g<=g)}}
+function titL(l){return typeof l.tit==="string"?l.tit:l.tit[L()]}
+function buscaL(id){return LECC.mat.find(l=>l.id===id)||LECC.lee.es.find(l=>l.id===id)||LECC.lee.en.find(l=>l.id===id)}
+/* ---------- avatar ---------- */
+const AV=()=>`<div class="av"><img src="${AVATAR}" alt=""><i class="boca"></i></div>`;
+/* ================= VISUALES ================= */
+const nombreNum={es:["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez"],en:["zero","one","two","three","four","five","six","seven","eight","nine","ten"]};
+function vis(v){const k=v[0];
+  if(k==="hola")return `<div class="vbig pop">👋 ${esc(nomb())}</div>`;
+  if(k==="rayo")return `<div class="vbig pop">⚡🧠⚡</div>`;
+  if(k==="dots"){const n=v[1];return `<div class="dots d${n}">${Array.from({length:n},(_,i)=>`<b style="animation-delay:${i*.25}s"></b>`).join("")}</div><div class="vnum pop">${n}</div>`}
+  if(k==="dedos")return `<div class="vbig pop">🖐️</div><div class="vnum pop">${v[1]}</div>`;
+  if(k==="frame"||k==="frame2"){const a=v[1],b=k==="frame2"?v[2]:0,tot=a+b,caj=tot>10?2:1;let h="";for(let c=0;c<caj;c++){h+=`<div class="tf">`;for(let i=0;i<10;i++){const j=c*10+i;h+=`<span>${j<a?`<b class="r" style="animation-delay:${j*.12}s"></b>`:j<tot?`<b class="a" style="animation-delay:${j*.12}s"></b>`:""}</span>`}h+=`</div>`}return h+(k==="frame"?`<div class="vnum pop">${a}</div>`:"")}
+  if(k==="tens"){const n=v[1];return `<div class="tens">${Array.from({length:n},(_,i)=>`<div class="paq" style="animation-delay:${i*.2}s">${"|".repeat(10)}<small>10</small></div>`).join("")}</div><div class="vnum pop">${n*10}</div>`}
+  if(k==="linea10")return `<div class="lin">${[10,20,30,40,50,60,70,80,90,100].map((x,i)=>`<span style="animation-delay:${i*.35}s">${x}</span>`).join("")}</div>`;
+  if(k==="num")return `<div class="vnum big pop">${esc(v[1])}</div>`;
+  if(k==="bloques"||k==="tabla"){const [c,d,u]=[v[1],v[2],v[3]];const bl=`<div class="blq">${Array.from({length:c},()=>`<div class="pl pop">${"<i></i>".repeat(100)}</div>`).join("")}${Array.from({length:d},(_,i)=>`<div class="ba pop" style="animation-delay:${i*.15}s">${"<i></i>".repeat(10)}</div>`).join("")}<div class="cu">${Array.from({length:u},(_,i)=>`<i class="pop" style="animation-delay:${i*.15}s"></i>`).join("")}</div></div>`;
+    if(k==="bloques")return bl;const W=TX[L()];return bl+`<table class="pv"><tr>${c?`<th>${W.cen}</th>`:""}<th>${W.dec}</th><th>${W.uni}</th></tr><tr>${c?`<td>${c}</td>`:""}<td>${d}</td><td>${u}</td></tr></table>`}
+  if(k==="obj"){const [e,a,b]=[v[1],v[2],v[3]];return `<div class="objs">${Array.from({length:a},(_,i)=>`<span class="pop" style="animation-delay:${i*.15}s">${e}</span>`).join("")}${b?` <b class="mas">+</b> `+Array.from({length:b},(_,i)=>`<span class="pop nue" style="animation-delay:${(a+i)*.15}s">${e}</span>`).join(""):""}</div>`}
+  if(k==="quita"){const [e,a,b]=[v[1],v[2],v[3]];return `<div class="objs">${Array.from({length:a},(_,i)=>`<span class="${i>=a-b?"tach":""}" style="animation-delay:${(i-(a-b))*.3}s">${e}</span>`).join("")}</div>`}
+  if(k==="ec")return `<div class="ec pop">${esc(v[1])}</div>`;
+  if(k==="recta"){const [a,b]=[v[1],v[2]],mx=Math.max(10,a,b);return `<div class="recta">${Array.from({length:mx+1},(_,i)=>`<span class="${i===a?"ini":i===b?"fin":(i>Math.min(a,b)&&i<Math.max(a,b))?"pas":""}">${i}</span>`).join("")}</div>`}
+  if(k==="cent"){const n=v[1];return `<div class="tens">${Array.from({length:n},(_,i)=>`<div class="pl mini pop" style="animation-delay:${i*.2}s">${"<i></i>".repeat(100)}</div>`).join("")}</div><div class="vnum pop">${n*100}</div>`}
+  if(k==="cocodrilo")return `<div class="ec pop">${v[1]} <span class="coco">🐊</span> ${v[2]}</div>`;
+  if(k==="vert"){const [a,b,r,op,ll]=[v[1],v[2],v[3],v[4],v[5]];return `<div class="vert pop">${ll?`<small class="llevo">${op==="+"?"1":"↶"}</small>`:""}<div>${a}</div><div>${op} ${b}</div><hr><div class="res">${r||"&nbsp;"}</div></div>`}
+  if(k==="grupos"){const [g,n]=[v[1],v[2]];return `<div class="grps">${Array.from({length:g},(_,i)=>`<div class="plato pop" style="animation-delay:${i*.3}s">${"🍓".repeat(n)}</div>`).join("")}</div>`}
+  if(k==="salto"){const p=v[1];return `<div class="lin">${Array.from({length:p===10?10:p===5?10:10},(_,i)=>`<span style="animation-delay:${i*.3}s">${(i+1)*p}</span>`).join("")}</div>`}
+  if(k==="letra")return `<div class="vnum big pop">${esc(v[1])}</div>`;
+  if(k==="silabas")return `<div class="sils">${v[1].map((s,i)=>`<span class="pop" style="animation-delay:${i*.35}s">${esc(s)}</span>`).join("")}</div>`;
+  if(k==="palabra")return `<div class="vbig pop">${v[2]}</div><div class="pal pop">${esc(v[1])}</div>`;
+  return ""}
+/* ============== VIDEO (clase animada con el maestro) ============== */
+function videoLectura(l){const es=L()==="es",p=l.pal;const sc=[];
+  sc.push({s:es?`¡Hola, {N}! Hoy conocemos ${l.tit.toLowerCase().startsWith("la")?l.tit.toLowerCase():"las "+l.l}.`:`Hi, {N}! Today we learn ${l.tit.toLowerCase()}.`,v:["letra",l.l]});
+  if(l.id==="voc"||l.id==="evoc"){l.sil.forEach((s,i)=>sc.push({s:es?`La ${s}, de ${p[i][0]}.`:`${s}, like ${p[i][0]}.`,v:["palabra",p[i][0],p[i][1]]}))}
+  else{sc.push({s:es?`La ${l.l} se junta con las vocales: ${l.sil.join(", ")}.`:`${l.l} joins the vowels: ${l.sil.join(", ")}.`,v:["silabas",l.sil]});
+    p.slice(0,3).forEach(w=>sc.push({s:es?`${w[0]}. ${silabear(w[0]).join(" - ")}. ¡${w[0]}!`:`${w[0]}. ${w[0].split("").join(" - ")}. ${w[0]}!`,v:["palabra",w[0],w[1]]}))}
+  sc.push({s:es?"¡Muy bien! Ahora vamos a practicar.":"Great! Now let's practice.",v:["rayo"]});return sc}
+function silabear(w){const V="aeiouáéíóú";const r=[];let c="";const s=w.toLowerCase();for(let i=0;i<s.length;i++){c+=s[i];const ch=s[i],nx=s[i+1],nx2=s[i+2];
+  if(V.includes(ch)){if(!nx){r.push(c);c=""}else if(V.includes(nx)){r.push(c);c=""}else if(nx2&&V.includes(nx2)&&!(s.slice(i+1,i+3)==="ll"||s.slice(i+1,i+3)==="ch"||s.slice(i+1,i+3)==="rr")){r.push(c);c=""}}
+  else if(!V.includes(ch)&&c.length>1&&!nx){r.push(c);c=""}else if(!V.includes(ch)&&nx&&!V.includes(nx)&&!(ch+nx==="ll"||ch+nx==="ch"||ch+nx==="rr")&&c.replace(/[^aeiouáéíóú]/g,"").length){r.push(c);c=""}}
+  if(c)r.push(c);return r}
+let VID=null;
+function verVideo(id){const l=buscaL(id);const sc=l.video?l.video.map(x=>({s:x.s[L()],v:x.v})):videoLectura(l);const es=L()==="es";
+  sc.forEach((x,i)=>{if(x.s.includes("{N}"))return;if(i===0)x.s=(es?"¡Hola, {N}! ":"Hi, {N}! ")+x.s;else if(i===sc.length-1)x.s=(es?"¡Muy bien, {N}! ":"Great job, {N}! ")+x.s;else if(i%2===0)x.s=(es?["Mira, {N}: ","Fíjate, {N}: ","Escucha, {N}: "]:["Look, {N}: ","Watch, {N}: ","Listen, {N}: "])[i%3]+x.s});VID={id,sc,i:0,pausa:false};pinta("video")}
+function vVideo(){const V=VID,sc=V.sc[V.i];return barra(titL(buscaL(V.id)))+`<section class="card vid">
+  <div class="esc">${AV()}<div class="pant" id="pant">${vis(sc.v)}</div></div>
+  <p class="subt" id="subt">${esc(sc.s.replace(/\{N\}/g,nomb()))}</p>
+  <div class="prog"><i style="width:${(V.i+1)/V.sc.length*100}%"></i></div>
+  <div class="ctl"><button class="b2" data-a="vant" ${V.i?"":"disabled"}>⏮</button><button class="b2" data-a="vrep">🔁 ${tx("repClase")}</button><button class="b2" data-a="vpau">${V.pausa?"▶ "+tx("seguir"):"⏸ "+tx("pausa")}</button><button class="b2" data-a="vsig">⏭</button></div>
+  ${V.i===V.sc.length-1?`<button class="bG" data-a="practica" data-id="${V.id}">✏️ ${tx("practica")}</button>`:""}</section>`}
+function correVideo(){if(!VID||VID.pausa)return;const V=VID,sc=V.sc[V.i];decir(sc.s,()=>{if(!VID||VID!==V||V.pausa||cur!=="video")return;if(V.i<V.sc.length-1){setTimeout(()=>{if(VID===V&&!V.pausa&&cur==="video"){V.i++;pinta("video");correVideo()}},700)}})}
+/* ============== EJERCICIOS ============== */
+function opciones(ok,gen,n){const s=new Set([String(ok)]);let t=0;while(s.size<(n||3)&&t<60){const x=String(gen());if(x!==""&&x!=="NaN")s.add(x);t++}return mezcla([...s])}
+const cerca=(ok,r,min)=>()=>Math.max(min??0,ok+rnd(-r,r));
+function genEj(l){const T=TX[L()],tp=l.tipo;
+  if(!tp){/* lectura */const p=l.pal,otras=LECC.lee[L()].flatMap(x=>x.pal);const w=p[rnd(0,p.length-1)];const k=rnd(0,3);
+    const opP=()=>{const s=[w];for(const x of mezcla(otras)){if(s.length>=3)break;if(!s.some(y=>y[0]===x[0]||y[1]===x[1]))s.push(x)}return mezcla(s)};
+    if(k===0)return {q:T.cualPal,vis:`<div class="vbig">${w[1]}</div>`,op:opP().map(x=>x[0]),ok:w[0],voz:w[0],pista:w[0].slice(0,2)+"…"};
+    if(k===1){const o=opP();return {q:T.escucha,vis:`<button class="oir" data-a="oir" data-t="${esc(w[0])}">🔊 ${T.toca}</button>`,op:o.map(x=>x[1]),ok:w[1],decir:w[0],pista:w[0]}}
+    if(k===2){const sil=L()==="es"?silabear(w[0]):[w[0][0]];const ini=sil[0];const pool=[...new Set([ini,...l.sil,...LECC.lee[L()].flatMap(x=>x.sil)])].filter(Boolean);
+      return {q:T.cualSil,vis:`<div class="vbig">${w[1]}</div><button class="oir" data-a="oir" data-t="${esc(w[0])}">🔊</button>`,op:opciones(ini,()=>pool[rnd(0,pool.length-1)]),ok:ini,pista:w[0]}}
+    if(L()==="es"&&silabear(w[0]).length>1)return {tipo:"arma",q:T.arma,vis:`<div class="vbig">${w[1]}</div>`,piezas:mezcla(silabear(w[0])),ok:w[0],pista:silabear(w[0]).join(" - ")};
+    return {q:T.cualPal,vis:`<div class="vbig">${w[1]}</div>`,op:opP().map(x=>x[0]),ok:w[0],pista:w[0].slice(0,2)+"…"}}
+  if(tp==="num"){const n=rnd(l.min,l.max),k=rnd(0,2);
+    if(k===0)return {q:T.cuantos,vis:vis(["frame",n]).replace(/<div class="vnum[^]*?<\/div>/,""),op:opciones(n,cerca(n,2,1)),ok:n,pista:L()==="es"?"Cuenta uno por uno":"Count one by one"};
+    if(k===1){const e=["⭐","🍎","🐟","🚗","🎈"][rnd(0,4)];return {q:T.cuantos,vis:`<div class="objs">${e.repeat(n)}</div>`,op:opciones(n,cerca(n,2,1)),ok:n,pista:L()==="es"?"Señala cada uno al contar":"Point to each one"}}
+    return {q:T.sigue,vis:`<div class="ec">${n-1>=0?n-1:0}, ${n}, ?</div>`,op:opciones(n+1,cerca(n+1,2,1)),ok:n+1,pista:L()==="es"?"Uno más":"One more"}}
+  if(tp==="dec"){const n=rnd(1,9)*10,k=rnd(0,2);
+    if(k===0)return {q:T.cuantos,vis:vis(["tens",n/10]).replace(/<div class="vnum[^]*?<\/div>/,""),op:opciones(n,()=>rnd(1,10)*10),ok:n,pista:L()==="es"?"Cuenta de 10 en 10":"Count by tens"};
+    if(k===1)return {q:T.sigue,vis:`<div class="ec">${n-10}, ${n}, ?</div>`,op:opciones(n+10,()=>rnd(1,10)*10),ok:n+10,pista:"+10"};
+    return {q:T.cualNum,vis:`<div class="ec">${n/10} ${L()==="es"?(n===10?"decena":"decenas"):(n===10?"ten":"tens")}</div>`,op:opciones(n,()=>rnd(1,10)*10),ok:n,pista:`${n/10} × 10`}}
+  if(tp==="du"){const d=rnd(1,9),u=rnd(0,9),n=d*10+u,k=rnd(0,2);
+    if(k===0)return {tipo:"forma",q:`${T.forma}: ${n}`,meta:n,cen:false,pista:`${d} ${T.dec}, ${u} ${T.uni}`};
+    if(k===1)return {q:T.cualNum,vis:vis(["bloques",0,d,u]),op:opciones(n,()=>rnd(10,99)),ok:n,pista:`${d} ${T.dec} + ${u} ${T.uni}`};
+    return {q:L()==="es"?`¿Cuántas decenas tiene el ${n}?`:`How many tens are in ${n}?`,vis:`<div class="vnum big">${n}</div>`,op:opciones(d,cerca(d,3,0)),ok:d,pista:L()==="es"?"La cifra de la izquierda":"The digit on the left"}}
+  if(tp==="men1"){const k=rnd(0,2);
+    if(k===0){const a=rnd(1,9);return {q:T.amigo,vis:`<div class="ec">${a} + ? = 10</div>`,op:opciones(10-a,cerca(10-a,2,0)),ok:10-a,pista:vis(["frame",a])}}
+    if(k===1){const a=rnd(1,6);return {q:T.doble,vis:`<div class="ec">${a} + ${a}</div>`,op:opciones(2*a,cerca(2*a,2,0)),ok:2*a,pista:`${a} + ${a}`}}
+    const a=rnd(2,15),s=rnd(0,1);return {q:T.cuanto,vis:`<div class="ec">${a} ${s?"+ 1":"− 1"}</div>`,op:opciones(s?a+1:a-1,cerca(a,2,0)),ok:s?a+1:a-1,pista:s?(L()==="es"?"Uno más":"One more"):(L()==="es"?"Uno menos":"One less")}}
+  if(tp==="sum"){const mx=l.max;const a=rnd(1,mx-1),b=rnd(1,Math.min(mx-a,9));const r=a+b;
+    return {q:T.cuanto,vis:(mx<=10?`<div class="objs">${"🍎".repeat(a)} <b class="mas">+</b> ${"🍏".repeat(b)}</div>`:"")+`<div class="ec">${a} + ${b} = ?</div>`,op:opciones(r,cerca(r,3,0)),ok:r,pista:mx>10?vis(["frame2",a,b]):(L()==="es"?"Junta y cuenta todos":"Put together and count")}}
+  if(tp==="res"){const a=rnd(2,l.max),b=rnd(1,a-1),r=a-b;
+    return {q:T.cuanto,vis:`<div class="objs">${"🍪".repeat(r)}<span class="tach">${"🍪".repeat(b)}</span></div><div class="ec">${a} − ${b} = ?</div>`,op:opciones(r,cerca(r,2,0)),ok:r,pista:L()==="es"?"Cuenta las que quedan":"Count what is left"}}
+  if(tp==="cen"){const n=rnd(1,9)*100,k=rnd(0,1);
+    if(k===0)return {q:T.cuantos,vis:vis(["cent",n/100]).replace(/<div class="vnum[^]*?<\/div>/,""),op:opciones(n,()=>rnd(1,10)*100),ok:n,pista:L()==="es"?"Cuenta de 100 en 100":"Count by hundreds"};
+    return {q:T.sigue,vis:`<div class="ec">${n-100||""}${n-100?", ":""}${n}, ?</div>`,op:opciones(n+100,()=>rnd(1,10)*100),ok:n+100,pista:"+100"}}
+  if(tp==="cdu"){const c=rnd(1,9),d=rnd(0,9),u=rnd(0,9),n=c*100+d*10+u,k=rnd(0,2);
+    if(k===0)return {tipo:"forma",q:`${T.forma}: ${n}`,meta:n,cen:true,pista:`${c} ${T.cen}, ${d} ${T.dec}, ${u} ${T.uni}`};
+    if(k===1)return {q:T.cualNum,vis:vis(["tabla",c,d,u]).replace(/<table[^]*?<\/table>/,""),op:opciones(n,()=>rnd(100,999)),ok:n,pista:`${c*100} + ${d*10} + ${u}`};
+    return {q:L()==="es"?`En ${n}, ¿cuánto vale el ${c}?`:`In ${n}, what is the ${c} worth?`,vis:`<div class="vnum big">${n}</div>`,op:mezcla([c,c*10,c*100].map(String)).filter((x,i,a)=>a.indexOf(x)===i),ok:c*100,pista:T.cen}}
+  if(tp==="comp"){const a=rnd(10,99);let b=rnd(10,99);while(b===a)b=rnd(10,99);return {q:T.mayor,vis:`<div class="ec">🐊</div>`,op:mezcla([String(a),String(b)]),ok:Math.max(a,b),pista:L()==="es"?"Compara primero las decenas":"Compare the tens first"}}
+  if(tp==="men2"){const a=rnd(11,89),s=rnd(0,1),r=s?a+10:a-10;return {q:T.cuanto,vis:`<div class="ec">${a} ${s?"+":"−"} 10</div>`,op:opciones(r,()=>a+[1,-1,11,-11,9,-9][rnd(0,5)]),ok:r,pista:L()==="es"?"Solo cambian las decenas":"Only the tens change"}}
+  if(tp==="sumll"){let a,b;do{a=rnd(11,69);b=rnd(11,29)}while((a%10)+(b%10)<10||a+b>99);const r=a+b;return {q:T.cuanto,vis:vis(["vert",String(a),String(b),"","+"]),op:opciones(r,()=>r+[10,-10,1,-1][rnd(0,3)]),ok:r,pista:L()==="es"?"Suma unidades y lleva 1":"Add ones and carry 1"}}
+  if(tp==="resll"){let a,b;do{a=rnd(30,95);b=rnd(11,a-10)}while((a%10)>=(b%10));const r=a-b;return {q:T.cuanto,vis:vis(["vert",String(a),String(b),"","−"]),op:opciones(r,()=>r+[10,-10,1,-1][rnd(0,3)]),ok:r,pista:L()==="es"?"Pide una decena prestada":"Borrow a ten"}}
+  if(tp==="mult"){const g=rnd(2,5),n=rnd(2,5),r=g*n;return {q:T.cuantosGrupos,vis:vis(["grupos",g,n]),op:opciones(r,cerca(r,3,1)),ok:r,pista:Array(g).fill(n).join(" + ")}}
+  if(tp==="tab"){const t=[2,5,10][rnd(0,2)],n=rnd(1,10),r=t*n;return {q:T.cuanto,vis:`<div class="ec">${n} × ${t}</div>`,op:opciones(r,()=>t*rnd(1,10)),ok:r,pista:Array.from({length:n},(_,i)=>(i+1)*t).join(", ")}}
+  return {q:"?",op:["1"],ok:1}}
+/* ---- sesión de práctica / evaluación ---- */
+let SES=null;
+function iniciar(id,modo){const l=buscaL(id);const n=modo==="eval"?5:8;SES={id,modo,l,qs:Array.from({length:n},()=>genEj(l)),i:0,ok:0,int:0,fallo:false,arma:[],forma:{c:0,d:0,u:0}};pinta("ejer");setTimeout(()=>leePreg(),400)}
+function leePreg(){const q=SES&&SES.qs[SES.i];if(!q)return;decir(q.decir?q.decir:(SES.i%2===0?nomb()+", ":"")+q.q)}
+function vEjer(){const S=SES,q=S.qs[S.i],ev=S.modo==="eval";
+  let resp="";if(q.tipo==="arma"){resp=`<div class="arma"><div class="hueco">${S.arma.map(p=>`<span>${esc(p)}</span>`).join("")||"&nbsp;"}</div><div class="pzs">${q.piezas.map((p,i)=>`<button class="pz" data-a="pz" data-i="${i}" ${S.armaUs&&S.armaUs.includes(i)?"disabled":""}>${esc(p)}</button>`).join("")}</div><div class="row"><button class="b2" data-a="pzb">⌫ ${tx("borrar")}</button><button class="bG" data-a="pzok">${tx("comprobar")}</button></div></div>`}
+  else if(q.tipo==="forma"){const F=S.forma;resp=`<div class="forma">${q.cen?`<div class="col"><b>${tx("cen")}</b><div class="blq">${Array.from({length:F.c},()=>`<div class="pl mini">${"<i></i>".repeat(100)}</div>`).join("")}</div><div class="row"><button class="b2" data-a="fm" data-k="c" data-d="-1">−</button><button class="b2" data-a="fm" data-k="c" data-d="1">+100</button></div></div>`:""}
+     <div class="col"><b>${tx("dec")}</b><div class="blq">${Array.from({length:F.d},()=>`<div class="ba">${"<i></i>".repeat(10)}</div>`).join("")}</div><div class="row"><button class="b2" data-a="fm" data-k="d" data-d="-1">−</button><button class="b2" data-a="fm" data-k="d" data-d="1">+10</button></div></div>
+     <div class="col"><b>${tx("uni")}</b><div class="blq"><div class="cu">${"<i></i>".repeat(F.u)}</div></div><div class="row"><button class="b2" data-a="fm" data-k="u" data-d="-1">−</button><button class="b2" data-a="fm" data-k="u" data-d="1">+1</button></div></div></div>
+     <p class="cuenta">= ${F.c*100+F.d*10+F.u}</p><button class="bG" data-a="fmok">${tx("comprobar")}</button>`}
+  else resp=`<div class="ops">${q.op.map(o=>`<button class="op" data-a="op" data-v="${esc(o)}">${/^\p{Extended_Pictographic}/u.test(o)?`<span class="emo">${o}</span>`:esc(o)}</button>`).join("")}</div>`;
+  return barra(`${ev?"🏅 "+tx("eval"):"✏️ "+tx("practica")} · ${titL(S.l)}`)+`<section class="card ej">
+   <div class="prog"><i style="width:${S.i/S.qs.length*100}%"></i></div><div class="cab">${AV()}<h2 class="q">${esc(q.q)} <button class="mini" data-a="leer" title="🔊">🔊</button></h2></div>
+   <div class="vis">${q.vis||""}</div>${resp}<div id="fb" class="fb"></div>
+   <p class="small muted">${S.i+1} / ${S.qs.length}${ev?` · ${tx("evIni")}`:""}</p></section>`}
+function revisar(val){const S=SES;if(!S||cur!=="ejer")return;const q=S.qs[S.i];const ok=String(val)===String(q.ok);const fb=$("#fb");
+  if(ok){if(!S.fallo)S.ok++;sBien();const m=pick(TX[L()].bien);decir(m);fb.className="fb bien";fb.innerHTML=`<div class="vbig" style="font-size:44px">🎉⭐🎉</div>${esc(m)}`;$$(".op,.pz,.b2,.bG").forEach(b=>b.disabled=true);
+    setTimeout(()=>{if(S.muerto||SES!==S||cur!=="ejer")return;S.i++;S.fallo=false;S.int=0;S.arma=[];S.armaUs=[];S.forma={c:0,d:0,u:0};if(S.i>=S.qs.length)fin();else{pinta("ejer");leePreg()}},window.DEMORA||1300);return}
+  S.fallo=true;S.int++;sMal();const btn=$(`.op[data-v="${CSS.escape(String(val))}"]`);if(btn){btn.classList.add("no");btn.disabled=true}
+  if(S.int>=2){fb.className="fb mal";fb.innerHTML=`${tx("resp")}: <b>${esc(q.ok)}</b> <button class="bG" data-a="sigQ">${tx("sig")} →</button>`;decir(`${tx("resp")} ${q.ok}`);
+    if(S.modo!=="eval")S.qs.push(Object.assign({},q))}
+  else{const m=pick(TX[L()].mal);decir(m);fb.className="fb mal";fb.innerHTML=`🙂 ${esc(m)} <div class="pista"><b>💡 ${tx("pista")}:</b> ${String(q.pista).startsWith("<")?q.pista:esc(q.pista)}</div>`;
+    if(q.tipo==="arma"){S.arma=[];S.armaUs=[];setTimeout(()=>{if(SES===S&&!S.muerto&&cur==="ejer")pinta("ejer")},1400)}}}
+function fin(){const S=SES,p=prog(S.id),tot=S.qs.length;
+  if(S.modo==="eval"){const cal=S.ok;p.ev=Math.max(p.ev||0,cal);p.evInt=(p.evInt||0)+1;const pasa=cal>=4;if(pasa){p.med=true;confeti();sBien()}guarda();
+    SES.res={pasa,cal};pinta("fin");decir(pasa?tx("evOk"):tx("evNo"));return}
+  const est=S.ok>=tot-1?3:S.ok>=tot/2?2:1;p.est=Math.max(p.est||0,est);guarda();confeti();SES.res={est};pinta("fin");decir(tx("listo"))}
+function vFin(){const S=SES,r=S.res;if(S.modo==="eval")return barra(titL(S.l))+`<section class="card fin">${AV()}<div class="vbig">${r.pasa?"🏅":"💪"}</div><h2>${r.pasa?tx("evOk"):tx("evNo")}</h2><p class="vnum">${r.cal} / 5</p>
+   <div class="row">${r.pasa?"":`<button class="b2" data-a="video" data-id="${S.id}">🎬 ${tx("video")}</button><button class="b2" data-a="practica" data-id="${S.id}">✏️ ${tx("practica")}</button>`}<button class="bG" data-a="eval" data-id="${S.id}">🔁 ${tx("repetir")}</button></div></section>`;
+  return barra(titL(S.l))+`<section class="card fin">${AV()}<h2>${tx("listo")}</h2><div class="vbig">${"⭐".repeat(r.est)}${"☆".repeat(3-r.est)}</div>
+   <div class="row"><button class="b2" data-a="practica" data-id="${S.id}">🔁 ${tx("repetir")}</button><button class="bG" data-a="eval" data-id="${S.id}">🏅 ${tx("eval")}</button></div></section>`}
+/* ============== PANTALLAS ============== */
+let cur="inicio",HIST=[],ABIERTO={mat:true,lee:false},LEC=null;
+function barra(t){return `<div class="barra"><button class="back" data-a="back">← ${tx("regresar")}</button><b>${esc(t)}</b></div>`}
+function vInicio(){const ns=Object.entries(D.ninos);return `<section class="card hero">${AV()}<h1>${tx("app")}</h1><p class="muted">${tx("sub")}</p>
+  ${ns.length?`<div class="ninos">${ns.map(([k,n])=>`<button class="nino" data-a="elige" data-k="${esc(k)}"><span>${n.g===2?"🦁":"🐣"}</span>${esc(n.nom)}<small>${n.g}.°</small></button>`).join("")}</div><p class="muted small" style="margin-top:14px">${tx("nuevo")}:</p>`:""}
+  <h2>${tx("hola")}</h2><input id="nom" maxlength="20" placeholder="${tx("escribe")}" autocomplete="off">
+  <h3>${tx("grado")}</h3><div class="row"><button class="gr" data-a="gr" data-g="1" aria-pressed="true">🐣 ${tx("g1")}</button><button class="gr" data-a="gr" data-g="2">🦁 ${tx("g2")}</button></div>
+  <button class="bG big" data-a="crear">${tx("empezar")}</button></section>`}
+function estrellas(id){const p=prog(id);return `${p.med?"🏅":""}${"⭐".repeat(p.est||0)}`}
+function vMenu(){const n=nino(),Ls=lecciones();const sec=(k,ico,arr)=>`<section class="card acc ${ABIERTO[k]?"ab":""}"><button class="acch" data-a="acc" data-k="${k}"><span>${ico} ${tx(k)}</span><span>${ABIERTO[k]?"▲":"▼"}</span></button>
+   ${ABIERTO[k]?`<div class="lecs">${arr.map(l=>`<button class="lec" data-a="lec" data-id="${l.id}"><span class="ico">${l.ico||`<b class="let">${esc(l.l.split(" ")[0])}</b>`}</span><span class="t">${esc(titL(l))}<small>${l.g}.°</small></span><span class="st">${estrellas(l.id)}</span></button>`).join("")}</div>`:""}</section>`;
+  return `<section class="card hola">${AV()}<div><h2>${L()==="es"?"¡Hola":"Hi"}, ${esc(n.nom)}! ${n.g===2?"🦁":"🐣"}</h2><p class="muted">${L()==="es"?"¿Qué aprendemos hoy?":"What shall we learn today?"}</p></div></section>`+sec("mat","🔢",Ls.mat)+sec("lee","📖",Ls.lee)+
+   `<div class="row center"><button class="b2" data-a="prog">📊 ${tx("progreso")}</button><button class="b2" data-a="cambia">👧👦 ${tx("cambiar")}</button></div>`}
+function vLec(){const l=buscaL(LEC),p=prog(LEC);const guia=l.guia?l.guia[L()]:(L()==="es"?`Lean juntos las sílabas ${l.sil.join(", ")} y busquen en casa cosas que empiecen con «${l.l}». Que el niño las diga despacio, separando las sílabas.`:`Read the sounds ${l.sil.join(", ")} together and look for things at home that start with «${l.l}».`);
+  return barra(titL(l))+`<section class="card lecc"><div class="vbig">${l.ico||"🔤"}</div><h2>${esc(titL(l))}</h2><p class="st big">${estrellas(LEC)||"&nbsp;"}</p>
+   <div class="pasos"><button class="paso" data-a="video" data-id="${LEC}"><span>🎬</span>${tx("video")}</button><button class="paso" data-a="practica" data-id="${LEC}"><span>✏️</span>${tx("practica")}</button><button class="paso" data-a="eval" data-id="${LEC}"><span>🏅</span>${tx("eval")}${p.ev!=null?`<small>${p.ev}/5</small>`:""}</button></div>
+   <details class="guia"><summary>👨‍👩‍👧 ${tx("guia")}</summary><p>${esc(guia)}</p></details></section>`}
+function vProg(){const Ls=lecciones(),all=[...Ls.mat,...Ls.lee];return barra(tx("progreso"))+`<section class="card"><h2>📊 ${tx("progreso")} · ${esc(nomb())}</h2><table class="tp"><tr><th></th><th>⭐</th><th>🏅</th></tr>${all.map(l=>{const p=prog(l.id);return `<tr><td>${l.ico||"🔤"} ${esc(titL(l))}</td><td>${"⭐".repeat(p.est||0)||"—"}</td><td>${p.ev!=null?(p.med?"🏅 ":"")+p.ev+"/5":"—"}</td></tr>`}).join("")}</table></section>`}
+const VIEWS={inicio:vInicio,menu:vMenu,lec:vLec,video:vVideo,ejer:vEjer,fin:vFin,prog:vProg};
+function pinta(v,noHist){if(v!==cur&&!noHist&&v!=="fin"&&!(cur==="ejer"&&v==="ejer"))HIST.push(cur);cur=v;$("#app").innerHTML=VIEWS[v]();$("#bLang").textContent="🌐 "+tx("idioma");typeof btnInst==="function"&&btnInst();$("#tApp").textContent=tx("app");document.title=tx("app")+" · "+tx("sub");window.scrollTo(0,0)}
+function atras(){try{speechSynthesis.cancel()}catch(e){}hablando(false);VID=null;SES&&(SES.muerto=true);
+  const p=cur==="lec"||cur==="prog"?"menu":["video","ejer","fin"].includes(cur)?(LEC?"lec":"menu"):(nino()?"menu":"inicio");cur=p;$("#app").innerHTML=VIEWS[p]();window.scrollTo(0,0)}
+let gradoSel=1;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==="back")return atras();
+  if(a==="gr"){gradoSel=+b.dataset.g;$$(".gr").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+  if(a==="crear"){const n=$("#nom").value.trim();if(!n){$("#nom").focus();$("#nom").classList.add("shake");setTimeout(()=>$("#nom").classList.remove("shake"),500);return}
+    const k="n"+Date.now().toString(36);D.ninos[k]={nom:n.charAt(0).toUpperCase()+n.slice(1),g:gradoSel,p:{}};D.actual=k;guarda();HIST=[];pinta("menu");decir((L()==="es"?"¡Hola, {N}! Qué gusto. Vamos a aprender jugando.":"Hi, {N}! Let's learn while we play."));return}
+  if(a==="elige"){D.actual=b.dataset.k;guarda();HIST=[];pinta("menu");decir(L()==="es"?"¡Hola de nuevo, {N}!":"Welcome back, {N}!");return}
+  if(a==="cambia"){D.actual=null;guarda();HIST=[];pinta("inicio",true);return}
+  if(a==="acc"){ABIERTO[b.dataset.k]=!ABIERTO[b.dataset.k];pinta("menu",true);return}
+  if(a==="lec"){LEC=id;pinta("lec");return}
+  if(a==="prog")return pinta("prog");
+  if(a==="video"){LEC=id;verVideo(id);setTimeout(correVideo,300);return}
+  if(a==="vsig"){if(VID.i<VID.sc.length-1){VID.i++;VID.pausa=false;pinta("video",true);correVideo()}else{iniciar(VID.id,"prac")}return}
+  if(a==="vant"){if(VID.i>0){VID.i--;VID.pausa=false;pinta("video",true);correVideo()}return}
+  if(a==="vrep"){VID.i=0;VID.pausa=false;pinta("video",true);correVideo();return}
+  if(a==="vpau"){VID.pausa=!VID.pausa;if(VID.pausa){try{speechSynthesis.cancel()}catch(e){}hablando(false)}pinta("video",true);if(!VID.pausa)correVideo();return}
+  if(a==="practica"){LEC=id;try{speechSynthesis.cancel()}catch(e){}return iniciar(id,"prac")}
+  if(a==="eval"){LEC=id;try{speechSynthesis.cancel()}catch(e){}return iniciar(id,"eval")}
+  if(a==="leer")return leePreg();
+  if(a==="oir")return decir(b.dataset.t);
+  if(a==="op")return revisar(b.dataset.v);
+  if(a==="sigQ"){SES.i++;SES.fallo=false;SES.int=0;SES.arma=[];SES.armaUs=[];SES.forma={c:0,d:0,u:0};if(SES.i>=SES.qs.length)fin();else{pinta("ejer");leePreg()}return}
+  if(a==="pz"){const q=SES.qs[SES.i];SES.armaUs=SES.armaUs||[];SES.armaUs.push(+b.dataset.i);SES.arma.push(q.piezas[+b.dataset.i]);tono(520,.08);decir(q.piezas[+b.dataset.i]);pinta("ejer");return}
+  if(a==="pzb"){SES.arma.pop();(SES.armaUs||[]).pop();pinta("ejer");return}
+  if(a==="pzok")return revisar(SES.arma.join(""));
+  if(a==="fm"){const k=b.dataset.k,d=+b.dataset.d,F=SES.forma;F[k]=Math.max(0,Math.min(9,F[k]+d));tono(d>0?600:380,.06);pinta("ejer");return}
+  if(a==="fmok"){const F=SES.forma;return revisar(F.c*100+F.d*10+F.u)}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&cur==="inicio"&&document.activeElement&&document.activeElement.id==="nom")$('[data-a="crear"]').click()});
+$("#bLang").onclick=()=>{D.lang=L()==="es"?"en":"es";guarda();document.documentElement.lang=D.lang;try{speechSynthesis.cancel()}catch(e){}VID=null;const v=["video","ejer","fin"].includes(cur)?(LEC?"lec":"menu"):cur;HIST=HIST.filter(x=>!["video","ejer","fin"].includes(x));pinta(v,true);decir(L()==="es"?"Español":"English")};
+document.documentElement.lang=D.lang;
+pinta(nino()?"menu":"inicio",true);
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ---- instalar con un botón ---- */
+var PROMPT=null,esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),instalada=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+function btnInst(){const b=$("#bInst");if(!b)return;b.hidden=instalada||!(PROMPT||esIOS||/android/i.test(navigator.userAgent));b.textContent="📲 "+(L()==="es"?"Instalar":"Install")}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();PROMPT=e;btnInst()});
+addEventListener("appinstalled",()=>{PROMPT=null;$("#bInst").hidden=true});
+$("#bInst").onclick=async()=>{if(PROMPT){PROMPT.prompt();try{await PROMPT.userChoice}catch(e){}PROMPT=null;btnInst();return}
+  const es=L()==="es",m=document.createElement("div");m.className="inst";
+  m.innerHTML=`<div><h2>📲 ${es?"Instalar":"Install"}</h2><p>${esIOS?(es?"Toca el botón <b>Compartir</b> ⬆️ de Safari y luego <b>«Agregar a inicio»</b>.":"Tap Safari's <b>Share</b> button ⬆️ and then <b>“Add to Home Screen”</b>."):(es?"Abre el menú <b>⋮</b> de Chrome y toca <b>«Instalar app»</b> o <b>«Agregar a la pantalla principal»</b>.":"Open Chrome's <b>⋮</b> menu and tap <b>“Install app”</b>.")}</p><button class="bG" style="width:100%">${es?"Cerrar":"Close"}</button></div>`;
+  m.onclick=e=>{if(e.target===m||e.target.tagName==="BUTTON")m.remove()};document.body.appendChild(m)};
+btnInst();
+</script>
+</body></html>
