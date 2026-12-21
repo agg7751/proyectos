@@ -741,6 +741,20 @@ const A1LECT=[
   q:[["¿De dónde es Roberto?","De Puebla, México","De Dallas","De Monterrey"],["¿Cuántos hijos tiene?","Dos","Tres","Uno"],["¿En qué trabaja?","Es cocinero","Es maestro","Es enfermero"],["¿Cómo va al trabajo?","En autobús","En carro","Caminando"],["¿Qué no sabe hacer?","Manejar","Cocinar","Escuchar música"]]},
  {tit:"A note from the doctor's office",txt:"Dear Mr. Torres, your appointment is on Friday, March 6, at half past nine. Please arrive ten minutes early and bring your ID and your medicine. The office is on Main Street, next to the bank. There is a parking lot in front of the building. If you can't come, please call us at 555 0182. Thank you!",
   q:[["¿Qué día es la cita?","El viernes","El lunes","El sábado"],["¿A qué hora es la cita?","A las nueve y media","A las nueve","A las diez y media"],["¿Qué debe llevar?","Su identificación y su medicina","Dinero en efectivo","Un acompañante"],["¿Dónde está el consultorio?","Junto al banco","Enfrente de la iglesia","Junto a la farmacia"],["¿Qué debe hacer si no puede ir?","Llamar por teléfono","Mandar un correo","Ir otro día sin avisar"]]}];
+/* respuestas lógicas por pregunta del diálogo: [pregunta, respuesta correcta, distractor, distractor] */
+const A1RESP={
+u1:[["Hello! I'm David. What's your name?","Hi, David. My name is Tom.","It's sixty dollars.","At half past seven. My wife starts at nine."],["Are you a new student?","Yes, I am. See you later!","Go straight for three blocks.","It's sixty dollars."]],
+u2:[["Good morning. What's your name, please?","Luis Ramírez.","I'm forty-two.","In a house. It has three bedrooms."],["Is that Ramírez with a Z at the end?","Yes, with a Z.","I'm forty-two.","Turn left at the traffic light. It's on the right."],["How old are you?","I'm forty-two.","Yes, with a Z.","Large, please. And how much are those shoes?"],["And your phone number?","It's eight one eight, five five five, zero one four seven.","I'm forty-two.","Luis Ramírez."]],
+u3:[["Where are you from, Daniel?","I'm from Monterrey, Mexico. And you?","I'm forty-two.","Yes, with a Z."],["I'm from Monterrey, Mexico. And you?","I'm from Toronto. I'm Canadian.","It's sixty dollars.","Sometimes, on Sundays with my son."],["Is your wife Canadian too?","No, she isn't. She's American.","Large, please. And how much are those shoes?","Go straight for three blocks."],["Cool! Do you speak Spanish?","A little.","It's sixty dollars.","In a house. It has three bedrooms."]],
+u4:[["Is this a photo of your family?","Yes. This is my wife, Carmen.","Go straight for three blocks.","I'm forty-two."],["She's beautiful. Do you have children?","Yes, I have two. A son and a daughter.","It's sixty dollars.","At half past seven. My wife starts at nine."],["How old are they?","My son is ten and my daughter is six.","In a house. It has three bedrooms.","Yes, with a Z."]],
+u5:[["What do you do, Mario?","I'm a nurse. I work in a hospital.","I'm forty-two.","In a house. It has three bedrooms."],["Do you like your job?","Yes, I love it. What about you?","It's sixty dollars.","Go straight for three blocks."],["Yes, I love it. What about you?","I'm an engineer. I work in an office.","Yes, with a Z.","They're on sale. Only thirty dollars."],["Interesting! Is it far from here?","No, it's very close.","Luis Ramírez.","I'm forty-two."]],
+u6:[["What time do you get up?","I usually get up at six o'clock.","It's sixty dollars.","I'm from Toronto. I'm Canadian."],["That's early! When do you start work?","At half past seven. My wife starts at nine.","In a house. It has three bedrooms.","Yes, with a Z."],["And on weekends?","On Saturday I get up at eight.","Luis Ramírez.","It's sixty dollars."]],
+u7:[["Good afternoon. Are you ready to order?","Yes. I'd like the chicken with rice, please.","I'm forty-two.","Go straight for three blocks."],["Anything to drink?","Do you have any orange juice?","Turn left at the traffic light. It's on the right.","I'm from Toronto. I'm Canadian."],["Do you have any orange juice?","Sorry, we don't. We have water and lemonade.","I'm forty-two.","Go straight for three blocks."]],
+u8:[["Excuse me. How much is this jacket?","It's sixty dollars.","I'm forty-two.","At half past seven. My wife starts at nine."],["Do you have it in black?","Yes, we do. What size?","I'm from Toronto. I'm Canadian.","Luis Ramírez."],["Yes, we do. What size?","Large, please. And how much are those shoes?","I'm forty-two.","Go straight for three blocks."],["Large, please. And how much are those shoes?","They're on sale. Only thirty dollars.","Yes, with a Z.","I'm from Toronto. I'm Canadian."]],
+u9:[["Do you live in a house or an apartment?","In a house. It has three bedrooms.","It's sixty dollars.","I'm forty-two."],["Is there a park near your house?","Yes, there is. It's in front of the church.","Luis Ramírez.","At half past seven. My wife starts at nine."],["Are there any stores?","Yes, there's a small store next to the pharmacy.","I'm forty-two.","Luis Ramírez."]],
+u10:[["Excuse me. How do I get to the bus station?","Go straight for three blocks.","It's sixty dollars.","I'm forty-two."],["Three blocks. Then?","Turn left at the traffic light. It's on the right.","Luis Ramírez.","Yes, I have two. A son and a daughter."],["Is it far?","No, it's about five minutes on foot.","I'm forty-two.","Yes, with a Z."]],
+u11:[["What do you do in your free time?","I like playing the guitar and cooking.","It's sixty dollars.","Go straight for three blocks."],["Can you sing too?","Not really. I can't sing very well!","Luis Ramírez.","In a house. It has three bedrooms."],["Do you play soccer?","Sometimes, on Sundays with my son.","It's sixty dollars.","I'm from Toronto. I'm Canadian."]],
+u12:[["Good morning. What's the problem?","I feel sick. I have a fever and my throat hurts.","Large, please. And how much are those shoes?","Luis Ramírez."],["Do you have a cough?","Yes, a little.","It's sixty dollars.","Go straight for three blocks."]]};
 </script><script>/* ====== Motor por unidades: temario, dominio y examen de 4 habilidades ====== */
 const UN={};A1.forEach(u=>UN[u.id]=u);
 const NIVEL_LISTO={A1:A1};
@@ -761,11 +775,14 @@ function oyeDialogo(u,desde){const d=UN[u].dlg;callar();const yo=TURNO;let i=des
 let DLGI=-1;function marcaLinea(){document.querySelectorAll(".dlinea").forEach((x,k)=>x.classList.toggle("habla",k===DLGI))}
 /* ---------- ejercicios por lección de unidad ---------- */
 const sinPar=s=>s.replace(/\s*\([^)]*\)/g,"");
+const SINON=[["hello","hi"],["good evening","good night"],["work","job"]];
+function sinon(a,b){return SINON.some(g=>g.includes(a)&&g.includes(b))}
+function accDe(v){const g=SINON.find(x=>x.includes(v.en));return g&&v.en!=="good evening"&&v.en!=="good night"?g.slice():[v.en]}
 function exVoc(u){const V=u.voc.map(v=>({en:v[0],es:v[1],img:v[2]}));const E=[{t:"uintro",u:u.id,parte:"Vocabulario"},{t:"vocab",u:u.id}];
   const conImg=V.filter(v=>g1(v.img)&&V.filter(x=>x.img===v.img).length===1);
   mezcla(conImg).slice(0,4).forEach(v=>E.push({t:"img",en:v.en,es:v.es,ok:v.img,op:mezcla([v.img,...mezcla(conImg.filter(x=>x!==v)).slice(0,2).map(x=>x.img)])}));
-  mezcla(V).slice(0,3).forEach(v=>E.push({t:"sig",en:v.en,ok:v.es,op:mezcla([v.es,...mezcla(V.filter(x=>x!==v)).slice(0,2).map(x=>x.es)])}));
-  mezcla(V).slice(0,4).forEach(v=>E.push({t:"esc",es:v.es,img:v.img,acc:[v.en],en:v.en}));
+  mezcla(V).slice(0,3).forEach(v=>E.push({t:"sig",en:v.en,ok:v.es,op:mezcla([v.es,...mezcla(V.filter(x=>x!==v&&!sinon(x.en,v.en))).slice(0,2).map(x=>x.es)])}));
+  mezcla(V).slice(0,4).forEach(v=>E.push({t:"esc",es:v.es,img:v.img,acc:accDe(v),en:v.en}));
   mezcla(V).slice(0,2).forEach(v=>E.push({t:"dict",en:v.en}));return E}
 function itGap(g){return {t:"hueco",q:g[0],ok:g[1],op:mezcla([g[1],...g[2]]),full:sinPar(g[0]).replace("___",g[1]),es:g[3]}}
 function itCorr(c){return {t:"corr",ok:c[0],op:mezcla(c),en:c[0]}}
@@ -773,15 +790,15 @@ function itTrad(t){return {t:"trad",es:t[0],acc:t[1],en:bonito(t[1][0])}}
 function exGram(u){const E=[{t:"uintro",u:u.id,parte:"Gramática"},{t:"gram",u:u.id}];
   u.gap.forEach(g=>E.push(itGap(g)));mezcla(u.corr).forEach(c=>E.push(itCorr(c)));u.orden.forEach(o=>E.push({t:"armar",es:o[1],ok:o[0]}));u.trad.forEach(t=>E.push(itTrad(t)));return E}
 function otrasLineas(u){return A1.filter(x=>x.id!==u.id).flatMap(x=>x.dlg.map(l=>l[1]))}
-function itResp(u){const d=u.dlg,c=[];for(let i=0;i<d.length-1;i++)if(d[i][0]!==d[i+1][0])c.push(i);const i=c[Math.floor(Math.random()*c.length)];const ok=d[i+1][1];
-  return {t:"situ",dice:d[i][1],sp:d[i][0],ctx:"¿Qué responde la otra persona?",ok,op:mezcla([ok,...mezcla(otrasLineas(u)).slice(0,2)])}}
+function itResp(u,r){r=r||mezcla(A1RESP[u.id])[0];const ln=u.dlg.find(l=>l[1]===r[0]);
+  return {t:"situ",dice:r[0],sp:ln?ln[0]:"A",ctx:"¿Qué responde la otra persona?",ok:r[1],op:mezcla([r[1],r[2],r[3]])}}
 function exConv(u){const E=[{t:"uintro",u:u.id,parte:"Conversación"},{t:"dlg",u:u.id}];
   u.comp.forEach(c=>E.push({t:"comp",u:u.id,q:c[0],ok:c[1],op:mezcla(c.slice(1))}));
-  E.push(itResp(u),itResp(u));mezcla(u.dlg).slice(0,2).forEach(l=>E.push({t:"dict",en:l[1],sp:l[0]}));
+  mezcla(A1RESP[u.id]).slice(0,2).forEach(r=>E.push(itResp(u,r)));mezcla(u.dlg).slice(0,2).forEach(l=>E.push({t:"dict",en:l[1],sp:l[0]}));
   u.habla.forEach(h=>E.push({t:"habla2",q:h[0],model:h[1]}));return E}
 function exPrueba(u){const V=u.voc.map(v=>({en:v[0],es:v[1],img:v[2]}));const E=[];
-  mezcla(V).slice(0,3).forEach(v=>E.push({t:"esc",es:v.es,img:v.img,acc:[v.en],en:v.en}));
-  mezcla(V).slice(0,2).forEach(v=>E.push({t:"sig",en:v.en,ok:v.es,op:mezcla([v.es,...mezcla(V.filter(x=>x!==v)).slice(0,2).map(x=>x.es)]),sinTexto:true}));
+  mezcla(V).slice(0,3).forEach(v=>E.push({t:"esc",es:v.es,img:v.img,acc:accDe(v),en:v.en}));
+  mezcla(V).slice(0,2).forEach(v=>E.push({t:"sig",en:v.en,ok:v.es,op:mezcla([v.es,...mezcla(V.filter(x=>x!==v&&!sinon(x.en,v.en))).slice(0,2).map(x=>x.es)]),sinTexto:true}));
   mezcla(u.gap).slice(0,3).forEach(g=>E.push(itGap(g)));mezcla(u.corr).slice(0,2).forEach(c=>E.push(itCorr(c)));mezcla(u.trad).slice(0,2).forEach(t=>E.push(itTrad(t)));
   E.push({t:"armar",es:u.orden[1][1],ok:u.orden[1][0]});E.push(itResp(u));E.push({t:"dict",en:mezcla(u.dlg)[0][1]});return mezcla(E)}
 /* ---------- examen de nivel: 4 habilidades ---------- */
