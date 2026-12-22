@@ -2553,4 +2553,6 @@ const est7=document.createElement("style");est7.textContent=`.fb{border-radius:1
   window.guiaInstalar=guia;document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-a]");if(t)cierraB()},true);
   if(!instalada)setTimeout(function(){if(ios||!promptEv)barra()},2500);
 })();
+/* al terminar de cargar todo, volver a dibujar la pantalla de inicio con la versión final */
+try{if(typeof V!=="undefined"&&(V==="casa"||V==="inicio")&&typeof pinta==="function")pinta()}catch(e){}
 </script></body></html>
