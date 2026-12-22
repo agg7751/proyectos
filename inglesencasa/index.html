@@ -831,8 +831,8 @@ VIEWS.casa=()=>{if(S.perfil==="nino")return casaB();const ua=uActual();if(ABIERT
       const listo=hc===ulecs(u).length;h+=`<div class="nodo-w"><button class="nodo trofeo ${pr&&pr.ok?"hecho":listo?"cur":""}" data-a="uprueba" data-u="${u.id}" aria-label="Prueba de la unidad"><span>${pr&&pr.ok?"✓":"🎯"}</span></button><div class="ntit">Prueba de la unidad<br><small>${pr&&pr.ok?"Aprobada":listo?"Necesitas 12 de 15 para avanzar":"Termina las "+ulecs(u).length+" lecciones"}</small></div></div></div>`}
     h+=`</section>`});
   const todas=A1.every(u=>S.pruebas[u.id]&&S.pruebas[u.id].ok),puede=todas||(nivMayor()),cert=S.certs.find(c=>c.niv===NC());
-  h+=`<section class="unidad examenN"><button class="uhead" data-a="univel"><span class="uico">${cert?"📜":puede?"🏆":"🔒"}</span><span class="ut"><b>Examen del nivel ${NC()}</b><small>${cert?"Aprobado · ver en Yo":puede?"Escuchar, leer, escribir y hablar":"Se abre al dominar las 12 unidades"}</small></span></button></section>`;
-  NIV.slice(NIV.findIndex(n=>n.id===NC())+1).forEach(n=>{if(NIVELES[n.id]){const ok=nivAbierto(n.id);h+=`<section class="unidad ${ok?"":"cerrada"}"><button class="uhead" data-a="irNivel" data-n="${n.id}"><span class="uico">${ok?n.ico:"🔒"}</span><span class="ut"><b>Nivel ${n.id} · ${esc(n.nom.es)}</b><small>${ok?"Abierto · toca para entrar":"Se abre al aprobar el examen del nivel "+nivPrevio(n.id)}</small></span></button></section>`}else h+=`<section class="unidad cerrada"><div class="uhead"><span class="uico">${n.ico}</span><span class="ut"><b>Nivel ${n.id} · ${esc(n.nom.es)}</b><small>En preparación</small></span></div></section>`});
+  h+=`<section class="unidad examenN"><button class="uhead" data-a="univel"><span class="uico">${cert?"📜":puede?"🏆":"🔒"}</span><span class="ut"><b>Examen del nivel ${NC()}</b><small>${cert?"Aprobado · ver en Yo":puede?(todas?"Escuchar, leer, escribir y hablar":"Puedes presentarlo ya, sin hacer las unidades"):"Se abre al dominar las 12 unidades"}</small></span></button></section>`;
+  NIV.slice(NIV.findIndex(n=>n.id===NC())+1).forEach(n=>{if(NIVELES[n.id]){const ok=nivAbierto(n.id);h+=`<section class="unidad ${ok?"":"cerrada"}"><button class="uhead" data-a="irNivel" data-n="${n.id}"><span class="uico">${ok?n.ico:"🔒"}</span><span class="ut"><b>Nivel ${n.id} · ${esc(n.nom.es)}</b><small>${ok?"Abierto · toca para entrar":"Se abre al acreditar el examen del nivel "+listaY(nivFaltan(n.id))}</small></span></button></section>`}else h+=`<section class="unidad cerrada"><div class="uhead"><span class="uico">${n.ico}</span><span class="ut"><b>Nivel ${n.id} · ${esc(n.nom.es)}</b><small>En preparación</small></span></div></section>`});
   return h+`</main>`+tabs()};
 /* ---------- pantallas de los ejercicios nuevos ---------- */
 const ejHTMLB=ejHTML;
@@ -925,15 +925,16 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
     EV.res={filas,ap:filas.every(f=>f.ok)};S.exam[NC()]={fecha:hoy(),filas};guarda();V="resNivel";pinta();EV.res.ap?(sBien(),dice("¡Felicidades! Aprobaste el nivel.")):dice("Todavía no. Repasa las lecciones y vuelve a intentarlo.");return}
   if(a==="certA1"){stop();const inp=$("#cNom"),nom=(inp&&inp.value.trim())||"";if(!nom){abreModal(`<h3>Falta tu nombre</h3><p>Escribe tu nombre completo para la constancia.</p><button class="comprobar" data-a="cierraModal">ENTENDIDO</button>`);return}
     S.nom=nom;const d=new Date();CT={nom,niv:NC(),sec:EV.res.filas,eval:EV.nom,fecha:d.toLocaleDateString("es-MX",{year:"numeric",month:"long",day:"numeric"}),folio:"IEC-"+NC()+"-"+folio(nom+NC()+d.toISOString())};
-    S.certs=S.certs.filter(c=>c.niv!==NC());S.certs.push(CT);guarda();pinta("cert");return}
+    S.certs=S.certs.filter(c=>c.niv!==NC());S.certs.push(CT);{const nx=NIV[nIdx(NC())+1];if(nx&&NIVELES[nx.id]&&nivAbierto(nx.id))usarNivel(nx.id)}guarda();pinta("cert");return}
 },true);
 /* la grabación del examen se guarda por pregunta */
 const grabarB=grabar;
 grabar=async function(){await grabarB();const i=L&&L.i;const chk=setInterval(()=>{if(!REC.on){clearInterval(chk);if(L&&REC.url){L.grab=L.grab||{};L.grab[i]=REC.url;if(V==="leccion")pinta()}}},300)};
 /* ubicación: A1 es el nivel publicado; si quedas arriba, puedes presentar el examen A1 directamente */
-resultadoUbica=function(){const n=NIV.find(x=>x.id===S.nivel);V="msg";
-  MSG=S.nivel==="A1"?{ico:n.ico,tit:"Empieza en el nivel A1",txt:"Empezarás desde la unidad 1, a tu ritmo.",lista:n.puedo.es,btn:"Ir a mis lecciones",accion:"casa"}
-   :{ico:n.ico,tit:"Tu nivel estimado es "+n.id,txt:"El curso "+n.id+" está en preparación. Mientras, tienes abiertas todas las unidades de A1 para repasar y puedes presentar el examen del nivel A1 cuando quieras.",btn:"Ir a mis lecciones",accion:"casa"};pinta();dice("Listo. Ya sabemos tu nivel.")};
+resultadoUbica=function(){const n=NIV.find(x=>x.id===S.nivel);V="msg";usarNivel(nivUltimoAbierto());
+  if(S.nivel==="A1")MSG={ico:n.ico,tit:"Empieza en el nivel A1",txt:"Empezarás desde la unidad 1, a tu ritmo.",lista:n.puedo.es,btn:"Ir a mis lecciones",accion:"casa"};
+  else{const f=nivFaltan(S.nivel);MSG={ico:n.ico,tit:"Tu nivel estimado es "+n.id,txt:(f.length?"Para entrar al nivel "+n.id+" presenta y acredita "+(f.length>1?"los exámenes de los niveles ":"el examen del nivel ")+listaY(f)+". Como tu resultado salió alto, puedes presentar cada examen directamente, sin hacer las unidades. Cada examen que apruebes abre el nivel siguiente.":"Ya tienes abierto el nivel "+n.id+".")+(NIVELES[S.nivel]?"":" El curso "+n.id+" está en preparación."),lista:n.puedo.es,btn:"Ir a mis lecciones",accion:"casa"}}
+  pinta();dice("Listo. Ya sabemos tu nivel.")};
 /* repaso: también las traducciones de gramática */
 const repasoEjB=repasoEj;
 repasoEj=function(){const E=repasoEjB().filter(Boolean);const due=Object.entries(S.srs).filter(([k,v])=>k.startsWith("T:")&&v.due<=Date.now()).map(([k])=>k);
@@ -2276,15 +2277,20 @@ function NC(){return S.nc&&NIVELES[S.nc]?S.nc:"A1"}
 function nIdx(id){return NIV.findIndex(n=>n.id===id)}
 function nivPrevio(id){return NIV[nIdx(id)-1].id}
 function nivMayor(){return !!S.nivel&&nIdx(S.nivel)>nIdx(NC())}
-function nivAbierto(id){if(id==="A1")return true;const p=nivPrevio(id);return !!S.certs.find(c=>c.niv===p)||(!!S.nivel&&nIdx(S.nivel)>=nIdx(id))}
+/* un nivel se abre solo al acreditar el examen de TODOS los niveles anteriores */
+function nivCert(id){return !!S.certs.find(c=>c.niv===id)}
+function nivFaltan(id){return NIV.slice(0,nIdx(id)).map(n=>n.id).filter(x=>!nivCert(x))}
+function nivAbierto(id){return id==="A1"||nivCert(id)||nivFaltan(id).length===0}
+function nivUltimoAbierto(){return Object.keys(NIVELES).filter(nivAbierto).pop()}
+function listaY(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1]}
 function usarNivel(n){S.nc=n;A1=NIVELES[n].u;A1RESP=NIVELES[n].r;A1LECT=NIVELES[n].l;ABIERTA=null;guarda()}
 function selNivel(){const ab=Object.keys(NIVELES).filter(nivAbierto);if(ab.length<2)return "";
   return `<div class="fila" style="justify-content:center;margin:0 0 8px">${ab.map(n=>`<button class="b2 ${n===NC()?"sel":""}" data-a="irNivel" data-n="${n}">${n===NC()?"● ":""}Nivel ${n}</button>`).join("")}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;
   if(b.dataset.a==="irNivel"){e.stopImmediatePropagation();const n=b.dataset.n;
-    if(!nivAbierto(n)){abreModal(`<h3>Nivel cerrado</h3><p>El nivel ${n} se abre al aprobar el examen del nivel ${nivPrevio(n)} y obtener tu constancia.</p><button class="comprobar" data-a="cierraModal">ENTENDIDO</button>`);return}
+    if(!nivAbierto(n)){const f=nivFaltan(n);abreModal(`<h3>Nivel ${n} cerrado</h3><p>Para entrar al nivel ${n} primero debes presentar y acreditar ${f.length>1?"los exámenes de los niveles":"el examen del nivel"} ${listaY(f)}.</p>${nivMayor()?`<p>Como tu examen de ubicación salió más alto, puedes presentar cada examen directamente, sin hacer las unidades.</p>`:""}<button class="comprobar" data-a="cierraModal">ENTENDIDO</button>`);return}
     usarNivel(n);pinta("casa");dice(n==="A1"?"Nivel A1.":"Bienvenido al nivel "+n+".");}},true);
-if(S.nc&&NIVELES[S.nc]&&nivAbierto(S.nc))usarNivel(S.nc);else if(!S.nc&&S.nivel&&S.nivel!=="A1"&&NIVELES[S.nivel])usarNivel(S.nivel);
+if(S.nc&&NIVELES[S.nc]&&nivAbierto(S.nc))usarNivel(S.nc);else usarNivel(nivUltimoAbierto());
 window.__usarNivel=usarNivel;
 window.__es.push("Nivel A1.","Bienvenido al nivel A2.","Bienvenido al nivel B1.","Bienvenido al nivel B2.","Bienvenido al nivel C1.","Listo. Ya sabemos tu nivel.");
 /* sinónimos de B1 a C1: no se ponen como distractor uno del otro y se aceptan al escribir */
@@ -2296,10 +2302,9 @@ CONTR.push([/\b(i|you|we|they|he|she|it|that|there)'ll\b/g,"$1 will"],[/\b(you|w
 /* traducción: si la frase en español no es pregunta, el modelo no lleva signo de interrogación */
 itTrad=function(t){const o={t:"trad",es:t[0],acc:t[1],en:bonito(t[1][0])};if(!/[¿?]/.test(t[0]))o.en=o.en.replace(/\?$/,".");return o};
 /* ubicación: si el nivel ya está publicado, se abren los anteriores y se empieza ahí */
-resultadoUbica=function(){const n=NIV.find(x=>x.id===S.nivel);V="msg";
+resultadoUbica=function(){const n=NIV.find(x=>x.id===S.nivel);V="msg";usarNivel(nivUltimoAbierto());
   if(S.nivel==="A1")MSG={ico:n.ico,tit:"Empieza en el nivel A1",txt:"Empezarás desde la unidad 1, a tu ritmo.",lista:n.puedo.es,btn:"Ir a mis lecciones",accion:"casa"};
-  else if(NIVELES[S.nivel]){usarNivel(S.nivel);MSG={ico:n.ico,tit:"Tu nivel estimado es "+n.id,txt:"Empezarás en el nivel "+n.id+". También tienes abiertos los niveles anteriores para repasar cuando quieras.",lista:n.puedo.es,btn:"Ir a mis lecciones",accion:"casa"}}
-  else{const ult=Object.keys(NIVELES).pop();usarNivel(ult);MSG={ico:n.ico,tit:"Tu nivel estimado es "+n.id,txt:"El curso "+n.id+" está en preparación. Mientras, tienes abiertos todos los niveles hasta el "+ult+" para repasar.",btn:"Ir a mis lecciones",accion:"casa"}}
+  else{const f=nivFaltan(S.nivel);MSG={ico:n.ico,tit:"Tu nivel estimado es "+n.id,txt:(f.length?"Para entrar al nivel "+n.id+" presenta y acredita "+(f.length>1?"los exámenes de los niveles ":"el examen del nivel ")+listaY(f)+". Como tu resultado salió alto, puedes presentar cada examen directamente, sin hacer las unidades. Cada examen que apruebes abre el nivel siguiente.":"Ya tienes abierto el nivel "+n.id+".")+(NIVELES[S.nivel]?"":" El curso "+n.id+" está en preparación."),lista:n.puedo.es,btn:"Ir a mis lecciones",accion:"casa"}}
   pinta();dice("Listo. Ya sabemos tu nivel.")};
 /* ====== Repasa antes: lo más importante de cada unidad, junto a cada unidad ====== */
 let REPU=null;
