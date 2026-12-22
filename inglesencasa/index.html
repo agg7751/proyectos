@@ -2916,7 +2916,7 @@ var POL_VER=2;/* al cambiar este número se reinicia el avance de todos (inicio 
     if(document.querySelector(".poliVid"))return;
     var d=document.createElement("div");d.className="poliVid";
     d.innerHTML='<video src="'+PA+'bienvenida.mp4" poster="'+PA+'bienvenida.jpg" controls playsinline preload="metadata"></video>'+
-      '<div class="fila"><button class="no" data-p="cierraVid">✕ Cerrar</button></div>';
+      '<div class="fila"><button class="no" data-poli="cierraVid">✕ Cerrar</button></div>';
     document.body.appendChild(d);
     var v=d.querySelector("video");
     try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
@@ -2924,16 +2924,16 @@ var POL_VER=2;/* al cambiar este número se reinicia el avance de todos (inicio 
     try{localStorage.setItem("polVidVisto","1")}catch(e){}
   };
   function cierraVid(){var d=document.querySelector(".poliVid");if(!d)return;var v=d.querySelector("video");try{v.pause()}catch(e){}d.remove()}
-  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p]");if(!b)return;e.stopPropagation();
-    if(b.dataset.p==="video")poliVideo();else if(b.dataset.p==="cierraVid")cierraVid()},true);
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-poli]");if(!b)return;e.stopPropagation();
+    if(b.dataset.poli==="video")poliVideo();else if(b.dataset.poli==="cierraVid")cierraVid()},true);
   function img(src,cls){return '<img class="'+cls+'" src="'+src+'" alt="Poli">'}
   function decora(){
     var a=document.getElementById("app");if(!a)return;
-    if(V==="registro"){var m=a.querySelector(".mascota img");if(m&&m.src.indexOf("/poli/")<0){m.src=IMG.hola;m.alt="Poli";m.style.objectFit="contain";m.style.borderRadius="0";m.style.background="none";m.style.border="none";m.style.boxShadow="none";m.style.width="150px";m.style.height="150px";var mm=m.parentNode;mm.style.border="none";mm.style.background="none";mm.style.boxShadow="none";mm.style.width="auto";mm.style.height="auto"}
-      if(!a.querySelector(".poliVerReg")){var h=a.querySelector("h1");if(h)h.insertAdjacentHTML("afterend",'<div class="poliVerReg" style="text-align:center"><button class="poliVer" data-p="video">▶ Conoce a Poli</button></div>')}}
+    if(V==="registro"||V==="inicio"){var m=a.querySelector(".mascota img");if(m&&m.src.indexOf("/poli/")<0){m.src=IMG.hola;m.alt="Poli";m.style.objectFit="contain";m.style.borderRadius="0";m.style.background="none";m.style.border="none";m.style.boxShadow="none";m.style.width="150px";m.style.height="150px";var mm=m.parentNode;mm.style.border="none";mm.style.background="none";mm.style.boxShadow="none";mm.style.width="auto";mm.style.height="auto"}
+      if(!a.querySelector(".poliVerReg")){var h=a.querySelector("h1");if(h)h.insertAdjacentHTML("afterend",'<div class="poliVerReg" style="text-align:center"><button class="poliVer" data-poli="video">▶ Conoce a Poli</button></div>')}}
     if((V==="casa"||V==="tab")&&(typeof TAB==="undefined"||TAB==="aprender")&&!a.querySelector(".poliCard")){
       var top=a.querySelector("header.top");var n=nombre();
-      var html='<div class="poliCard">'+img(KID?IMG.mochila:IMG.hola,"")+'<div><b>¡Hola'+(n?", "+esc2(n):"")+"! Soy Poli.</b><small>"+(KID?"¡Vamos a aprender inglés jugando!":"Te acompaño en cada lección.")+'</small><button class="poliVer" data-p="video">▶ Video de bienvenida</button></div></div>';
+      var html='<div class="poliCard">'+img(KID?IMG.mochila:IMG.hola,"")+'<div><b>¡Hola'+(n?", "+esc2(n):"")+"! Soy Poli.</b><small>"+(KID?"¡Vamos a aprender inglés jugando!":"Te acompaño en cada lección.")+'</small><button class="poliVer" data-poli="video">▶ Video de bienvenida</button></div></div>';
       if(top)top.insertAdjacentHTML("afterend",html);else a.insertAdjacentHTML("afterbegin",html)}
     if(V==="msg"&&typeof MSG!=="undefined"&&MSG&&(MSG.ico==="🏆"||MSG.ico==="🎯")){var bg=a.querySelector(".bienv .big");if(bg&&!bg.querySelector("img"))bg.innerHTML=img(IMG.medalla,"poliBig poliMed")}
     if(V==="fin"){var bf=a.querySelector(".bienv .big");if(bf&&!bf.querySelector("img"))bf.innerHTML=img(IMG.medalla,"poliBig poliMed")}
