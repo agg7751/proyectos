@@ -2514,6 +2514,65 @@ const casaB6=VIEWS.casa;VIEWS.casa=()=>{let h=casaB6();if(S.perfil==="nino")retu
 AYUDA.saberMas=["Aquí están las palabras más usadas del inglés para tu nivel, en grupos de 20.","Es opcional: no cuenta para avanzar en las unidades.","Una palabra cuenta como aprendida cuando la contestas bien dos veces."];
 AYUDA.pJuego=["Escucha con 🔊 y contesta.","En el dictado ves el significado para saber cuál palabra es."];
 const est7=document.createElement("style");est7.textContent=`.fb{border-radius:14px;padding:12px;margin-top:12px;font-size:17px;line-height:1.45}.fb.bien{background:var(--okb);color:var(--ok2)}.fb.mal{background:var(--malb);color:var(--mal)}.fb b{color:var(--tx)}.frase{display:block;font-weight:400;color:var(--tx2,#555);margin-top:2px}.frase .enw{font-weight:700}p.frase{font-size:18px;margin:4px 0 0}`;document.head.appendChild(est7);
+</script><script>/* ====== Usuario por alumno: registro, respaldo de avance en el Drive del maestro y constancias ====== */
+var POL_URL="";/* dirección del receptor en el Drive del maestro (se llena al instalarlo) */
+var POL_VER=2;/* al cambiar este número se reinicia el avance de todos (inicio con usuario) */
+(function(){
+  function aleat(n,abc){var s="",c=window.crypto&&crypto.getRandomValues?crypto.getRandomValues(new Uint32Array(n)):null;for(var i=0;i<n;i++)s+=abc[(c?c[i]:Math.floor(Math.random()*4294967296))%abc.length];return s}
+  function baseNom(nom){var p=nom.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean);return (p[0]||"alumno").slice(0,6)+((p[1]||"x")[0])}
+  function equipo(){var u=navigator.userAgent;return /iPhone|iPad/.test(u)?"iPhone":/Android/.test(u)?"Android":"Computadora"}
+  function limpio(){return {hechas:{},srs:{},certs:[],xp:0,racha:{n:0,ult:null},oido:{},pruebas:{},exam:{},memo:{},pal:{},tw:{},diag:null}}
+  /* reinicio único: quien no tenga usuario empieza de cero */
+  if(!S.cuenta||S.cuenta.ver!==POL_VER){S=limpio();try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}V="registro";setTimeout(function(){if(typeof usarNivel==="function"&&typeof NIVELES!=="undefined"){usarNivel("A1");delete S.nc;guardaB()}pinta("registro")},0)}
+  window.polResumen=function(){var nc=typeof NC==="function"?NC():"A1";return {nivel:nc,ubicacion:S.nivel||"",lecciones:Object.keys(S.hechas||{}).length,unidades:Object.keys(S.pruebas||{}).filter(function(k){return S.pruebas[k]&&S.pruebas[k].ok}).length,constancias:(S.certs||[]).map(function(c){return c.niv}).join(", "),puntos:S.xp||0}};
+  function datosParaRespaldo(){var d=JSON.parse(JSON.stringify(S));delete d.cuenta;var t=JSON.stringify(d);if(t.length>40000){delete d.srs;t=JSON.stringify(d)}return d}
+  function envia(obj,cb){if(!POL_URL||!navigator.onLine){cb&&cb(null);return}
+    fetch(POL_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj)}).then(function(r){return r.json()}).then(function(j){cb&&cb(j)}).catch(function(){cb&&cb(null)})}
+  var tSync=null,enviando=false;
+  window.polSync=function(){if(!S.cuenta||!POL_URL||enviando)return;enviando=true;var c=S.cuenta;
+    var msg=c.pendiente?{accion:"alta",usuario:c.u,contrasena:c.p,nombre:c.nom,equipo:c.eq,fecha:c.f}:{accion:"sync",usuario:c.u,token:c.tok,resumen:polResumen(),datos:datosParaRespaldo()};
+    envia(msg,function(j){enviando=false;if(!j||!j.ok){if(j&&j.error==="token"){S.cuenta.otro=true;guardaB()}return}
+      if(c.pendiente){c.u=j.usuario;c.tok=j.token;delete c.p;delete c.pendiente;guardaB();setTimeout(polSync,500)}})};
+  function guardaB(){try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}}
+  var ultimo="";setInterval(function(){if(!S.cuenta)return;var t=JSON.stringify(S);if(t!==ultimo){ultimo=t;polSync()}},15000);
+  window.addEventListener("online",function(){polSync()});
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")polSync()});
+  /* pantallas */
+  VIEWS.registro=function(){return `<div class="bienv"><div class="mascota"><img src="${AVATAR}" alt=""></div><h1>Polingua</h1>
+    <p class="sub">Para guardar tu avance y darte tu constancia de nivel, primero genera tu usuario.</p>
+    <label class="etq" for="regNom">Tu nombre completo</label><input id="regNom" class="escribe" maxlength="70" autocomplete="name" placeholder="Nombre y apellidos" value="${esc((window.REGNOM)||"")}">
+    ${window.REGERR?`<p class="nota" style="color:#B91C1C">${esc(REGERR)}</p>`:""}
+    <button class="comprobar" style="margin-top:14px" data-a="regGen">GENERAR MI USUARIO</button>
+    <button class="txt" data-a="regYa">Ya tengo usuario</button></div>`};
+  VIEWS.regEntrar=function(){return `<div class="bienv"><div class="mascota"><img src="${AVATAR}" alt=""></div><h2>Entrar con mi usuario</h2>
+    <p class="sub">Si cambiaste de celular, pídele a tu maestro tu usuario y tu contraseña.</p>
+    <input id="regU" class="escribe" autocapitalize="none" autocomplete="username" placeholder="Usuario"><input id="regP" class="escribe" style="margin-top:10px" autocapitalize="none" autocomplete="current-password" placeholder="Contraseña">
+    ${window.REGERR?`<p class="nota" style="color:#B91C1C">${esc(REGERR)}</p>`:""}
+    <button class="comprobar" style="margin-top:14px" data-a="regEntrar">ENTRAR</button><button class="txt" data-a="regVolver">Regresar</button></div>`};
+  VIEWS.regListo=function(){var m=window.REGOK||{};return `<div class="bienv"><div class="big">${m.ico||"🎉"}</div><h2>${esc(m.tit||"")}</h2><p class="sub">${esc(m.txt||"")}</p><button class="comprobar" data-a="regSigue">CONTINUAR</button></div>`};
+  document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a;
+    if(a==="regGen"){e.stopImmediatePropagation();var i=$("#regNom"),nom=(i&&i.value||"").replace(/\s+/g," ").trim();window.REGNOM=nom;
+      if(nom.split(" ").length<2||nom.length<5){window.REGERR="Escribe tu nombre y al menos un apellido.";pinta();return}
+      window.REGERR="";S=limpio();S.nom=nom;S.cuenta={ver:POL_VER,nom:nom,u:baseNom(nom)+aleat(4,"0123456789"),p:aleat(6,"abcdefghjkmnpqrstuvwxyz23456789"),eq:equipo(),f:new Date().toISOString(),pendiente:true};
+      guardaB();polSync();window.REGOK={ico:"🎉",tit:"¡Listo, "+nom.split(" ")[0]+"!",txt:"Ya tienes tu usuario. Tu maestro lo tiene guardado; si algún día cambias de celular, pídeselo para recuperar tu avance.",ir:"inicio"};pinta("regListo");return}
+    if(a==="regYa"){e.stopImmediatePropagation();window.REGERR="";pinta("regEntrar");return}
+    if(a==="regVolver"){e.stopImmediatePropagation();window.REGERR="";pinta("registro");return}
+    if(a==="regEntrar"){e.stopImmediatePropagation();var u=($("#regU").value||"").trim().toLowerCase(),p=($("#regP").value||"").trim().toLowerCase();
+      if(!u||!p){window.REGERR="Escribe tu usuario y tu contraseña.";pinta();return}
+      if(!POL_URL||!navigator.onLine){window.REGERR="Necesitas internet para entrar con tu usuario.";pinta();return}
+      b.disabled=true;b.textContent="Entrando…";
+      envia({accion:"entrar",usuario:u,contrasena:p},function(j){if(!j){window.REGERR="No se pudo conectar. Revisa tu internet e inténtalo otra vez.";pinta();return}
+        if(!j.ok){window.REGERR="Usuario o contraseña incorrectos.";pinta();return}
+        var d=j.datos||{};S=Object.assign(limpio(),d);S.racha=S.racha||{n:0,ult:null};S.nom=j.nombre;S.cuenta={ver:POL_VER,nom:j.nombre,u:j.usuario,tok:j.token,eq:equipo()};guardaB();
+        if(typeof NIVELES!=="undefined"&&S.nc&&NIVELES[S.nc]&&typeof usarNivel==="function")usarNivel(S.nc);
+        window.REGOK={ico:"👋",tit:"¡Hola de nuevo, "+j.nombre.split(" ")[0]+"!",txt:"Recuperamos tu avance.",ir:S.perfil?"casa":"inicio"};pinta("regListo")});return}
+    if(a==="regSigue"){e.stopImmediatePropagation();var ir=(window.REGOK||{}).ir||"inicio";if(ir==="casa")irCasa();else pinta("inicio");return}
+    if(a==="borrarYa"){var cu=S.cuenta,nm=S.nom;setTimeout(function(){S=Object.assign(limpio(),S);S.cuenta=cu;S.nom=nm;guardaB();pinta()},0)}
+  },true);
+  /* la constancia lleva el nombre registrado */
+  document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||!S.cuenta)return;if(b.dataset.a==="certA1"){var i=$("#cNom");if(i&&!i.value.trim())i.value=S.cuenta.nom}},true);
+  if(S.cuenta&&S.cuenta.pendiente)setTimeout(polSync,3000);
+})();
 </script><script>/* ====== Instalar la app: guía para iPhone (Safari) y Android ====== */
 (function(){
   var ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
