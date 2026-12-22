@@ -2894,6 +2894,58 @@ var POL_VER=2;/* al cambiar este número se reinicia el avance de todos (inicio 
   document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||!S.cuenta)return;if(b.dataset.a==="certA1"){var i=$("#cNom");if(i&&!i.value.trim())i.value=S.cuenta.nom}},true);
   if(S.cuenta&&S.cuenta.pendiente)setTimeout(polSync,3000);
 })();
+</script><script>/* ====== Poli, la mascota de Polingua ====== */
+(function(){
+  var PA="/inglesencasa/poli/",KID=(typeof KIDS!=="undefined");
+  var IMG={hola:PA+"hola.webp",lee:PA+"lee.webp",mochila:PA+"mochila.webp",medalla:PA+"medalla.webp"};
+  var st=document.createElement("style");
+  st.textContent=".poliCard{display:flex;align-items:center;gap:12px;margin:12px 14px 4px;padding:10px 12px;background:linear-gradient(135deg,#ECFDF5,#EFF6FF);border:2px solid #C7D2FE;border-radius:18px}"+
+  ".poliCard img{width:74px;height:74px;object-fit:contain;flex:none}.poliCard div{flex:1;min-width:0}.poliCard b{display:block;font-size:17px;color:#1E3A8A}.poliCard small{display:block;color:#475569;font-size:14px;margin-top:2px}"+
+  ".poliVer{margin-top:8px;background:#F97316;color:#fff;border:none;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;font-family:inherit}"+
+  ".poliBig{width:170px;max-width:60%;height:auto;display:block;margin:0 auto;animation:poliSalta .9s ease-out}.poliMed{width:190px}"+
+  ".poliTop{display:block;width:120px;height:auto;margin:6px auto 0}"+
+  "@keyframes poliSalta{0%{transform:scale(.6) translateY(30px);opacity:0}60%{transform:scale(1.06) translateY(-6px);opacity:1}100%{transform:none}}"+
+  ".poliVid{position:fixed;inset:0;z-index:99;background:#0B1437;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}"+
+  ".poliVid video{width:100%;max-width:420px;max-height:78vh;border-radius:16px;background:#000}"+
+  ".poliVid .fila{display:flex;gap:10px;margin-top:14px}.poliVid button{border:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:16px;font-family:inherit}"+
+  ".poliVid .ok{background:#F97316;color:#fff}.poliVid .no{background:#fff;color:#0B1437}";
+  document.head.appendChild(st);
+  function nombre(){var n=(S&&S.cuenta&&S.cuenta.nom)||(S&&S.nom)||"";return n.split(" ")[0]||""}
+  function esc2(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  window.poliVideo=function(){
+    if(document.querySelector(".poliVid"))return;
+    var d=document.createElement("div");d.className="poliVid";
+    d.innerHTML='<video src="'+PA+'bienvenida.mp4" poster="'+PA+'bienvenida.jpg" controls playsinline preload="metadata"></video>'+
+      '<div class="fila"><button class="no" data-p="cierraVid">✕ Cerrar</button></div>';
+    document.body.appendChild(d);
+    var v=d.querySelector("video");
+    try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+    v.addEventListener("ended",function(){var b=d.querySelector(".no");if(b)b.textContent="Continuar ▶"});
+    try{localStorage.setItem("polVidVisto","1")}catch(e){}
+  };
+  function cierraVid(){var d=document.querySelector(".poliVid");if(!d)return;var v=d.querySelector("video");try{v.pause()}catch(e){}d.remove()}
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-p]");if(!b)return;e.stopPropagation();
+    if(b.dataset.p==="video")poliVideo();else if(b.dataset.p==="cierraVid")cierraVid()},true);
+  function img(src,cls){return '<img class="'+cls+'" src="'+src+'" alt="Poli">'}
+  function decora(){
+    var a=document.getElementById("app");if(!a)return;
+    if(V==="registro"){var m=a.querySelector(".mascota img");if(m&&m.src.indexOf("/poli/")<0){m.src=IMG.hola;m.alt="Poli";m.style.objectFit="contain";m.style.borderRadius="0";m.style.background="none";m.style.border="none";m.style.boxShadow="none";m.style.width="150px";m.style.height="150px";var mm=m.parentNode;mm.style.border="none";mm.style.background="none";mm.style.boxShadow="none";mm.style.width="auto";mm.style.height="auto"}
+      if(!a.querySelector(".poliVerReg")){var h=a.querySelector("h1");if(h)h.insertAdjacentHTML("afterend",'<div class="poliVerReg" style="text-align:center"><button class="poliVer" data-p="video">▶ Conoce a Poli</button></div>')}}
+    if((V==="casa"||V==="tab")&&(typeof TAB==="undefined"||TAB==="aprender")&&!a.querySelector(".poliCard")){
+      var top=a.querySelector("header.top");var n=nombre();
+      var html='<div class="poliCard">'+img(KID?IMG.mochila:IMG.hola,"")+'<div><b>¡Hola'+(n?", "+esc2(n):"")+"! Soy Poli.</b><small>"+(KID?"¡Vamos a aprender inglés jugando!":"Te acompaño en cada lección.")+'</small><button class="poliVer" data-p="video">▶ Video de bienvenida</button></div></div>';
+      if(top)top.insertAdjacentHTML("afterend",html);else a.insertAdjacentHTML("afterbegin",html)}
+    if(V==="msg"&&typeof MSG!=="undefined"&&MSG&&(MSG.ico==="🏆"||MSG.ico==="🎯")){var bg=a.querySelector(".bienv .big");if(bg&&!bg.querySelector("img"))bg.innerHTML=img(IMG.medalla,"poliBig poliMed")}
+    if(V==="fin"){var bf=a.querySelector(".bienv .big");if(bf&&!bf.querySelector("img"))bf.innerHTML=img(IMG.medalla,"poliBig poliMed")}
+    if(V==="resNivel"&&typeof EV!=="undefined"&&EV.res&&EV.res.ap&&!a.querySelector(".poliBig")){var c=a.querySelector(".bienv")||a.querySelector("main")||a;c.insertAdjacentHTML("afterbegin",img(IMG.medalla,"poliBig poliMed"))}
+    if((V==="regListo"||V==="diagRes")&&!a.querySelector(".poliBig")){var c2=a.querySelector(".bienv")||a.querySelector("main");if(c2){var bb=c2.querySelector(".big");if(bb)bb.innerHTML=img(IMG.hola,"poliBig");else c2.insertAdjacentHTML("afterbegin",img(IMG.hola,"poliBig"))}}
+    if((V==="saberMas"||V==="tallerMenu")&&!a.querySelector(".poliTop")){var hh=a.querySelector("main.panel");if(hh)hh.insertAdjacentHTML("afterbegin",img(IMG.lee,"poliTop"))}
+  }
+  var p0=pinta;
+  pinta=function(v){var r=p0.apply(this,arguments);try{decora()}catch(e){}return r};
+  try{decora()}catch(e){}
+  try{if(!KID&&!localStorage.getItem("polVidVisto")&&(V==="registro"||V==="casa"||V==="inicio"))setTimeout(poliVideo,600)}catch(e){}
+})();
 </script><script>/* ====== Instalar la app: guía para iPhone (Safari) y Android ====== */
 (function(){
   var ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
