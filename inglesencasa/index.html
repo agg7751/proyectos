@@ -2509,4 +2509,48 @@ const casaB6=VIEWS.casa;VIEWS.casa=()=>{let h=casaB6();if(S.perfil==="nino")retu
 AYUDA.saberMas=["Aquí están las palabras más usadas del inglés para tu nivel, en grupos de 20.","Es opcional: no cuenta para avanzar en las unidades.","Una palabra cuenta como aprendida cuando la contestas bien dos veces."];
 AYUDA.pJuego=["Escucha con 🔊 y contesta.","En el dictado ves el significado para saber cuál palabra es."];
 const est7=document.createElement("style");est7.textContent=`.fb{border-radius:14px;padding:12px;margin-top:12px;font-size:17px;line-height:1.45}.fb.bien{background:var(--okb);color:var(--ok2)}.fb.mal{background:var(--malb);color:var(--mal)}.fb b{color:var(--tx)}.frase{display:block;font-weight:400;color:var(--tx2,#555);margin-top:2px}.frase .enw{font-weight:700}p.frase{font-size:18px;margin:4px 0 0}`;document.head.appendChild(est7);
+</script><script>/* ====== Instalar la app: guía para iPhone (Safari) y Android ====== */
+(function(){
+  var ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var instalada=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  var dentroApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|TikTok|Snapchat|GSA\//.test(ua);
+  var safari=ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)&&!dentroApp;
+  var promptEv=null;
+  function lee(){try{return localStorage.getItem("polInstNo")==="1"}catch(e){return false}}
+  function guarda(){try{localStorage.setItem("polInstNo","1")}catch(e){}}
+  var css=document.createElement("style");
+  css.textContent=".instB{position:fixed;left:10px;right:10px;bottom:12px;z-index:9998;background:#1E1B4B;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:15px}.instB b{flex:1}.instB button{border:0;border-radius:12px;padding:9px 12px;font-weight:700;font-size:14px}.instB .si{background:#F59E0B;color:#1E1B4B}.instB .no{background:transparent;color:#C7D2FE}"+
+  ".instM{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.6);display:flex;align-items:flex-end;justify-content:center}.instM .caja{background:#fff;color:#111827;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px 26px;max-height:90vh;overflow:auto}.instM h3{margin:0 0 6px;font-size:21px}.instM p{margin:6px 0;color:#374151}.instM ol{padding-left:0;list-style:none;margin:14px 0}.instM li{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-size:16px;line-height:1.35}.instM .n{flex:none;width:30px;height:30px;border-radius:50%;background:#4F46E5;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}.instM .ic{display:inline-flex;vertical-align:middle;background:#EEF2FF;border-radius:8px;padding:2px 6px;margin:0 2px}.instM .nota{background:#FEF3C7;border-radius:12px;padding:10px 12px;font-size:14px}.instM .cerrar{width:100%;margin-top:8px;border:0;border-radius:14px;padding:14px;background:#4F46E5;color:#fff;font-weight:800;font-size:16px}";
+  document.head.appendChild(css);
+  var shareSVG='<svg width="18" height="20" viewBox="0 0 18 22" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V2M4.5 6.5 9 2l4.5 4.5"/><path d="M6 9H3v11h12V9h-3"/></svg>';
+  var masSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>';
+  function guia(){cierraB();var d=document.createElement("div");d.className="instM";var h;
+    if(ios&&!safari){h='<h3>📲 Instalar Polingua en tu iPhone</h3><p>Para instalarla, la página debe estar abierta en <b>Safari</b>.</p><ol>'+
+      '<li><span class="n">1</span><span>Toca los tres puntos o el menú de esta app y elige <b>«Abrir en Safari»</b>.</span></li>'+
+      '<li><span class="n">2</span><span>Si no aparece esa opción, copia este link y pégalo en Safari:<br><b>'+location.href.split("?")[0]+'</b></span></li>'+
+      '<li><span class="n">3</span><span>Ya en Safari, vuelve a tocar «Instalar» y sigue los pasos.</span></li></ol>';}
+    else if(ios){h='<h3>📲 Instalar Polingua en tu iPhone</h3><p>Hazlo una sola vez y te quedará el ícono en tu pantalla de inicio, como cualquier app.</p><ol>'+
+      '<li><span class="n">1</span><span>Toca el botón <b>Compartir</b> <span class="ic">'+shareSVG+'</span> en la barra de Safari (abajo o arriba). Si no lo ves, toca primero <b>···</b> y luego <b>Compartir</b>.</span></li>'+
+      '<li><span class="n">2</span><span>Desliza la lista hacia arriba y toca <b>«Agregar a inicio»</b> <span class="ic">'+masSVG+'</span>.</span></li>'+
+      '<li><span class="n">3</span><span>Deja el nombre <b>Polingua</b> y toca <b>«Agregar»</b>, arriba a la derecha.</span></li>'+
+      '<li><span class="n">4</span><span>Cierra Safari y abre Polingua desde su ícono en tu pantalla de inicio.</span></li></ol>'+
+      '<p class="nota">💡 Necesitas internet la primera vez. Tus avances se guardan en este iPhone: usa siempre el mismo celular y el ícono instalado.</p>';}
+    else{h='<h3>📲 Instalar Polingua en tu celular</h3><p>Hazlo una sola vez y te quedará el ícono en tu pantalla de inicio.</p><ol>'+
+      '<li><span class="n">1</span><span>Abre esta página en <b>Chrome</b>, con internet.</span></li>'+
+      '<li><span class="n">2</span><span>Toca los tres puntos <b>⋮</b> de arriba a la derecha.</span></li>'+
+      '<li><span class="n">3</span><span>Toca <b>«Instalar app»</b> o <b>«Agregar a pantalla principal»</b> y luego <b>«Instalar»</b>.</span></li>'+
+      '<li><span class="n">4</span><span>Abre Polingua desde su ícono en tu pantalla de inicio.</span></li></ol>'+
+      '<p class="nota">💡 Si dice «No se puede instalar», revisa que tengas internet y vuelve a abrir la página.</p>';}
+    d.innerHTML='<div class="caja">'+h+'<button class="cerrar">Cerrar</button></div>';
+    d.addEventListener("click",function(e){if(e.target===d||e.target.classList.contains("cerrar"))d.remove()});document.body.appendChild(d)}
+  function cierraB(){var b=document.querySelector(".instB");b&&b.remove()}
+  function barra(){if(instalada||lee()||document.querySelector(".instB"))return;var b=document.createElement("div");b.className="instB";
+    b.innerHTML='<span style="font-size:22px">📲</span><b>Instala Polingua en tu celular</b><button class="si">Instalar</button><button class="no">✕</button>';
+    b.querySelector(".si").onclick=function(){if(promptEv){promptEv.prompt();promptEv.userChoice.then(function(){promptEv=null;cierraB()})}else guia()};
+    b.querySelector(".no").onclick=function(){guarda();cierraB()};document.body.appendChild(b);setTimeout(function(){b.remove()},20000)}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();promptEv=e;barra()});
+  window.addEventListener("appinstalled",function(){instalada=true;cierraB()});
+  window.guiaInstalar=guia;
+  if(!instalada)setTimeout(function(){if(ios||!promptEv)barra()},2500);
+})();
 </script></body></html>
