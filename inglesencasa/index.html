@@ -2514,6 +2514,73 @@ const casaB6=VIEWS.casa;VIEWS.casa=()=>{let h=casaB6();if(S.perfil==="nino")retu
 AYUDA.saberMas=["Aquí están las palabras más usadas del inglés para tu nivel, en grupos de 20.","Es opcional: no cuenta para avanzar en las unidades.","Una palabra cuenta como aprendida cuando la contestas bien dos veces."];
 AYUDA.pJuego=["Escucha con 🔊 y contesta.","En el dictado ves el significado para saber cuál palabra es."];
 const est7=document.createElement("style");est7.textContent=`.fb{border-radius:14px;padding:12px;margin-top:12px;font-size:17px;line-height:1.45}.fb.bien{background:var(--okb);color:var(--ok2)}.fb.mal{background:var(--malb);color:var(--mal)}.fb b{color:var(--tx)}.frase{display:block;font-weight:400;color:var(--tx2,#555);margin-top:2px}.frase .enw{font-weight:700}p.frase{font-size:18px;margin:4px 0 0}`;document.head.appendChild(est7);
+/* ====== Revisión automática de pronunciación y conversación (reconocimiento de voz del celular) ====== */
+const RECO=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const EN_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let RECO_ACT=null;
+function escuchaVoz(cb){
+  if(!RECO)return cb("nosoporta");
+  try{RECO_ACT&&RECO_ACT.abort()}catch(e){}
+  try{callar()}catch(e){}
+  const r=new RECO();RECO_ACT=r;r.lang="en-US";r.interimResults=false;r.maxAlternatives=5;r.continuous=false;
+  let hecho=false,to=null;const fin=(err,alts)=>{if(hecho)return;hecho=true;clearTimeout(to);try{r.abort()}catch(e){}if(RECO_ACT===r)RECO_ACT=null;cb(err,alts)};
+  r.onresult=ev=>{const res=ev.results[0],a=[];for(let i=0;i<res.length;i++)a.push(res[i].transcript);fin(null,a)};
+  r.onerror=ev=>fin(ev.error||"error");
+  r.onend=()=>fin("nada");
+  to=setTimeout(()=>fin("tiempo"),9000);
+  try{r.start()}catch(e){fin("error")}
+}
+const NUMS=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
+function palPron(s){return normT(String(s||"").replace(/\b(\d{1,2})\b/g,(m,n)=>+n<=20?NUMS[+n]:m).replace(/%/g," percent")).split(" ").filter(Boolean)}
+/* alinea la frase meta con lo que se oyó y marca cada palabra */
+function comparaPron(meta,alts){const M=palPron(meta);let best={ok:M.map(()=>false),score:0,oido:""};
+  for(const a of alts||[]){const H=palPron(a),n=M.length,m=H.length;
+    const igual=(x,y)=>x===y||(x.length>=4&&y.length>=4&&lev(x,y)<=1);
+    const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=igual(M[i],H[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+    const ok=M.map(()=>false);let i=0,j=0;while(i<n&&j<m){if(igual(M[i],H[j])){ok[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+    const sc=n?ok.filter(Boolean).length/n:0;if(sc>best.score)best={ok,score:sc,oido:a}}
+  best.pal=M;return best}
+function msgPron(sc){return sc>=0.9?["bien","¡Excelente pronunciación! Se entendió todo."]:sc>=0.6?["casi","¡Bien! Repite las palabras en rojo."]:["mal","No se entendió bien. Escucha otra vez y repite despacio."]}
+function cajaPron(meta,libre){const P=L.pron||{};let h=`<div class="pron">`;
+  if(!RECO)return h+`<p class="nota">🎙️ Para que la app revise tu pronunciación, abre Polingua en Chrome (Android) o Safari (iPhone).</p></div>`;
+  h+=`<button class="b2 ancho" data-a="pronRev" ${P.est==="oye"?"disabled":""}>${P.est==="oye"?"🔴 Te escucho… habla ahora":"🗣️ "+(libre?"Revisar mi respuesta":"Revisar mi pronunciación")}</button>`;
+  if(P.est==="res"&&P.err)h+=`<p class="nota">${P.err==="not-allowed"||P.err==="service-not-allowed"?"Tu celular no dio permiso al micrófono. Actívalo en los permisos del navegador.":P.err==="nosoporta"?"Este navegador no revisa pronunciación.":"No te escuché. Toca el botón y habla en cuanto aparezca 🔴."}</p>`;
+  else if(P.est==="res"&&libre)h+=`<div class="pronR bien"><b>Te entendí:</b><p class="en">«${esc(P.oido)}»</p><small>${palPron(P.oido).length>=3?"¡Se entiende tu respuesta! Compárala con el ejemplo.":"Intenta decir una frase completa."}</small></div>`;
+  else if(P.est==="res"){const c=comparaPron(meta,P.alts),[cl,tx]=msgPron(c.score);
+    h+=`<div class="pronR ${cl}"><b>${tx}</b><p class="en">${c.pal.map((w,i)=>`<span class="${c.ok[i]?"pv":"pr"}">${esc(w)}</span>`).join(" ")}</p><small>Se entendió el ${Math.round(c.score*100)} % · Oí: «${esc(c.oido||P.alts[0]||"")}»</small></div>`}
+  if(EN_IOS)h+=`<p class="nota">📱 En iPhone: si el micrófono no responde, toca otra vez 🗣️. Si sigue sin responder, cierra Polingua y vuelve a abrirla.</p>`;
+  return h+`</div>`}
+/* conversación: el personaje te habla y tú contestas en voz alta */
+function itConversa(u,r){const ln=u.dlg.find(l=>l[1]===r[1]);return {t:"conversa",u:u.id,a:r[0],ok:r[1],otras:r.slice(2),es:ln?ln[2]:""}}
+const exConvB7=exConv;
+exConv=function(u){const E=exConvB7(u);const R=(typeof A1RESP!=="undefined"&&A1RESP[u.id])||[];if(R.length){const k=E.findIndex(e=>e.t==="habla2");E.splice(k<0?E.length:k,0,itConversa(u,mezcla(R)[0]))}return E};
+if(!SIN_COMPROBAR.includes("conversa"))SIN_COMPROBAR.push("conversa");
+function evalConversa(e,alts){const sc=x=>Math.max(...(alts||[""]).map(a=>{const c=comparaPron(x,[a]);return c.score}));const sOk=sc(e.ok),sOt=Math.max(0,...e.otras.map(sc));
+  return {sOk,ok:sOk>=0.6&&sOk>=sOt}}
+const ejHTMLB7=ejHTML;
+ejHTML=function(e){
+  if(e.t==="conversa"){const P=L.pron||{};let h=`<h3 class="inst">🗣️ Contesta en voz alta</h3><div class="burb"><span class="quien">🧑</span><div><b>${esc(e.a)}</b><button class="mini" data-a="oirL" data-sp="A" data-t="${esc(e.a)}">🔊</button></div></div>
+    <p class="es">Responde en inglés algo como: <b>«${esc(e.es)}»</b></p>`;
+    if(!RECO)return h+`<p class="nota">🎙️ Para hablar con el personaje, abre Polingua en Chrome (Android) o Safari (iPhone).</p><div class="tarjeta"><p class="en">${esc(e.ok)}</p></div>`;
+    h+=`<button class="b2 ancho" data-a="pronRev" ${P.est==="oye"?"disabled":""}>${P.est==="oye"?"🔴 Te escucho… contesta ahora":"🎙️ Tocar y contestar"}</button>`;
+    if(P.est==="res"&&P.err)h+=`<p class="nota">No te escuché. Toca el botón y contesta en cuanto aparezca 🔴.</p>`;
+    else if(P.est==="res"){const v=evalConversa(e,P.alts);h+=`<div class="pronR ${v.ok?"bien":"mal"}"><b>${v.ok?"¡Buena respuesta! Tiene sentido en la conversación.":"Esa respuesta no encaja aquí. Intenta otra vez."}</b><p class="en">Te entendí: «${esc(P.alts[0]||"")}»</p>${v.ok?"":`<small>Una respuesta correcta: ${esc(e.ok)}</small>`}</div>`}
+    if(EN_IOS)h+=`<p class="nota">📱 En iPhone: si el micrófono no responde, toca otra vez 🎙️. Si sigue sin responder, cierra Polingua y vuelve a abrirla.</p>`;
+    return h}
+  let h=ejHTMLB7(e);
+  if(e.t==="habla"&&e.en)h+=cajaPron(e.en,false);
+  else if((e.t==="habla2"||e.t==="hablaEx")&&e.model)h+=cajaPron(e.model,true);
+  return h};
+const hablaEjB7=hablaEj;
+hablaEj=function(){const e=L&&L.ex[L.i];if(e&&e.t==="conversa"){oyeDlg(["A",e.a]);return}hablaEjB7()};
+const seguirB7=seguir;
+seguir=function(){if(L)L.pron=null;try{RECO_ACT&&RECO_ACT.abort()}catch(x){}seguirB7()};
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b)return;
+  if(b.dataset.a==="pronRev"){ev.stopImmediatePropagation();if(!L)return;const i=L.i;L.pron={est:"oye"};pinta();
+    escuchaVoz((err,alts)=>{if(!L||L.i!==i)return;L.pron=err?{est:"res",err}:{est:"res",alts,oido:(alts||[])[0]||""};if(V==="leccion")pinta()})}},true);
+(function(){const st=document.createElement("style");st.textContent=".pron{margin:14px 0}.pronR{border-radius:16px;padding:12px 14px;margin-top:10px;border:2px solid var(--ln)}.pronR.bien{background:#DCFCE7;border-color:#86EFAC}.pronR.casi{background:#FEF9C3;border-color:#FDE047}.pronR.mal{background:#FEE2E2;border-color:#FCA5A5}.pronR p.en{margin:6px 0;font-size:19px}.pv{color:#15803D;font-weight:700}.pr{color:#B91C1C;font-weight:700;text-decoration:underline}";document.head.appendChild(st)})();
+
 </script><script>/* ====== Usuario por alumno: registro, respaldo de avance en el Drive del maestro y constancias ====== */
 var POL_URL="";/* dirección del receptor en el Drive del maestro (se llena al instalarlo) */
 var POL_VER=2;/* al cambiar este número se reinicia el avance de todos (inicio con usuario) */
