@@ -1,5 +1,5 @@
 // Una sola instalación guarda los 6 cursos: con internet baja lo más nuevo; sin internet usa lo guardado.
-const CACHE = "cursos-sn1-v1";
+const CACHE = "cursos-sn1-v2";
 const CURSOS = ["convivir1", "convivir2", "convivir3", "aprende1", "aprende2", "aprende3"];
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icono-192.png", "icono-512.png", "apple-touch-icon.png"]
   .concat(...CURSOS.map(c => [c + "/", c + "/index.html", c + "/manifest.webmanifest", c + "/icono-192.png", c + "/icono-512.png"]));
