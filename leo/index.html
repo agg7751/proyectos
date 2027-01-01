@@ -225,7 +225,7 @@ body.ap-vis .texto.regla .ren.act{background:#3a3300}
 </div></header>
 <div class="ayuda" id="ayuda"><div class="wrap">📽️ <b>Para proyectar:</b> <span><b>👩‍🏫 Notas</b> muestra u oculta las instrucciones del maestro (ocúltalas para que los alumnos solo vean la actividad)</span> · <span><b>A− / A+</b> achica o agranda la letra</span> · <span><b>⛶</b> pantalla completa</span> <button id="bAyX" title="Ocultar esta ayuda">✕</button></div></div>
 <main class="wrap" id="app"></main>
-<footer>Leo y escribo · Método Doble Vía · Mtro. Alejandro Garza Gutiérrez · Ciclo escolar 2026-2027</footer>
+<footer>Leo y escribo · Método Doble Vía · Ciclo escolar 2026-2027</footer>
 <div id="imp"></div>
 <script>
 /* Respaldo: si la página no carga, avisa y permite recargar limpio */
@@ -4807,7 +4807,7 @@ function portada() {
     aj = m.tipo == "apoyo" ? NEC[m.nec].aj : m.tipo == "rezago" ? EDAD[m.edad].aj : ["El método tal como está, con la rutina diaria de 30 minutos"];
   return `<div class="hoja"><div class="port"><p style="font-family:var(--fu)">Aula Inteligente Integral</p><h2>Leo y escribo</h2><h2 style="color:#D35400;font-size:22pt">Método Doble Vía</h2>
   <p style="font-family:var(--fu);font-size:15pt;margin:14px 0">Fichas de trabajo · ${esc(modoTxt().replace(/^\S+\s/, ""))}</p><ul>${aj.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-  <p style="font-family:var(--fu);margin-top:30mm"><b>Mtro. Alejandro Garza Gutiérrez</b><br>Ciclo escolar 2026-2027</p></div></div>`;
+  <p style="font-family:var(--fu);margin-top:30mm">Ciclo escolar 2026-2027</p></div></div>`;
 }
 function imprimeFicha(L) {
   $("#imp").className = "p-" + (nec() || "reg");
